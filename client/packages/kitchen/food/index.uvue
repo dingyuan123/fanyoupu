@@ -1,0 +1,50 @@
+<template>
+  <view class="screen">
+    <scroll-view class="main" direction="vertical">
+      <view class="body">
+        <template v-if="!routeReady">
+          <FYEmpty :kind="routeError.length>0?'network-error':'loading'" :title="routeError.length>0?'加载失败':'谱谱正在准备…'" :desc="routeError.length>0?routeError:'连接本地服务'"/>
+          <FYButton v-if="routeError.length>0" label="重试" @activate="initialize"/>
+        </template>
+        <template v-else>
+          <text class="h1">{{ foodKind=='manual'?'添加买菜条目':'编辑冰箱食材' }}</text>
+          <view class="card">
+            <text class="h2">食材名称</text><input class="input" v-model="foodName" placeholder="例如：番茄"/>
+            <text class="h2">{{ foodKind=='manual'?'数量':'数量（留空表示未知）' }}</text><input class="input" type="digit" v-model="foodQty" placeholder="输入数量"/>
+            <text class="h2">单位</text><view class="choices"><text v-for="v in units" :key="v" :class="foodUnit==v?'choice selected':'choice'" @click="foodUnit=v">{{ v }}</text></view>
+            <FYButton label="保存" @activate="saveFood"/>
+            <FYButton label="取消" :secondary="true" @activate="back(foodKind=='manual'?'shop':'home')"/>
+          </view>
+        </template>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+<script setup lang="uts">
+import FYButton from '../../../components/FYButton.uvue'
+import FYEmpty from '../../../components/FYEmpty.uvue'
+import { ready, error, foodKind, foodName as sharedFoodName, foodQty as sharedFoodQty, foodUnit as sharedFoodUnit, units, back, ensureLoaded, initFood, saveFood } from '../../../services/app-state.uts'
+const foodName=sharedFoodName
+const foodQty=sharedFoodQty
+const foodUnit=sharedFoodUnit
+const routeReady=ref(false)
+const routeError=ref('')
+const routeId=ref('')
+const routeKind=ref('')
+const routePlanId=ref('')
+async function initialize(){
+  routeReady.value=false;routeError.value=''
+  try{
+    await ensureLoaded()
+    if(!ready.value){routeError.value=error.value;return}
+    initFood(routeKind.value,routeId.value,routePlanId.value)
+    routeReady.value=true
+  }catch(e){routeError.value=(e as Error).message}
+}
+onLoad((options:OnLoadOptions)=>{
+  routeId.value=options['id'] ?? ''
+  routeKind.value=options['kind'] ?? ''
+  routePlanId.value=options['planId'] ?? ''
+  initialize()
+})
+</script>

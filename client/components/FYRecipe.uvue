@@ -1,0 +1,22 @@
+<template>
+  <view class="recipe">
+    <image class="photo" :src="photo.length>0 ? '/static/food/'+photo+'.jpg' : '/static/icons/bowl-duotone.png'" :mode="photo.length>0 ? 'aspectFill' : 'aspectFit'"></image>
+    <view class="meta" @click="emit('open')">
+      <text class="title">{{ title }}</text><text class="desc">{{ desc }}</text><text class="desc">{{ minutes }} 分钟 · {{ kind }}</text>
+    </view>
+    <view class="tool" @click="emit('action')"><image class="icon" :src="'/static/icons/'+actionIcon+'.png'" mode="aspectFit"></image><text class="desc">{{ actionText }}</text></view>
+  </view>
+</template>
+<script setup lang="uts">
+defineProps({title:{type:String,default:''},desc:{type:String,default:''},photo:{type:String,default:''},minutes:{type:Number,default:0},kind:{type:String,default:''},actionIcon:{type:String,default:'heart-outline'},actionText:{type:String,default:'收藏'}})
+const emit=defineEmits(['open','action'])
+</script>
+<style>
+.recipe { display:flex; flex-direction:row; align-items:center; padding-top:10px; padding-bottom:10px; border-bottom-width:1px; border-bottom-color:#EEE6D8; }
+.photo { width:76px; height:65px; border-radius:11px; background-color:#F0E6D0; }
+.meta { flex:1; padding-left:12px; padding-right:6px; }
+.title { font-size:16px; font-weight:700; color:#184F37; }
+.desc { font-size:12px; color:#74796D; margin-top:4px; }
+.tool { align-items:center; padding:5px; }
+.icon { width:24px; height:24px; }
+</style>

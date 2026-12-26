@@ -1,0 +1,47 @@
+<template>
+  <view class="screen">
+    <scroll-view class="main" direction="vertical">
+      <view class="body">
+        <template v-if="!routeReady">
+          <FYEmpty :kind="routeError.length>0?'network-error':'loading'" :title="routeError.length>0?'加载失败':'谱谱正在准备…'" :desc="routeError.length>0?routeError:'连接本地服务'"/>
+          <FYButton v-if="routeError.length>0" label="重试" @activate="initialize"/>
+        </template>
+        <template v-else>
+          <template v-if="str(active,'status')=='已完成'"><FYEmpty kind="success" title="今天又有谱啦！" desc="已记录这顿饭，辛苦啦。"/><FYButton label="返回饭计划" @activate="selectTab('plan')"/><view class="card"><text class="h2">这顿饭怎么样？</text><view v-for="r in arr(active,'recipes')" :key="str(r,'id')" class="row list-item"><text class="name grow">{{ str(r,'name') }}</text><FYButton label="喜欢" :secondary="true" @activate="feedback(str(r,'id'),true)"/><FYButton label="不想再推荐" :secondary="true" @activate="feedback(str(r,'id'),false)"/></view></view></template>
+          <template v-else>
+            <text class="h1">跟着谱谱做</text><text class="sub note">{{ str(cookRecipe,'name') }} · 第 {{ num(active,'recipe_index')+1 }} 道</text>
+            <view class="card"><text class="chip">步骤 {{ num(active,'step')+1 }} / {{ arr(cookRecipe,'steps').length }}</text><text class="step">{{ str(cookStep,'text') }}</text><image v-if="str(cookRecipe,'photo').length>0" class="food-photo" :src="'/static/food/'+str(cookRecipe,'photo')+'.jpg'" mode="aspectFill"/></view>
+            <view v-if="num(cookStep,'seconds')>0" class="card"><text class="h2">建议计时</text><text class="timer">{{ timerDisplay }}</text><view class="row"><view class="grow"><FYButton :label="timerEnd>0?'暂停':'开始计时'" @activate="toggleTimer"/></view><view class="grow"><FYButton label="重置" :secondary="true" @activate="resetTimer"/></view></view><text class="tiny note">实际熟度需自行确认，后台提醒不保证送达。</text></view>
+            <view class="row"><view class="grow"><FYButton label="上一步" :secondary="true" @activate="changeStep(false)"/></view><view class="grow"><FYButton :label="isLastStep?'完成这顿饭':'下一步'" @activate="changeStep(true)"/></view></view>
+          </template>
+        </template>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+<script setup lang="uts">
+import FYButton from '../../../components/FYButton.uvue'
+import FYEmpty from '../../../components/FYEmpty.uvue'
+import { str, num, arr, ready, error, active, cookRecipe, cookStep, isLastStep, timerEnd, timerDisplay, selectTab, ensureLoaded, initCook, feedback, changeStep, resetTimer, toggleTimer, tick } from '../../../services/app-state.uts'
+const routeReady=ref(false)
+const routeError=ref('')
+const routeId=ref('')
+async function initialize(){
+  routeReady.value=false;routeError.value=''
+  try{
+    await ensureLoaded()
+    if(!ready.value){routeError.value=error.value;return}
+    await initCook(routeId.value)
+    routeReady.value=true
+  }catch(e){routeError.value=(e as Error).message}
+}
+onLoad((options:OnLoadOptions)=>{
+  routeId.value=options['id'] ?? ''
+  initialize()
+})
+let timerHandle=0
+onShow(()=>{if(timerHandle==0)timerHandle=setInterval(()=>{if(routeReady.value)tick()},500)})
+function stopTimer(){if(timerHandle!=0){clearInterval(timerHandle);timerHandle=0}}
+onHide(()=>{stopTimer()})
+onUnload(()=>{stopTimer()})
+</script>

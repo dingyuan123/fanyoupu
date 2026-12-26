@@ -1,0 +1,58 @@
+import { API_BASE } from './config.uts'
+const TOKEN_KEY = 'fyp_dev_session'
+export let token: string = ''
+export function restoreToken() {
+  const saved = uni.getStorageSync(TOKEN_KEY)
+  token = typeof saved == 'string' ? saved as string : ''
+}
+export function setToken(value: string) {
+  token = value
+  if (value.length > 0) uni.setStorageSync(TOKEN_KEY, value)
+  else uni.removeStorageSync(TOKEN_KEY)
+}
+type ApiMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
+export function request(path: string, method: ApiMethod = 'GET', data: UTSJSONObject | null = null): Promise<any> {
+  return new Promise<any>((resolve, reject) => {
+    const header: UTSJSONObject = { 'Content-Type': 'application/json' }
+    if (token.length > 0) header['Authorization'] = 'Bearer ' + token
+    uni.request({
+      url: API_BASE + path,
+      method: method,
+      header: header,
+      data: data,
+      timeout: 15000,
+      success: (res) => {
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve(res.data)
+        } else {
+          const result = res.data as UTSJSONObject
+          const detail = result.getString('detail') ?? '请求失败，请检查输入'
+          reject(new Error(res.statusCode.toString() + ' ' + detail))
+        }
+      },
+      fail: (_) => reject(new Error('无法连接后端，请检查开发服务及网络'))
+    })
+  })
+}
+export async function requestObject(path: string, method: ApiMethod = 'GET', data: UTSJSONObject | null = null): Promise<UTSJSONObject> {
+  const result = await request(path, method, data)
+  return result as UTSJSONObject
+}
+export async function requestList(path: string): Promise<UTSJSONObject[]> {
+  const result = await request(path)
+  return result as UTSJSONObject[]
+}
+export async function ensureSession(): Promise<UTSJSONObject> {
+  restoreToken()
+  if (token.length > 0) {
+    try { return await requestObject('/state') }
+    catch (e) {
+      const error = e as Error
+      if (!error.message.startsWith('401')) throw error
+      setToken('')
+    }
+  }
+  const session = await requestObject('/session', 'POST')
+  setToken(session.getString('token') ?? '')
+  return await requestObject('/state')
+}

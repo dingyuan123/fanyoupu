@@ -1,0 +1,245 @@
+import { ref, computed } from 'vue'
+import { requestObject, requestList, ensureSession, setToken, token } from './api.uts'
+
+export const blank = (): UTSJSONObject => ({} as UTSJSONObject)
+export const str = (o:UTSJSONObject,k:string):string => o.getString(k) ?? ''
+export const num = (o:UTSJSONObject,k:string):number => o.getNumber(k) ?? 0
+export const bool = (o:UTSJSONObject,k:string):boolean => o.getBoolean(k) ?? false
+export const arr = (o:UTSJSONObject,k:string):UTSJSONObject[] => o.getArray<UTSJSONObject>(k) ?? []
+export const strings = (o:UTSJSONObject,k:string):string[] => o.getArray<string>(k) ?? []
+export const ready=ref(false)
+export const busy=ref(false)
+export const error=ref('')
+export const state=ref<UTSJSONObject>(blank())
+export const preference=ref<UTSJSONObject>(blank())
+export const plans=ref<UTSJSONObject[]>([])
+export const pantry=ref<UTSJSONObject[]>([])
+export const favoriteIds=ref<string[]>([])
+export const rec=ref<UTSJSONObject>(blank())
+export const menu=ref<UTSJSONObject[]>([])
+export const recommendReason=ref('')
+export const menuMinutes=ref(0)
+export const active=ref<UTSJSONObject>(blank())
+export const activeId=ref('')
+export const shopping=ref<UTSJSONObject[]>([])
+export const detail=ref<UTSJSONObject>(blank())
+export const hits=ref<UTSJSONObject[]>([])
+export const favorites=ref<UTSJSONObject[]>([])
+export const keyword=ref('')
+export const foodKind=ref('pantry')
+export const foodId=ref('')
+export const foodName=ref('')
+export const foodQty=ref('')
+export const foodUnit=ref('克')
+export const allocation=ref<UTSJSONObject>(blank())
+export const haveQty=ref('0')
+export const pMeal=ref('晚餐')
+export const pPeople=ref(2)
+export const pMinutes=ref(30)
+export const editMeal=ref('晚餐')
+export const editPeople=ref(2)
+export const editMinutes=ref(30)
+export const editTaste=ref('不限')
+export const editExcluded=ref('')
+export const editDevices=ref<string[]>([])
+export const meals=['早餐','午餐','晚餐']
+export const peopleOptions=[1,2,3,4,5,6]
+export const minutesOptions=[10,15,20,30,45,60,90,120]
+export const tastes=['不限','清淡','家常','不辣']
+export const devicesOptions=['炒锅','电饭煲','蒸锅']
+export const units=['克','毫升','个','瓣','包','份']
+export const messages=ref<UTSJSONObject[]>([])
+export const chatInput=ref('')
+export const quickChat=['今晚吃什么','15分钟快手菜','帮我列买菜清单']
+export const cookRecipe=ref<UTSJSONObject>(blank())
+export const cookStep=ref<UTSJSONObject>(blank())
+export const isLastStep=ref(false)
+export const timerEnd=ref(0)
+export const timerLeft=ref(0)
+export const timerDisplay=ref('00:00')
+export const checkedCount=computed(()=>{
+  let n=0
+  shopping.value.forEach((i:UTSJSONObject)=>{if(num(i,'qty')>0&&bool(i,'checked'))n++})
+  return n
+})
+export const needCount=computed(()=>{let n=0;shopping.value.forEach((i:UTSJSONObject)=>{if(num(i,'qty')>0)n++});return n})
+// Native routes: core TabBar pages must use switchTab; subpackages use navigateTo.
+export function selectTab(name:string){
+  const routes:UTSJSONObject={home:'/pages/index/index',plan:'/pages/plan/index',chat:'/pages/chat/index',shop:'/pages/shop/index',me:'/pages/me/index'}
+  const url=str(routes,name)
+  if(url.length>0)uni.switchTab({url:url,fail:(_)=>toast('页面切换失败，请重试')})
+}
+let navigationPending=false
+export function push(url:string){
+  if(navigationPending)return
+  navigationPending=true
+  uni.navigateTo({url:url,fail:(_)=>toast('页面打开失败，请重试'),complete:(_)=>{navigationPending=false}})
+}
+export function back(fallback:string='home'){
+  if(getCurrentPages().length>1)uni.navigateBack({delta:1,fail:(_)=>selectTab(fallback)})
+  else selectTab(fallback)
+}
+export function openPantry(){push('/packages/kitchen/pantry/index')}
+export function toast(message:string){uni.showToast({title:message,icon:'none',duration:2000})}
+export function showError(e:any){const err=e as Error;toast(err.message)}
+export async function task(fn:()=>Promise<void>){if(busy.value)return;busy.value=true;try{await fn()}catch(e){showError(e)}finally{busy.value=false}}
+export function applyState(s:UTSJSONObject) {
+  state.value=s
+  preference.value=s.getJSON('preferences') ?? blank()
+  pMeal.value=str(preference.value,'meal');pPeople.value=num(preference.value,'people');pMinutes.value=num(preference.value,'minutes')
+  plans.value=arr(s,'plans');pantry.value=arr(s,'pantry');favoriteIds.value=strings(s,'favorites')
+  for(let i=0;i<plans.value.length;i++){if(str(plans.value[i],'id')==activeId.value)applyActive(plans.value[i])}
+}
+export function applyRec(r:UTSJSONObject){rec.value=r;menu.value=arr(r,'recipes');menuMinutes.value=num(r,'minutes');recommendReason.value=str(r,'reason')}
+export function requestPrefs():UTSJSONObject {
+  return {people:pPeople.value,meal:pMeal.value,minutes:pMinutes.value,taste:str(preference.value,'taste'),excluded:strings(preference.value,'excluded'),devices:strings(preference.value,'devices')} as UTSJSONObject
+}
+export async function load(){
+  if(busy.value)return
+  busy.value=true;error.value='';ready.value=false
+  try{
+    applyState(await ensureSession())
+    applyRec(await requestObject('/recommendations','POST',requestPrefs()))
+    if(plans.value.length>0)applyActive(plans.value[0])
+    ready.value=true
+  }catch(e){error.value=(e as Error).message}
+  finally{busy.value=false}
+}
+// Share one initial load across page instances; switching tabs does not clear menu or guest state.
+let pendingLoad:Promise<void>|null=null
+export async function ensureLoaded():Promise<void>{
+  if(ready.value)return
+  const existing=pendingLoad
+  if(existing!=null){await existing;return}
+  const pending=load()
+  pendingLoad=pending
+  try{await pending}finally{pendingLoad=null}
+}
+export function ensureShopSelection(){
+  if(activeId.value.length==0&&plans.value.length>0)applyActive(plans.value[0])
+}
+export function applyActive(p:UTSJSONObject){
+  if(activeId.value!=str(p,'id')){timerEnd.value=0;timerLeft.value=0}
+  active.value=p;activeId.value=str(p,'id');shopping.value=arr(p,'shopping')
+  cookRecipe.value=blank();cookStep.value=blank();isLastStep.value=false
+  const rs=arr(p,'recipes'),ri=num(p,'recipe_index'),si=num(p,'step')
+  if(ri<rs.length){cookRecipe.value=rs[ri];const steps=arr(cookRecipe.value,'steps');if(si<steps.length)cookStep.value=steps[si];isLastStep.value=ri==rs.length-1 && si==steps.length-1}
+}
+export function applyPlan(p:UTSJSONObject){
+  const id=str(p,'id')
+  let found=false
+  for(let i=0;i<plans.value.length;i++)if(str(plans.value[i],'id')==id){plans.value[i]=p;found=true}
+  if(!found)plans.value.unshift(p)
+  applyActive(p)
+}
+export function findPlan(id:string):UTSJSONObject { for(let i=0;i<plans.value.length;i++)if(str(plans.value[i],'id')==id)return plans.value[i];return blank() }
+export function openPrefs(){push('/packages/kitchen/prefs/index')}
+export function initPrefs(){
+  editMeal.value=pMeal.value;editPeople.value=pPeople.value;editMinutes.value=pMinutes.value;editTaste.value=str(preference.value,'taste');editExcluded.value=strings(preference.value,'excluded').join('、');editDevices.value=strings(preference.value,'devices').slice()
+}
+export function toggleDevice(v:string){const i=editDevices.value.indexOf(v);if(i>=0)editDevices.value.splice(i,1);else editDevices.value.push(v)}
+export function savePrefs(){task(async()=>{
+  const excluded=editExcluded.value.replaceAll('、',',').replaceAll('，',',').replaceAll('；',',').split(',').map((s:string)=>s.trim()).filter((s:string)=>s.length>0)
+  const data:UTSJSONObject={people:editPeople.value,meal:editMeal.value,minutes:editMinutes.value,taste:editTaste.value,excluded:excluded,devices:editDevices.value}
+  applyState(await requestObject('/preferences','PUT',data));applyRec(await requestObject('/recommendations','POST',requestPrefs()));back('home')
+})}
+export function recommend(change:boolean){task(async()=>{
+  const data=requestPrefs();const avoid:string[]=change?menu.value.map((r:UTSJSONObject)=>str(r,'id')):[];data['avoid']=avoid
+  applyRec(await requestObject('/recommendations','POST',data))
+})}
+export function swap(id:string){task(async()=>{
+  const data=requestPrefs();data['avoid']=menu.value.map((r:UTSJSONObject)=>str(r,'id'))
+  const r=await requestObject('/recommendations','POST',data)
+  let others=0;const ids:string[]=[]
+  menu.value.forEach((x:UTSJSONObject)=>{if(str(x,'id')!=id){others+=num(x,'time');ids.push(str(x,'id'))}})
+  const candidates=arr(r,'recipes')
+  for(let j=0;j<candidates.length;j++){const n=candidates[j];if(str(n,'id')!=id&&!ids.includes(str(n,'id'))&&others+num(n,'time')<=pMinutes.value){for(let k=0;k<menu.value.length;k++)if(str(menu.value[k],'id')==id)menu.value[k]=n;menuMinutes.value=others+num(n,'time');return}}
+  toast('暂无合适替换菜，可以换一套')
+})}
+export function confirmMenu(replace:boolean){task(async()=>{
+  const data=requestPrefs();data['recipe_ids']=menu.value.map((r:UTSJSONObject)=>str(r,'id'));data['replace']=replace
+  try{applyPlan(await requestObject('/plans','POST',data));selectTab('shop');toast('已生成买菜清单')}
+  catch(e){if((e as Error).message.startsWith('409')&&!replace){uni.showModal({title:'这一餐已经有计划',content:'替换将重新核对自动清单，保留手动条目。',success:(r)=>{if(r.confirm)confirmMenu(true)}})}else throw e}
+})}
+export function openShop(id:string){applyActive(findPlan(id));selectTab('shop')}
+export function openCook(id:string){push('/packages/cooking/cook/index?id='+encodeURIComponent(id))}
+export function requirePlan(id:string):UTSJSONObject{
+  const p=findPlan(id)
+  if(str(p,'id').length==0)throw new Error('未找到这顿饭，请返回饭计划重新选择')
+  return p
+}
+export async function initCook(id:string){
+  applyActive(requirePlan(id))
+  if(str(active.value,'status')!='已完成')applyPlan(await requestObject('/plans/'+id+'/cook','PUT',{recipe_index:num(active.value,'recipe_index'),step:num(active.value,'step')} as UTSJSONObject))
+  restoreTimer()
+}
+export function toggleChecked(i:UTSJSONObject){if(str(active.value,'status')=='已完成')return;task(async()=>{applyPlan(await requestObject('/plans/'+activeId.value+'/shopping/'+str(i,'id'),'PUT',{checked:!bool(i,'checked')} as UTSJSONObject))})}
+export function amount(i:UTSJSONObject):string {const q=i.getNumber('qty');return q==null?'数量未知':q.toString()+str(i,'unit')}
+export function amountSuggested(i:UTSJSONObject):string {const q=i.getNumber('suggested_have');return q==null?'数量未知':q.toString()+str(i,'unit')}
+export function shoppingAction(i:UTSJSONObject){if(bool(i,'manual')){task(async()=>{applyPlan(await requestObject('/plans/'+activeId.value+'/shopping/'+str(i,'id'),'DELETE'))})}else{push('/packages/kitchen/allocation/index?planId='+encodeURIComponent(activeId.value)+'&id='+encodeURIComponent(str(i,'id')))}}
+export function initAllocation(planId:string,id:string){
+  applyActive(requirePlan(planId))
+  const item=shopping.value.find((i:UTSJSONObject)=>str(i,'id')==id)
+  if(item==null||bool(item,'manual'))throw new Error('未找到需要核对的食材')
+  allocation.value=item;haveQty.value=num(item,'have').toString()
+}
+export function saveAllocation(){task(async()=>{
+  const q=Number(haveQty.value)
+  if(haveQty.value.trim().length==0||isNaN(q)||q<0||q>num(allocation.value,'required')){toast('请检查实际已有量');return}
+  applyPlan(await requestObject('/plans/'+activeId.value+'/shopping/'+str(allocation.value,'id')+'/allocation','PUT',{have:q} as UTSJSONObject));back('shop')
+})}
+export function openFood(kind:string,i:UTSJSONObject|null){
+  const id=i==null?'':str(i,'id')
+  push('/packages/kitchen/food/index?kind='+kind+'&id='+encodeURIComponent(id)+'&planId='+encodeURIComponent(kind=='manual'?activeId.value:''))
+}
+export function initFood(kind:string,id:string,planId:string){
+  if(kind!='manual'&&kind!='pantry')throw new Error('无效的食材编辑类型')
+  if(kind=='manual')applyActive(requirePlan(planId))
+  const item=id.length==0?null:pantry.value.find((i:UTSJSONObject)=>str(i,'id')==id)
+  if(id.length>0&&item==null)throw new Error('未找到需要编辑的食材')
+  foodKind.value=kind;foodId.value=id;foodName.value=item==null?'':str(item,'name');const qty=item==null?null:item.getNumber('qty');foodQty.value=qty==null?'':qty.toString();foodUnit.value=item==null?'克':str(item,'unit')
+}
+export function saveFood(){task(async()=>{
+  if(foodName.value.trim().length==0){toast('请输入食材名称');return}
+  const qty=foodQty.value.trim().length==0?null:Number(foodQty.value)
+  if((qty==null&&foodKind.value=='manual')||(qty!=null&&(qty<=0||isNaN(qty)))){toast('请输入有效数量');return}
+  const data:UTSJSONObject={name:foodName.value,qty:qty,unit:foodUnit.value}
+  if(foodKind.value=='manual'){applyPlan(await requestObject('/plans/'+activeId.value+'/shopping','POST',data));back('shop')}
+  else{applyState(await requestObject(foodId.value.length>0?'/pantry/'+foodId.value:'/pantry',foodId.value.length>0?'PUT':'POST',data));back('home')}
+})}
+export function removePantry(id:string){task(async()=>{applyState(await requestObject('/pantry/'+id,'DELETE'))})}
+export function openSearch(){push('/packages/recipes/search/index')}
+export async function initSearch(){keyword.value='';hits.value=await requestList('/recipes')}
+export function search(){task(async()=>{hits.value=await requestList('/recipes?q='+encodeURIComponent(keyword.value))})}
+export function openRecipe(id:string){push('/packages/recipes/detail/index?id='+encodeURIComponent(id))}
+export async function initRecipe(id:string){
+  if(id.length==0)throw new Error('缺少菜谱编号')
+  detail.value=await requestObject('/recipes/'+encodeURIComponent(id)+'?people='+pPeople.value.toString())
+}
+export function favorite(id:string){task(async()=>{applyState(await requestObject('/favorites','PUT',{recipe_id:id,saved:!favoriteIds.value.includes(id)} as UTSJSONObject));favorites.value=favorites.value.filter((r:UTSJSONObject)=>favoriteIds.value.includes(str(r,'id')));toast('已更新收藏')})}
+export function openFavorites(){push('/packages/recipes/favorites/index')}
+export async function initFavorites(){favorites.value=(await requestList('/recipes')).filter((r:UTSJSONObject)=>favoriteIds.value.includes(str(r,'id')))}
+export function feedback(id:string,liked:boolean){task(async()=>{await requestObject('/feedback','POST',{recipe_id:id,liked:liked} as UTSJSONObject);toast('反馈已记录')})}
+export function addRecipe(){if(menu.value.some((r:UTSJSONObject)=>str(r,'id')==str(detail.value,'id'))){toast('已在菜单中');return}if(menu.value.length>=4||menuMinutes.value+num(detail.value,'time')>pMinutes.value){toast('当前菜单已达时长或数量上限');return}menu.value.push(detail.value);menuMinutes.value+=num(detail.value,'time');selectTab('home')}
+export function changeStep(next:boolean){task(async()=>{
+  let ri=num(active.value,'recipe_index'),si=num(active.value,'step');const rs=arr(active.value,'recipes')
+  if(next){if(isLastStep.value){applyPlan(await requestObject('/plans/'+activeId.value+'/complete','POST'));resetTimer();return}
+  if(si+1<arr(rs[ri],'steps').length)si++;else{ri++;si=0}}
+  else if(si>0)si--;else if(ri>0){ri--;si=arr(rs[ri],'steps').length-1}else return
+  applyPlan(await requestObject('/plans/'+activeId.value+'/cook','PUT',{recipe_index:ri,step:si} as UTSJSONObject));resetTimer()
+})}
+export function timerKey():string{return 'fyp_timer_'+token+'_'+activeId.value}
+export function timerScope():string{return num(active.value,'recipe_index').toString()+':'+num(active.value,'step').toString()}
+export function persistTimer(){if(activeId.value.length>0)uni.setStorageSync(timerKey(),{scope:timerScope(),end:timerEnd.value,left:timerLeft.value} as UTSJSONObject)}
+export function restoreTimer(){timerEnd.value=0;timerLeft.value=num(cookStep.value,'seconds');if(activeId.value.length>0){const saved=uni.getStorageSync(timerKey());if(saved!=null&&typeof saved!='string'){const v=saved as UTSJSONObject;if(str(v,'scope')==timerScope()){timerEnd.value=num(v,'end');timerLeft.value=num(v,'left')}}}tick()}
+export function resetTimer(){timerEnd.value=0;timerLeft.value=num(cookStep.value,'seconds');persistTimer();tick()}
+export function toggleTimer(){if(timerEnd.value>0){timerLeft.value=Math.max(0,Math.ceil((timerEnd.value-Date.now())/1000));timerEnd.value=0}else{if(timerLeft.value<=0)timerLeft.value=num(cookStep.value,'seconds');timerEnd.value=Date.now()+timerLeft.value*1000}persistTimer();tick()}
+export function pad(v:number):string{return v<10?'0'+v.toString():v.toString()}
+export function tick(){if(timerEnd.value>0){timerLeft.value=Math.max(0,Math.ceil((timerEnd.value-Date.now())/1000));if(timerLeft.value==0){timerEnd.value=0;persistTimer();toast('计时到啦，请查看食材熟度')}}timerDisplay.value=pad(Math.floor(timerLeft.value/60))+':'+pad(timerLeft.value%60)}
+export function chatRecipes(m:UTSJSONObject):UTSJSONObject[]{return arr(m.getJSON('recommendation')??blank(),'recipes')}
+export function sendChat(message:string){if(message.trim().length==0)return;task(async()=>{
+  const response=await requestObject('/chat','POST',{message:message} as UTSJSONObject)
+  messages.value.push({role:'user',message:message} as UTSJSONObject);response['role']='assistant';messages.value.push(response);chatInput.value=''
+})}
+export function useChat(m:UTSJSONObject){task(async()=>{const p=m.getJSON('preferences'),r=m.getJSON('recommendation');if(p!=null&&r!=null){const update=requestPrefs();update['meal']=str(p,'meal');update['minutes']=num(p,'minutes');update['taste']=str(p,'taste');applyState(await requestObject('/preferences','PUT',update));applyRec(await requestObject('/recommendations','POST',requestPrefs()));selectTab('home')}})}
+export function deleteSession(){uni.showModal({title:'删除游客数据？',content:'饭计划、冰箱与收藏将永久删除。',success:(r)=>{if(r.confirm)task(async()=>{await requestObject('/session','DELETE');if(activeId.value.length>0)uni.removeStorageSync(timerKey());setToken('');activeId.value='';active.value=blank();shopping.value=[];messages.value=[];favorites.value=[];hits.value=[];timerEnd.value=0;timerLeft.value=0;applyState(await ensureSession());applyRec(await requestObject('/recommendations','POST',requestPrefs()));selectTab('home')})}})}

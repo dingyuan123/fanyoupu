@@ -1,0 +1,36 @@
+<template>
+  <view class="screen">
+    <scroll-view class="main" direction="vertical">
+      <view class="body">
+        <template v-if="!ready">
+          <FYEmpty :kind="error.length>0?'network-error':'loading'" :title="error.length>0?'加载失败':'谱谱正在准备…'" :desc="error.length>0?error:'连接本地服务'"/>
+          <FYButton v-if="error.length>0" label="重试" @activate="ensureLoaded"/>
+        </template>
+        <template v-else>
+          <text class="h1">买菜清单</text>
+          <template v-if="activeId.length==0"><FYEmpty kind="empty-plan" title="还没有清单" desc="确认饭计划后，谱谱帮你整理要买的食材。"/><FYButton label="去推荐" @activate="selectTab('home')"/></template>
+          <template v-else>
+            <text class="sub note">{{ str(active,'meal') }} · {{ num(active,'people') }}人</text>
+            <view class="card"><view class="line"><text class="h2">已购 {{ checkedCount }} / {{ needCount }}</text><text class="chip">{{ needCount-checkedCount }} 项待买</text></view><FYButton v-if="str(active,'status')!='已完成'" label="手动添加条目" :secondary="true" @activate="openFood('manual',null)"/></view>
+            <view class="card">
+              <view v-for="i in shopping" :key="str(i,'id')" class="line list-item">
+                <view class="check" v-if="num(i,'qty')>0" @click="toggleChecked(i)"><image v-if="bool(i,'checked')" class="icon-small" src="/static/icons/check-outline.png"/></view>
+                <view class="grow"><text class="name">{{ str(i,'name') }}</text><text class="tiny">{{ bool(i,'manual')?'手动添加':'共需 '+num(i,'required')+str(i,'unit')+' · 已有 '+num(i,'have')+str(i,'unit') }}</text></view>
+                <text class="name">{{ num(i,'qty') }}{{ str(i,'unit') }}</text>
+                <text v-if="str(active,'status')!='已完成'" class="link" @click="shoppingAction(i)">{{ bool(i,'manual')?'删除':'核对' }}</text>
+              </view>
+            </view>
+            <FYButton v-if="str(active,'status')!='已完成'" label="开始做饭" @activate="openCook(activeId)"/>
+            <text class="tiny note">库存仅作为建议，购买或做饭不会自动扣减冰箱。</text>
+          </template>
+        </template>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+<script setup lang="uts">
+import FYButton from '../../components/FYButton.uvue'
+import FYEmpty from '../../components/FYEmpty.uvue'
+import { str, num, bool, ready, error, active, activeId, shopping, checkedCount, needCount, selectTab, ensureLoaded, ensureShopSelection, openCook, toggleChecked, shoppingAction, openFood } from '../../services/app-state.uts'
+onShow(()=>{ensureLoaded().then(()=>{ensureShopSelection()})})
+</script>

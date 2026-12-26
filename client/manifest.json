@@ -1,0 +1,35 @@
+{
+	"name": "饭有谱",
+	"appid": "__UNI__69B99E8",
+	"description": "温暖治愈的家庭厨房助手（开发版）",
+	"versionName": "0.1.0",
+	"versionCode": "1",
+	"uni-app-x": {
+		"vapor": false
+	},
+	"mp-weixin": {
+		"appid": "wx8f8ef3619e028b24",
+		"setting": {
+			"urlCheck": false
+		},
+		"usingComponents": true
+	},
+	"web": {},
+	"app": {},
+	"app-android": {
+		"distribute": {
+			"modules": {},
+			"icons": {},
+			"splashScreens": {
+				"default": {}
+			}
+		}
+	},
+	"app-ios": {
+		"distribute": {
+			"modules": {},
+			"icons": {},
+			"splashScreens": {}
+		}
+	}
+}

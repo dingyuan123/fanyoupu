@@ -1,0 +1,39 @@
+<script lang="uts">
+export default {
+  onLaunch() { console.log('饭有谱开发版') }
+}
+</script>
+<style>
+page { display:flex; flex-direction:column; background-color: #FFF8EB; color: #184F37; }
+.screen { flex:1; height:100%; display:flex; flex-direction:column; background-color:#FFF8EB; }
+.main { flex:1; }
+.body { padding:16px; padding-bottom:30px; }
+.hero { display:flex; flex-direction:row; align-items:center; min-height:142px; border-radius:20px; background-color:#E7EFDC; padding:16px; margin-bottom:14px; }
+.face { width:110px; height:110px; }
+.h1 { font-size:26px; font-weight:700; color:#184F37; margin-bottom:7px; }
+.h2 { font-size:18px; font-weight:700; color:#184F37; }
+.name { color:#184F37; font-size:15px; line-height:22px; }
+.sub { color:#53705A; font-size:13px; margin-top:6px; line-height:20px; }
+.tiny { color:#74796D; font-size:12px; line-height:18px; }
+.note { margin-top:8px; margin-bottom:14px; }
+.card { background-color:#FFFDF8; padding:14px; border-width:1px; border-color:#F0E7D8; border-radius:18px; margin-bottom:14px; margin-top:8px; }
+.row { display:flex; flex-direction:row; align-items:center; }
+.line { display:flex; flex-direction:row; justify-content:space-between; align-items:center; margin-bottom:7px; margin-top:7px; }
+.grow { flex:1; }
+.chip { font-size:12px; color:#2E7D5B; padding:7px; border-radius:20px; background-color:#E6EFDE; }
+.link { color:#2E7D5B; font-size:13px; padding:8px; }
+.icon { width:30px; height:30px; }
+.icon-small { width:20px; height:20px; }
+.shortcut { display:flex; flex-direction:row; align-items:center; background-color:#FFFDF8; border-radius:14px; margin:4px; padding:13px; }
+.shortcut-text { color:#184F37; font-size:14px; font-weight:600; margin-left:6px; }
+.choices { display:flex; flex-direction:row; flex-wrap:wrap; margin-top:9px; margin-bottom:13px; }
+.choice { color:#74796D; background-color:#FFF8EB; border-radius:12px; padding:9px; margin:3px; font-size:13px; }
+.selected { background-color:#E6EFDE; color:#2E7D5B; font-weight:600; }
+.input { background-color:#FFFDF8; color:#184F37; border-width:1px; border-color:#DED8CB; border-radius:11px; padding:11px; min-height:42px; margin-top:9px; margin-bottom:10px; font-size:15px; }
+.list-item { border-bottom-width:1px; border-bottom-color:#EEE6D8; padding-top:10px; padding-bottom:10px; }
+.check { display:flex; align-items:center; justify-content:center; width:24px; height:24px; border-width:1px; border-color:#A7BFAB; border-radius:7px; margin-right:8px; background-color:#E6EFDE; }
+.food-photo { width:100%; height:200px; border-radius:15px; margin-bottom:12px; }
+.step { color:#184F37; font-size:22px; line-height:32px; font-weight:600; margin-top:19px; margin-bottom:19px; }
+.timer { color:#184F37; font-size:38px; font-weight:700; text-align:center; margin:12px; }
+.bubble-user { background-color:#E6EFDE; margin-left:30px; }
+</style>

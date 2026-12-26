@@ -1,0 +1,156 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "饭有谱",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/plan/index",
+      "style": {
+        "navigationBarTitleText": "饭计划",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/chat/index",
+      "style": {
+        "navigationBarTitleText": "谱谱",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/shop/index",
+      "style": {
+        "navigationBarTitleText": "买菜",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/me/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "disableScroll": true
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "packages/kitchen",
+      "pages": [
+        {
+          "path": "prefs/index",
+          "style": {
+            "navigationBarTitleText": "推荐条件",
+            "disableScroll": true
+          }
+        },
+        {
+          "path": "pantry/index",
+          "style": {
+            "navigationBarTitleText": "我的冰箱",
+            "disableScroll": true
+          }
+        },
+        {
+          "path": "food/index",
+          "style": {
+            "navigationBarTitleText": "食材编辑",
+            "disableScroll": true
+          }
+        },
+        {
+          "path": "allocation/index",
+          "style": {
+            "navigationBarTitleText": "食材核对",
+            "disableScroll": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "packages/recipes",
+      "pages": [
+        {
+          "path": "search/index",
+          "style": {
+            "navigationBarTitleText": "菜谱搜索",
+            "disableScroll": true
+          }
+        },
+        {
+          "path": "detail/index",
+          "style": {
+            "navigationBarTitleText": "菜谱详情",
+            "disableScroll": true
+          }
+        },
+        {
+          "path": "favorites/index",
+          "style": {
+            "navigationBarTitleText": "我的收藏",
+            "disableScroll": true
+          }
+        }
+      ]
+    },
+    {
+      "root": "packages/cooking",
+      "pages": [
+        {
+          "path": "cook/index",
+          "style": {
+            "navigationBarTitleText": "烹饪跟做",
+            "disableScroll": true
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "default",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FFF8EB",
+    "backgroundColor": "#FFF8EB"
+  },
+  "tabBar": {
+    "color": "#74796D",
+    "selectedColor": "#2E7D5B",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今天",
+        "iconPath": "static/icons/home-neutral.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/plan/index",
+        "text": "饭计划",
+        "iconPath": "static/icons/calendar-neutral.png",
+        "selectedIconPath": "static/icons/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/chat/index",
+        "text": "谱谱",
+        "iconPath": "static/icons/sparkles-outline.png",
+        "selectedIconPath": "static/icons/sparkles-duotone.png"
+      },
+      {
+        "pagePath": "pages/shop/index",
+        "text": "买菜",
+        "iconPath": "static/icons/basket-neutral.png",
+        "selectedIconPath": "static/icons/basket-active.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "static/icons/user-neutral.png",
+        "selectedIconPath": "static/icons/user-active.png"
+      }
+    ]
+  }
+}
