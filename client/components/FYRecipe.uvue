@@ -1,6 +1,6 @@
 <template>
   <view class="recipe">
-    <image class="photo" :src="photo.length>0 ? '/static/food/'+photo+'.jpg' : '/static/icons/bowl-duotone.png'" :mode="photo.length>0 ? 'aspectFill' : 'aspectFit'"></image>
+    <image class="photo" :src="photo.length>0 ? foodPhoto(photo) : '/static/icons/bowl-duotone.png'" :mode="photo.length>0 ? 'aspectFill' : 'aspectFit'"></image>
     <view class="meta" @click="emit('open')">
       <text class="title">{{ title }}</text><text class="desc">{{ desc }}</text><text class="desc">{{ minutes }} 分钟 · {{ kind }}</text>
     </view>
@@ -8,6 +8,7 @@
   </view>
 </template>
 <script setup lang="uts">
+import { foodPhoto } from "../services/config.uts"
 defineProps({title:{type:String,default:''},desc:{type:String,default:''},photo:{type:String,default:''},minutes:{type:Number,default:0},kind:{type:String,default:''},actionIcon:{type:String,default:'heart-outline'},actionText:{type:String,default:'收藏'}})
 const emit=defineEmits(['open','action'])
 </script>

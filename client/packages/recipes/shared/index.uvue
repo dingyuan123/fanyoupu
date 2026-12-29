@@ -1,0 +1,97 @@
+<template>
+  <view class="screen">
+    <scroll-view class="main" direction="vertical">
+      <view class="body">
+        <template v-if="error.length>0">
+          <text class="h2">{{ error }}</text>
+          <FYButton label="重试" :secondary="true" @activate="loadCopy"/>
+          <FYButton label="去饭有谱看看" @activate="selectTab('home')"/>
+        </template>
+        <text v-else-if="!loaded" class="sub">正在打开菜谱…</text>
+        <template v-else>
+          <image v-if="str(item,'photo').length>0" class="food-photo" :src="foodPhoto(str(item,'photo'))" mode="aspectFill"/>
+          <text class="h1">{{ str(item,'name') }}</text>
+          <text class="sub">{{ num(item,'people') }} 人份 · {{ num(item,'minutes') }} 分钟 {{ str(item,'equipment') }}</text>
+          <text v-if="str(item,'origin')=='ai'" class="tiny note">AI 生成，仅供参考</text>
+          <text v-if="str(item,'origin')=='manual'" class="tiny note">用户自写菜谱</text>
+          <view class="card"><text class="h2">准备食材</text><text class="name note">{{ str(item,'ingredients') }}</text></view>
+          <view class="card"><text class="h2">做法</text><text class="name note">{{ str(item,'steps') }}</text><text v-if="str(item,'note').length>0" class="sub">{{ str(item,'note') }}</text></view>
+          <template v-if="ownerId.length>0">
+            <text class="tiny note">开启分享后，收到卡片的人都能查看和转发。取消分享后原卡片将失效。</text>
+            <FYButton v-if="shareKey.length==0" label="开启好友分享" :disabled="busy" @activate="enable"/>
+            <template v-else>
+              <button class="send" open-type="share">发给微信好友</button>
+              <FYButton label="取消分享" :secondary="true" :disabled="busy" @activate="disable"/>
+            </template>
+            <FYButton label="删除这份记录" :secondary="true" :disabled="busy" @activate="removeCopy"/>
+          </template>
+          <FYButton v-else label="去饭有谱看看" @activate="selectTab('home')"/>
+        </template>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+<script setup lang="uts">
+import { foodPhoto } from "../../../services/config.uts"
+import FYButton from '../../../components/FYButton.uvue'
+import { busy, task, toast, str, num, blank, back, selectTab, ensureLoaded, wechatSignedIn } from '../../../services/app-state.uts'
+import { requestObject } from '../../../services/api.uts'
+const item=ref<UTSJSONObject>(blank())
+const ownerId=ref('')
+const shareKey=ref('')
+const loaded=ref(false)
+const error=ref('')
+async function loadCopy(){
+  error.value=''
+  loaded.value=false
+  try{
+    if(ownerId.value.length>0){
+      await ensureLoaded()
+      if(!wechatSignedIn.value)throw new Error('请先登录微信')
+      item.value=await requestObject('/my-recipes/'+encodeURIComponent(ownerId.value))
+      shareKey.value=str(item.value,'token')
+    }else{
+      if(!shareKey.value)throw new Error('分享链接无效')
+      item.value=await requestObject('/shared-recipes/read','POST',{token:shareKey.value} as UTSJSONObject)
+    }
+    loaded.value=true
+  }catch(e){error.value=(e as Error).message}
+}
+function enable(){
+  task(async()=>{
+    const result=await requestObject('/my-recipes/'+ownerId.value+'/share','PUT')
+    shareKey.value=str(result,'token')
+  })
+}
+function disable(){
+  task(async()=>{
+    await requestObject('/my-recipes/'+ownerId.value+'/share','DELETE')
+    shareKey.value=''
+    toast('已取消分享')
+  })
+}
+function removeCopy(){
+  uni.showModal({title:'删除这份记录？',content:'分享卡片将同时失效。',success:(result)=>{
+    if(result.confirm)task(async()=>{
+      await requestObject('/my-recipes/'+ownerId.value,'DELETE')
+      shareKey.value=''
+      back('me')
+    })
+  }})
+}
+onLoad((options:OnLoadOptions)=>{
+  const id=options['id']??''
+  ownerId.value=/^[a-f0-9]{32}$/.test(id)?id:''
+  shareKey.value=options['share']??''
+})
+onShow(()=>{loadCopy()})
+// #ifdef MP-WEIXIN
+onShareAppMessage(()=>{
+  if(!loaded.value||shareKey.value.length==0)return {title:'饭有谱',path:'/pages/index/index'}
+  return {title:'一起做「'+str(item.value,'name')+'」',path:'/packages/recipes/shared/index?share='+encodeURIComponent(shareKey.value)}
+})
+// #endif
+</script>
+<style>
+.send { background-color:#2E7D5B; color:#FFFFFF; font-size:15px; line-height:46px; border-radius:12px; margin:4px; }
+</style>

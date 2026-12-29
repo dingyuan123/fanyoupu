@@ -6,6 +6,7 @@ with tempfile.TemporaryDirectory() as td:
     sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];sock.close()
     url=f"http://127.0.0.1:{port}"
     env=dict(os.environ,FYP_DB=str(Path(td)/"smoke.sqlite3"),FYP_TEST_URL=url)
+    env.pop("FYP_POSTGRES_DSN", None)
     p=subprocess.Popen([sys.executable,"-m","uvicorn","app.main:app","--host","127.0.0.1","--port",str(port),"--log-level","warning"],cwd=ROOT/"server",env=env)
     try:
         for i in range(100):

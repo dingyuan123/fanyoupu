@@ -1,0 +1,7827 @@
+[
+  {
+    "id": "tomato",
+    "name": "番茄炒蛋",
+    "time": 10,
+    "description": "酸甜开胃，简单又下饭",
+    "photo": "tomato",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "番茄",
+        "qty": 2,
+        "unit": "个",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 3,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "番茄洗净切块，鸡蛋打散。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加入少量油，倒入蛋液炒至完全凝固，盛出。",
+        "seconds": 0
+      },
+      {
+        "text": "炒番茄至软烂出汁，加入鸡蛋翻匀。",
+        "seconds": 120
+      },
+      {
+        "text": "少量盐调味，装盘。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "bok",
+    "name": "蒜蓉小白菜",
+    "time": 8,
+    "description": "鲜嫩清爽，家常搭配",
+    "photo": "bok",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "小白菜",
+        "qty": 250,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "小白菜洗净沥干，大蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加油，蒜末炒香。",
+        "seconds": 0
+      },
+      {
+        "text": "放入小白菜，翻炒至菜茎熟软。",
+        "seconds": 120
+      },
+      {
+        "text": "少量盐调味后盛出。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "rice",
+    "name": "米饭",
+    "time": 25,
+    "description": "软糯香甜的主食",
+    "photo": "rice",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 150,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "淘洗大米，按电饭煲说明加水。",
+        "seconds": 0
+      },
+      {
+        "text": "使用电饭煲煮饭模式，等待完成提示。",
+        "seconds": 0
+      },
+      {
+        "text": "确认米饭熟透，稍焖后盛出。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "pepper",
+    "name": "青椒炒肉",
+    "time": 15,
+    "description": "鲜香下饭",
+    "photo": "pepper",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "青椒",
+        "qty": 150,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "猪肉切薄片，青椒洗净切块，生熟砧板分开。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加少量油，肉片炒至完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒和蒜末炒熟，调味装盘。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "家常",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "cucumber",
+    "name": "清炒黄瓜",
+    "time": 8,
+    "description": "爽口的家常配菜",
+    "photo": "upload-f70f4ad0dd078163ebaf957eab4f89b0cfcdde047911314e4e049f7db9a627af",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "黄瓜",
+        "qty": 250,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "黄瓜洗净切片，蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加油炒香大蒜，放入黄瓜炒熟。",
+        "seconds": 120
+      },
+      {
+        "text": "调味装盘。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "potato",
+    "name": "土豆丝",
+    "time": 12,
+    "description": "脆嫩爽口",
+    "photo": "upload-9f877a8f9263ebf5b697c1cd3f463420f80d76054604a70cc44b522d7374645b",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "qty": 300,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "选无发绿发芽的土豆，去皮洗净切丝，冲洗沥干。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加油，翻炒土豆丝至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "少量盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "egg",
+    "name": "葱花蒸蛋",
+    "time": 16,
+    "description": "嫩滑温和",
+    "photo": "egg",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "qty": 3,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "小葱",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "鸡蛋打散，加约蛋液1.5倍温水拌匀。",
+        "seconds": 0
+      },
+      {
+        "text": "耐热碗放蒸架，蒸至蛋液完全凝固。",
+        "seconds": 600
+      },
+      {
+        "text": "确认中心凝固熟透，撒洗净葱花。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "tofu",
+    "name": "家常煎豆腐",
+    "time": 15,
+    "description": "外香内嫩",
+    "photo": "upload-6cccfec100dddd9210dc42d6aaa085b18ead6f0b33540cc8477704b58e3e26b4",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "qty": 300,
+        "unit": "克",
+        "category": "豆制品",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "豆腐沥干切片，大蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加油，豆腐两面煎熟。",
+        "seconds": 0
+      },
+      {
+        "text": "加入蒜末翻炒，少量盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "家常",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "noodles",
+    "name": "青菜汤面",
+    "time": 15,
+    "description": "一碗暖乎乎的面",
+    "photo": "upload-b816df28368ae4f7a2bdaa58b9af264b8927ee77cf295e1524a121dcd0812043",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "面条",
+        "qty": 200,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "小白菜",
+        "qty": 150,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "小白菜洗净，锅中加水煮开。",
+        "seconds": 0
+      },
+      {
+        "text": "按面条包装说明煮熟，下青菜煮熟。",
+        "seconds": 0
+      },
+      {
+        "text": "调味后盛出。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "pumpkin",
+    "name": "蒸南瓜",
+    "time": 20,
+    "description": "软糯香甜",
+    "photo": "upload-2feb9c2057dbbd399b14d0f8109a450de7a41b80ed517fbb5451a85429b2ac48",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "南瓜",
+        "qty": 300,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "南瓜洗净去籽，切块。",
+        "seconds": 0
+      },
+      {
+        "text": "放蒸架，蒸至中心软熟。",
+        "seconds": 900
+      },
+      {
+        "text": "小心热气，取出装盘。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "banana-oats",
+    "name": "香蕉燕麦粥",
+    "time": 12,
+    "description": "软糯香甜的快手早餐",
+    "photo": "upload-4c002d3736568be9c24a3040d6d49a300e126ad72e62d71982eb5af814f946b3",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "燕麦片",
+        "qty": 80,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "香蕉",
+        "qty": 2,
+        "unit": "个",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 500,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "锅中加水烧开，倒入燕麦片，转小火搅拌。",
+        "seconds": 0
+      },
+      {
+        "text": "按包装说明煮至燕麦软糯，期间搅拌防粘。",
+        "seconds": 300
+      },
+      {
+        "text": "香蕉切片，盛粥后铺在上面。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐"
+    ]
+  },
+  {
+    "id": "corn-egg-pancake",
+    "name": "玉米鸡蛋饼",
+    "time": 15,
+    "description": "带着玉米甜味的早餐小饼",
+    "photo": "upload-3111d928cef0cc7daa72c09cf21c5cbbacd21fc8337c9e2f4ba91b922bf19fb5",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "玉米粒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "面粉",
+        "qty": 60,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "鸡蛋打散，与面粉和水拌成无干粉的面糊，再拌入玉米粒。",
+        "seconds": 0
+      },
+      {
+        "text": "平底锅刷薄油，小火摊成薄饼。",
+        "seconds": 0
+      },
+      {
+        "text": "底部定型后翻面，煎至两面金黄且中心无湿面糊。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐"
+    ]
+  },
+  {
+    "id": "steamed-sweet-potato",
+    "name": "蒸红薯",
+    "time": 30,
+    "description": "早餐或晚餐都能搭配的粗粮",
+    "photo": "upload-4e732e854b3fdab6834b7756d7224eaa0782a50ec94ab9dc6c18a3b93a4376da",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "红薯",
+        "qty": 400,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "红薯刷洗干净，切成大小接近的块。",
+        "seconds": 0
+      },
+      {
+        "text": "水开后放入蒸锅蒸，能用筷子轻松穿透即可。",
+        "seconds": 1200
+      }
+    ],
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "millet-pumpkin-porridge",
+    "name": "小米南瓜粥",
+    "time": 35,
+    "description": "小米清香，南瓜带自然甜味",
+    "photo": "millet-pumpkin-porridge",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "小米",
+        "qty": 80,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "南瓜",
+        "qty": 200,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "小米淘洗，南瓜去皮去籽后切小块。",
+        "seconds": 0
+      },
+      {
+        "text": "倒入电饭煲加水，选煮粥模式，水位不超过说明书上限。",
+        "seconds": 0
+      },
+      {
+        "text": "煮至小米和南瓜软熟，按喜好把部分南瓜压碎。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "scallion-egg-noodles",
+    "name": "葱香荷包蛋面",
+    "time": 15,
+    "description": "一锅出锅的暖汤面",
+    "photo": "upload-62004b32948e262b7e6841b0e135d1454a61990f134260f57bb21e5fcb6d5ad2",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "面条",
+        "qty": 160,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "小葱",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 650,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "烧开水，放入面条并轻搅散。",
+        "seconds": 0
+      },
+      {
+        "text": "小火打入鸡蛋，煮至蛋白和蛋黄凝固、面条熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "盛出后撒葱花、用少量盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "broccoli-garlic",
+    "name": "蒜香西兰花",
+    "time": 12,
+    "description": "翠绿爽口的家常配菜",
+    "photo": "upload-279701f08b3d4634820ca42d2cd556dcb4bb1b45a612de7dd709f9f3b40b2730",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "qty": 300,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 6,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "西兰花掰成小朵洗净，大蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "西兰花下沸水焯至颜色变深，捞出沥水。",
+        "seconds": 60
+      },
+      {
+        "text": "炒香蒜末后下西兰花翻炒至熟，少量盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "carrot-eggs",
+    "name": "胡萝卜炒蛋",
+    "time": 12,
+    "description": "蛋香和胡萝卜甜味很搭",
+    "photo": "upload-c7d45aeb65ac1697bcfc3fc1d6aa7d7d852a05fb775e66b046705c208eca7042",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "胡萝卜",
+        "qty": 200,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 3,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜擦细丝，鸡蛋打散。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加部分油，将蛋液炒至凝固后盛出。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒软胡萝卜，回锅拌入炒蛋并加盐。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "mushroom-chicken",
+    "name": "香菇滑鸡",
+    "time": 20,
+    "description": "香菇吸饱鸡肉汤汁",
+    "photo": "mushroom-chicken",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "鸡腿肉",
+        "qty": 260,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "鲜香菇",
+        "qty": 160,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "淀粉",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "鲜香菇清洗切片，鸡腿肉切小块，拌生抽和淀粉。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅下油，鸡肉翻炒至表面变色后放香菇。",
+        "seconds": 0
+      },
+      {
+        "text": "加水盖锅小火焖煮，确认鸡肉内部熟透后收汁。",
+        "seconds": 360
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "家常",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "celery-pork",
+    "name": "芹菜炒肉丝",
+    "time": 15,
+    "description": "清脆芹菜搭配家常肉丝",
+    "photo": "upload-7f3467f47c0798ad0121801669b9e0fc24f5c25ec55a2651a872061e8305da2f",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "芹菜",
+        "qty": 220,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "猪瘦肉",
+        "qty": 180,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "芹菜切段，猪肉切细丝后用生抽、淀粉抓匀。",
+        "seconds": 0
+      },
+      {
+        "text": "肉丝下热锅炒散炒熟，先盛出。",
+        "seconds": 0
+      },
+      {
+        "text": "芹菜炒至断生后倒回肉丝，翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "家常",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "zucchini-mushroom",
+    "name": "西葫芦炒口蘑",
+    "time": 12,
+    "description": "两样食材就能做的清爽配菜",
+    "photo": "upload-999261407febc01c60b75dd2ea209a33e3543ebbec74e356b945464ec25eba97",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "西葫芦",
+        "qty": 250,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "口蘑",
+        "qty": 160,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 6,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "西葫芦和口蘑分别洗净切片，大蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "爆香蒜末，先炒口蘑至软熟。",
+        "seconds": 0
+      },
+      {
+        "text": "下西葫芦炒熟，与口蘑拌匀后用盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "shrimp-cucumber",
+    "name": "虾仁炒黄瓜",
+    "time": 15,
+    "description": "鲜虾仁配脆黄瓜",
+    "photo": "upload-9c858311511708058454754155ce2f644367c9be7827576a62a190075c3a0e0c",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "虾仁",
+        "qty": 180,
+        "unit": "克",
+        "category": "水产",
+        "scalable": true
+      },
+      {
+        "name": "黄瓜",
+        "qty": 230,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 6,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 7,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "虾仁提前冷藏解冻，擦干表面水分，黄瓜切片、生姜切丝。",
+        "seconds": 0
+      },
+      {
+        "text": "下姜丝和虾仁翻炒至虾肉变得不透明。",
+        "seconds": 0
+      },
+      {
+        "text": "加入黄瓜快炒，确认虾仁熟透后少量盐调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "tomato-tofu-soup",
+    "name": "番茄豆腐汤",
+    "time": 16,
+    "description": "酸鲜开胃的家常汤",
+    "photo": "tomato-tofu-soup",
+    "kind": "汤羹",
+    "ingredients": [
+      {
+        "name": "番茄",
+        "qty": 2,
+        "unit": "个",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "嫩豆腐",
+        "qty": 240,
+        "unit": "克",
+        "category": "豆制品",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 650,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "番茄切小块，嫩豆腐切丁。",
+        "seconds": 0
+      },
+      {
+        "text": "少油炒软番茄，加水烧开。",
+        "seconds": 0
+      },
+      {
+        "text": "轻轻倒入豆腐，小火煮透后加盐。",
+        "seconds": 240
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 1,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "winter-melon-mushroom-soup",
+    "name": "冬瓜口蘑汤",
+    "time": 20,
+    "description": "清甜冬瓜和鲜口蘑的搭配",
+    "photo": "upload-907d702c5e8eab2b32736c4485b183b7e93782d543b762c7ebdd3737b38607c7",
+    "kind": "汤羹",
+    "ingredients": [
+      {
+        "name": "冬瓜",
+        "qty": 350,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "口蘑",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 5,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "冬瓜去皮去瓤后切薄片，口蘑洗净切片。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中水煮开，下姜、冬瓜和口蘑。",
+        "seconds": 0
+      },
+      {
+        "text": "小火煮至冬瓜透明、口蘑软熟，加盐调味。",
+        "seconds": 600
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "spinach-egg-soup",
+    "name": "菠菜蛋花汤",
+    "time": 12,
+    "description": "细软的蛋花配嫩菠菜",
+    "photo": "upload-a2abe3a9e264a1178d5b3875c4760555f681e781d968a99223f0d8d9d080651a",
+    "kind": "汤羹",
+    "ingredients": [
+      {
+        "name": "菠菜",
+        "qty": 150,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 650,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "菠菜洗净焯水后捞出切段，鸡蛋打散。",
+        "seconds": 0
+      },
+      {
+        "text": "另烧开清水，放入菠菜。",
+        "seconds": 0
+      },
+      {
+        "text": "保持汤轻滚，缓缓淋入蛋液，煮至蛋花完全凝固再调味。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "rice-cooker-mushroom-rice",
+    "name": "电饭煲香菇焖饭",
+    "time": 40,
+    "description": "用电饭煲完成的一锅饭",
+    "photo": "upload-b1b60930a0083ce58741b169131cacef8244e3407b60d6f4ecc0a494eba45ca9",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 160,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "鲜香菇",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "玉米粒",
+        "qty": 80,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘净，鲜香菇和胡萝卜切丁。",
+        "seconds": 0
+      },
+      {
+        "text": "按电饭煲煮米饭刻度加水，再放入菜丁、玉米和生抽。",
+        "seconds": 0
+      },
+      {
+        "text": "按煮饭模式煮熟，程序完成后拌匀。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "电饭煲",
+    "taste": "家常",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "rice-cooker-chicken-rice",
+    "name": "电饭煲鸡腿饭",
+    "time": 45,
+    "description": "鸡肉与米饭一锅煮",
+    "photo": "upload-32c38bcc027173d18c1d1f2b77b70eb283428c15ff75570da0c8a0e8440cdf61",
+    "kind": "主食",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 160,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "鸡腿肉",
+        "qty": 240,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 6,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "鸡腿肉切成小块，与姜和生抽拌匀，胡萝卜切丁。",
+        "seconds": 0
+      },
+      {
+        "text": "淘米并按煮饭刻度加水，铺入鸡块和胡萝卜，选择标准煮饭模式。",
+        "seconds": 0
+      },
+      {
+        "text": "程序结束后确认鸡肉中心熟透；若未熟透，继续加热至熟透后再食用。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "电饭煲",
+    "taste": "家常",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "steamed-bass",
+    "name": "姜葱清蒸鲈鱼",
+    "time": 25,
+    "description": "姜葱提香的清蒸鱼",
+    "photo": "upload-7a9191fe5c5c5e977eca06cb22b4a5dfa5dc1b2eea91eb211648da64de26fe09",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "鲈鱼",
+        "qty": 450,
+        "unit": "克",
+        "category": "水产",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 12,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "小葱",
+        "qty": 15,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "处理干净的鲈鱼擦去水分，表面划刀，铺姜葱。",
+        "seconds": 0
+      },
+      {
+        "text": "水开后上锅蒸至鱼肉熟透，厚处应能轻松分离，时间视鱼的大小调整。",
+        "seconds": 540
+      },
+      {
+        "text": "用少量盐调味，上桌分食时注意鱼刺。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "steamed-tofu-egg",
+    "name": "豆腐蒸蛋",
+    "time": 20,
+    "description": "嫩豆腐和蒸蛋的软滑组合",
+    "photo": "upload-b57f8450f6d8edffbffe25af907d84d71ba47423b7c6a74153ba62d11ae142fc",
+    "kind": "主菜",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "qty": 220,
+        "unit": "克",
+        "category": "豆制品",
+        "scalable": true
+      },
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 130,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "嫩豆腐切小块放入耐热碗。",
+        "seconds": 0
+      },
+      {
+        "text": "蛋液打匀，加水和少量盐后倒入碗中。",
+        "seconds": 0
+      },
+      {
+        "text": "盖耐热盖隔水蒸，直到中心凝固熟透。",
+        "seconds": 720
+      }
+    ],
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "sesame-free-cabbage",
+    "name": "蒜香手撕包菜",
+    "time": 10,
+    "description": "脆嫩的家常快炒",
+    "photo": "upload-e4c0be493483ebbfb08cdd3926df8c1c36a9622ba0c6e565b8531bc89eab53c1",
+    "kind": "配菜",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "qty": 300,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "大蒜",
+        "qty": 2,
+        "unit": "瓣",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "包菜洗净沥水，撕成小片，大蒜切片。",
+        "seconds": 0
+      },
+      {
+        "text": "热锅加油，下蒜片和包菜快速翻炒。",
+        "seconds": 0
+      },
+      {
+        "text": "包菜熟软后加盐翻匀。",
+        "seconds": 0
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "tomato-potato-soup",
+    "name": "番茄土豆汤",
+    "time": 25,
+    "description": "软绵土豆配酸甜番茄汤",
+    "photo": "upload-987b3f1761b6b6e3b2c85403df78c9a979ded5e81195b60f50cd77399a7f93bb",
+    "kind": "汤羹",
+    "ingredients": [
+      {
+        "name": "番茄",
+        "qty": 2,
+        "unit": "个",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "土豆",
+        "qty": 230,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 700,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": false
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": false
+      }
+    ],
+    "steps": [
+      {
+        "text": "番茄切块，选无发绿发芽的土豆去皮切小块。",
+        "seconds": 0
+      },
+      {
+        "text": "少油炒软番茄，加入土豆和水烧开。",
+        "seconds": 0
+      },
+      {
+        "text": "煮至土豆能用筷子轻松穿透，再加盐。",
+        "seconds": 900
+      }
+    ],
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ]
+  },
+  {
+    "id": "wikibooks-33134",
+    "name": "东北大拉皮",
+    "time": 20,
+    "description": "芝麻酱拌宽粉皮，配三色蔬菜和鸡丝",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "即食拉皮",
+        "qty": 200,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "黄瓜",
+        "qty": 80,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 40,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "紫甘蓝",
+        "qty": 40,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "熟鸡胸肉",
+        "qty": 60,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "芝麻酱",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "米醋",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "凉开水",
+        "qty": 20,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "按包装说明处理即食拉皮，沥干后剪成短段。",
+        "seconds": 0
+      },
+      {
+        "text": "洗净蔬菜切细丝，把熟鸡胸肉撕成细条。",
+        "seconds": 0
+      },
+      {
+        "text": "凉开水分次拌入芝麻酱，搅顺后加入米醋和生抽。",
+        "seconds": 0
+      },
+      {
+        "text": "将拉皮、鸡丝和蔬菜放进大碗，淋酱拌匀。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-634d6b6ae968e7e038849f25526670b509d2fbba3731bf69f59ccfc92b111d64",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E4%B8%9C%E5%8C%97%E5%A4%A7%E6%8B%89%E7%9A%AE",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-8235",
+    "name": "咖喱鱼蛋",
+    "time": 20,
+    "description": "椰香咖喱汁裹住弹嫩鱼丸",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "ingredients": [
+      {
+        "name": "熟鱼丸",
+        "qty": 250,
+        "unit": "克",
+        "category": "水产",
+        "scalable": true
+      },
+      {
+        "name": "洋葱",
+        "qty": 60,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "咖喱粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "椰浆",
+        "qty": 80,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 150,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "洋葱切丁，蒜切末，按包装说明解冻鱼丸。",
+        "seconds": 0
+      },
+      {
+        "text": "热油炒软洋葱，加蒜末和咖喱粉小火炒香。",
+        "seconds": 0
+      },
+      {
+        "text": "倒水搅匀，加入鱼丸，煮沸后转小火煮至中心热透。",
+        "seconds": 0
+      },
+      {
+        "text": "倒入椰浆，加盐调味，小火搅至酱汁能挂住鱼丸。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-6f7f183b053f9edc5537e16cdfb63c0624a0522bf31cf6d53402430b4fb04bdb",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E5%92%96%E5%96%B1%E9%B1%BC%E8%9B%8B",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-7278",
+    "name": "回锅肉",
+    "time": 45,
+    "description": "肉片煸至卷边，最后下蒜苗保留清香",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "ingredients": [
+      {
+        "name": "猪五花肉",
+        "qty": 250,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "蒜苗",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 8,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "郫县豆瓣酱",
+        "qty": 12,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 800,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "五花肉切成约三厘米厚的长条，与姜片冷水入锅。",
+        "seconds": 0
+      },
+      {
+        "text": "水开撇沫，转中小火煮至肉熟透，捞出放凉切薄片。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜苗分开切茎和叶。肉片下锅中火煸出油，炒至边缘微卷。",
+        "seconds": 0
+      },
+      {
+        "text": "拨开肉片，小火炒香豆瓣酱，先下蒜苗茎，再加叶和生抽翻炒至断生。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-cb7ca7003692e8c790272c8191eb2a769ff83173f9212711306e937265f40d59",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E5%9B%9E%E9%94%85%E8%82%89",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-8798",
+    "name": "水煮肉片",
+    "time": 30,
+    "description": "里脊薄片滑嫩，白菜吸满椒香汤汁",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "ingredients": [
+      {
+        "name": "猪里脊肉",
+        "qty": 220,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "白菜",
+        "qty": 200,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 5,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 8,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 8,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "郫县豆瓣酱",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "花椒",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "干辣椒",
+        "qty": 3,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 500,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "里脊逆纹切薄片，用生抽和淀粉拌匀。白菜切块，姜蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "用一半油炒熟白菜，盛入深碗。",
+        "seconds": 0
+      },
+      {
+        "text": "余油小火炒香花椒、干辣椒、姜蒜末和豆瓣酱，加水烧开。",
+        "seconds": 0
+      },
+      {
+        "text": "逐片下肉，稍定形后轻推散，保持沸腾至肉片全部熟透，连汤倒在白菜上。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-608aa89522c2b0b62c1c1a19072a9d28101c2d33b689c502a5ade265afb02ba5",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E6%B0%B4%E7%85%AE%E8%82%89%E7%89%87",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-16509",
+    "name": "清甜番薯糖水",
+    "time": 25,
+    "description": "红薯小火煮软，出锅前加少量冰糖",
+    "kind": "汤羹",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "红薯",
+        "qty": 300,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "冰糖",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 600,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "红薯削皮切两厘米小块，冲掉表面淀粉。",
+        "seconds": 0
+      },
+      {
+        "text": "红薯和水入锅，煮开后转小火煮十五分钟。",
+        "seconds": 900
+      },
+      {
+        "text": "用筷子试一下，能轻松穿透后加入冰糖，搅至融化。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-2d2f146e1f7eaf9a5bd08775a1c55c8487990c3db23829b47705ad5cfa14a89e",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E6%B8%85%E7%94%9C%E7%95%AA%E8%96%AF%E7%B3%96%E6%B0%B4",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-12260",
+    "name": "红烧肉",
+    "time": 85,
+    "description": "慢炖入味，最后收出浓亮酱汁",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪五花肉",
+        "qty": 350,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "葱",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "冰糖",
+        "qty": 12,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 20,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "老抽",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 600,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "五花肉切三厘米方块，姜切片，葱切段。",
+        "seconds": 0
+      },
+      {
+        "text": "肉块放入锅中，中小火煸至表面微黄，盛出多余油脂。",
+        "seconds": 0
+      },
+      {
+        "text": "下葱姜、冰糖、生抽和老抽翻匀，加水煮沸。",
+        "seconds": 0
+      },
+      {
+        "text": "加盖小火炖约一小时，中途检查水量，避免烧干。",
+        "seconds": 3600
+      },
+      {
+        "text": "肉块熟透软糯后开盖收汁，轻翻至酱汁裹住肉块。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-ab1c869df543bdb0484a31d7dbf113b1c46dfb8bafd66ea3e1cbcb8b546ec32e",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E7%BA%A2%E7%83%A7%E8%82%89",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-15387",
+    "name": "鱼香肉丝",
+    "time": 25,
+    "description": "泡椒搭配糖醋汁，肉丝嫩滑、木耳爽脆",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "水发木耳",
+        "qty": 50,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 70,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "泡椒",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 5,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "葱",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "米醋",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "白糖",
+        "qty": 12,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 10,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 30,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "猪肉、木耳和胡萝卜切丝。肉丝拌入一半淀粉，葱姜蒜和泡椒切末。",
+        "seconds": 0
+      },
+      {
+        "text": "用生抽、米醋、白糖、水和剩余淀粉调汁。",
+        "seconds": 0
+      },
+      {
+        "text": "热油滑炒肉丝至熟透盛出。炒香泡椒和姜蒜，加入木耳和胡萝卜炒熟。",
+        "seconds": 0
+      },
+      {
+        "text": "肉丝回锅，搅匀调汁后倒入，翻炒到汁变浓，撒葱末。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-4f71c9fda1092b550a461ce5a2fc3b6f82086d4b9fa4b24bd74260ee90642469",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E9%B1%BC%E9%A6%99%E8%82%89%E4%B8%9D",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-35090",
+    "name": "鸡蛋布丁",
+    "time": 25,
+    "description": "温牛奶与蛋液过筛后蒸，质地更细滑",
+    "kind": "配菜",
+    "equipment": "蒸锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "牛奶",
+        "qty": 200,
+        "unit": "毫升",
+        "category": "乳制品",
+        "scalable": true
+      },
+      {
+        "name": "白糖",
+        "qty": 12,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "牛奶稍稍温热，搅入白糖，放至温凉。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡蛋打散，慢慢加入牛奶搅匀，过筛分装到两个耐热小碗。",
+        "seconds": 0
+      },
+      {
+        "text": "盖上小碟，蒸锅上汽后中小火蒸十五分钟。",
+        "seconds": 900
+      },
+      {
+        "text": "检查中心，若仍有流动蛋液，继续蒸至完全凝固。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-0f1f7b759bf410230124676c0a732bc6ce274a5bc3c8588304e05e2a5eeb2612",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E9%B8%A1%E8%9B%8B%E5%B8%83%E4%B8%81",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-12390",
+    "name": "麻婆豆腐",
+    "time": 25,
+    "description": "花椒提香，薄芡让豆腐更入味",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "qty": 300,
+        "unit": "克",
+        "category": "豆制品",
+        "scalable": true
+      },
+      {
+        "name": "猪肉末",
+        "qty": 100,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 8,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "郫县豆瓣酱",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "花椒粉",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "葱",
+        "qty": 8,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 180,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "豆腐切小方块，葱蒜切末，取少量水调开淀粉。",
+        "seconds": 0
+      },
+      {
+        "text": "热油炒散肉末，炒至熟透后加入蒜末和豆瓣酱炒香。",
+        "seconds": 0
+      },
+      {
+        "text": "加入剩余水煮开，轻放豆腐，小火煮五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "分次淋入水淀粉，轻推锅底，煮至汤汁浓稠，撒花椒粉和葱末。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-c236310822c477a8a6996d9c6ad53e51d3afe8b50645a94a99cfef5e6c8217b6",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-8807",
+    "name": "三杯鸡",
+    "time": 35,
+    "description": "姜蒜和九层塔给鸡腿肉添香",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "去骨鸡腿肉",
+        "qty": 350,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "姜",
+        "qty": 15,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 15,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "九层塔",
+        "qty": 10,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 20,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "米酒",
+        "qty": 30,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "白糖",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 100,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "姜切片，蒜剥皮，鸡腿肉切成大小相近的块。",
+        "seconds": 0
+      },
+      {
+        "text": "芝麻油小火煸香姜片和蒜，放入鸡块炒至表面微黄。",
+        "seconds": 0
+      },
+      {
+        "text": "加入米酒、生抽、糖和水，煮开后加盖中小火焖十五分钟。",
+        "seconds": 900
+      },
+      {
+        "text": "确认鸡块中心熟透后开盖收汁，加入九层塔翻匀即出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-61382077891dbc6cb770131e5e891bc5f4e23926dd2b20c49fd884a46573a38c",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%AD%9C/%E4%B8%89%E6%9D%AF%E9%9B%9E",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-33826",
+    "name": "炒豆芽",
+    "time": 12,
+    "description": "豆芽配韭菜，旺火快炒保留脆感",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "绿豆芽",
+        "qty": 250,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "韭菜",
+        "qty": 50,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "豆芽洗净沥干，韭菜切短段，蒜切片。",
+        "seconds": 0
+      },
+      {
+        "text": "锅热倒油，炒香蒜片，放入豆芽大火翻炒。",
+        "seconds": 0
+      },
+      {
+        "text": "豆芽变软后加入韭菜和盐，继续翻炒至全部熟透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-a8ec87813c1870e4c3ff8b0d3f7f0e2d3fb038de4571c5b983cca0f6a8572682",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%AD%9C/%E7%82%92%E8%B1%86%E8%8A%BD",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "wikibooks-7154",
+    "name": "炖豆腐汤",
+    "time": 20,
+    "description": "清汤慢煮豆腐，点少许生抽提鲜",
+    "kind": "汤羹",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "qty": 240,
+        "unit": "克",
+        "category": "豆制品",
+        "scalable": true
+      },
+      {
+        "name": "无盐鸡汤",
+        "qty": 500,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 6,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "葱",
+        "qty": 6,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "嫩豆腐切小块，葱切末。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中倒入鸡汤煮开，沿锅边滑入豆腐。",
+        "seconds": 0
+      },
+      {
+        "text": "转小火炖十分钟，加入生抽，撒葱末后再次煮开。",
+        "seconds": 600
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-c9eeab6bf852d282cd2b711c509fdaba6bca1b4dcc96d0b1dfd16155d33b356d",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "source": {
+      "page": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%AD%9C/%E7%87%89%E8%B1%86%E8%85%90%E6%B9%AF",
+      "author": "维基教科书贡献者",
+      "license": "CC BY-SA 4.0",
+      "changes": "重新编写两人份配料与步骤"
+    }
+  },
+  {
+    "id": "gen-e10960c330e8",
+    "name": "青椒炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配青椒分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "青椒",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "青椒洗净，去蒂去籽，切成菱形片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入青椒，炒到表面微微起皱。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-262531af2114e856fb25e42f745a917356cafc07312e86c68daaa6b31bc53d55",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-d5bf4ef9c082",
+    "name": "土豆炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配土豆分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "土豆",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "土豆洗净，削皮切薄片，冲去表面淀粉后沥干。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入土豆，中小火煎炒至两面微黄、中心软熟。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-6bb4a30eaf168779d5078c3d042504d2f9c543ff5dd35b8bbe48838ed3780f5d",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-c5219d78d5cc",
+    "name": "西兰花炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配西兰花分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "西兰花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "西兰花洗净，分成小朵，粗梗去皮切薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入西兰花，加50毫升水，小火加盖焖炒至花梗熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-e232ddf6559b343adfd55441eaa71250474ad360b7e92fcafcfcd5e7e59a2956",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-49a99fec1eb1",
+    "name": "菜花炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配菜花分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "菜花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "菜花洗净，掰成小朵，较厚的梗对半切开。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入菜花，加50毫升水，小火加盖焖炒至梗部能轻松扎透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-c7c4322922c108c21aed4206917571f14c0caf587e41bed7cf97ee8ea27740f6",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-d2308dbb46ee",
+    "name": "白菜炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配白菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "白菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "白菜洗净，菜帮斜切，叶子撕小块，分开放。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入白菜，先炒软菜帮，再加叶子炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-1b5a34ae353bde5403eca3ebb1b199cb07b78310d524ad974a6ef483ef52856e",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-14a63e562bd6",
+    "name": "包菜炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配包菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "包菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "包菜洗净，去掉硬芯，把叶片撕成小块。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入包菜，大火炒至叶边略焦、菜梗变软。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-e571833ab21893a77af1085cdf3784951e3f05bed18eac9b45cb0da50ea94c20",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-ab70110959b1",
+    "name": "芹菜炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配芹菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "芹菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "芹菜洗净，撕去粗筋，斜切成短段。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入芹菜，大火炒至颜色转深、茎段断生。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-5fce3d31db9492c5c048fdbc9d639799a78d297eb28448da6dc78c46918a5f1d",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-1a0f3526c84a",
+    "name": "洋葱炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配洋葱分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "洋葱",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "洋葱洗净，剥掉外皮，顺纹切成细条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入洋葱，中火炒至边缘透明，带出甜味。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-87c809f48b5d7ff56f0ff7af687d026749ff2b61b07481e65eb035825908c15e",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-6ad1e660098b",
+    "name": "胡萝卜炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配胡萝卜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜洗净，削皮后切细丝。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入胡萝卜，中火炒至变软，油色微微发黄。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-720b3ed426bec296160a71fda3a9be622cb0d4516445d32b16e4b941df475c89",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-5ada8e5fb519",
+    "name": "木耳炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配木耳分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "水发木耳",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "水发木耳洗净，用已泡发的木耳，去根撕小朵。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入水发木耳，加50毫升水，盖锅盖小火焖至完全熟透，关小火再揭盖。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-2d8c7fdd68a409b89a704ffede3f02c7fb3adc1ee99dd52cbcc67998bf977203",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-bdd3ca653863",
+    "name": "香菇炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配香菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "香菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "香菇洗净，去硬蒂，菌盖切成薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入香菇，中火炒出水分，继续炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-b3ef2b6650dbcc4b160fbfceaff49d109ce895310eb135a3ddd2d3ec638ce95e",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-d521660c7f4b",
+    "name": "平菇炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配平菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "平菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "平菇洗净，去根后顺纹撕成小条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入平菇，先炒出水分，再翻炒至完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-987ec860c6fa7e7e4a53f3c94b15c2de16b1864c051bb7b7049a3cac3d5585f8",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-33460a37e9fb",
+    "name": "杏鲍菇炒牛肉",
+    "time": 25,
+    "description": "AI 生成 · 牛肉逆纹切薄片，搭配杏鲍菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "杏鲍菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "杏鲍菇洗净，切成薄片，再改刀切条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉逆纹切薄片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开牛肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入杏鲍菇，平铺煎至两面金黄、完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "牛肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-f92eb19438979e4faff2c4ea368f1e017405c6f3ea13cade0021a33c80cb5e61",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-062b2193c5f9",
+    "name": "土豆炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配土豆分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "土豆",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "土豆洗净，削皮切薄片，冲去表面淀粉后沥干。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入土豆，中小火煎炒至两面微黄、中心软熟。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-8aeef363aea91be250cc71b22303edd269bbad803a55e780c53091e660465eac",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-de1b599a67dc",
+    "name": "白菜炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配白菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "白菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "白菜洗净，菜帮斜切，叶子撕小块，分开放。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入白菜，先炒软菜帮，再加叶子炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-2ad7dd3e55faf72ca93461a863f2685c07b6d50bd2638abacb9ef3b71a9b1aef",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-50083cb32cad",
+    "name": "包菜炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配包菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "包菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "包菜洗净，去掉硬芯，把叶片撕成小块。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入包菜，大火炒至叶边略焦、菜梗变软。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-75dab7684aad536547c1e1c4985f331c52368bdbd291fea139955e61aa5ecfd1",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-0c5e603ed3b6",
+    "name": "洋葱炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配洋葱分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "洋葱",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "洋葱洗净，剥掉外皮，顺纹切成细条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入洋葱，中火炒至边缘透明，带出甜味。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-72bb6d1cf337a5927bddfddbcc4e9e2adea7f689c495da932a8fdec9176a2ace",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-4fc1af33d1a2",
+    "name": "胡萝卜炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配胡萝卜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜洗净，削皮后切细丝。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入胡萝卜，中火炒至变软，油色微微发黄。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-76b746d812aa88a4e7c409526c3ed10b970938ffd0eeeaa76330c55b9fcf00a5",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-a9a33b2758c2",
+    "name": "木耳炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配木耳分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "水发木耳",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "水发木耳洗净，用已泡发的木耳，去根撕小朵。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入水发木耳，加50毫升水，盖锅盖小火焖至完全熟透，关小火再揭盖。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-21c25bcec03df2dda08a8c196b426062a371b2d874291c314dc88a72bf13d2a2",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-7e0f748ed3ba",
+    "name": "香菇炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配香菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "香菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "香菇洗净，去硬蒂，菌盖切成薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入香菇，中火炒出水分，继续炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-9139f4c1752b1d2c7e44e7ef8580a20e933515e3193267cfb53e2e6d699cf072",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-84a0355db7d6",
+    "name": "平菇炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配平菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "平菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "平菇洗净，去根后顺纹撕成小条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入平菇，先炒出水分，再翻炒至完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-f32d202c17ee5b677d3c90a689a0980ced474186100800ad8d913633be4e3ad2",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-4fb645a76029",
+    "name": "莲藕炒肉丝",
+    "time": 25,
+    "description": "AI 生成 · 猪瘦肉切成均匀的细丝，搭配莲藕分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "猪瘦肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "莲藕",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "莲藕洗净，去皮切薄片，冲净表面淀粉后沥干。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉切成均匀的细丝，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开猪瘦肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入莲藕，中火翻炒至藕片熟透，仍有脆感。",
+        "seconds": 0
+      },
+      {
+        "text": "猪瘦肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-e61f5f95b2fa44a1eda34080b8706e963b39d3e2425b1b91487ee37100266c2b",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-0e0c837eb3a9",
+    "name": "青椒炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配青椒分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "青椒",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "青椒洗净，去蒂去籽，切成菱形片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入青椒，炒到表面微微起皱。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-b375f6582b886e37aaf86722ae35ebbfe26e6be11e0b5956b36ac181b78ff295",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-c88d53578226",
+    "name": "西兰花炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配西兰花分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "西兰花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "西兰花洗净，分成小朵，粗梗去皮切薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入西兰花，加50毫升水，小火加盖焖炒至花梗熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-e1493c6d0a1d13d5f69ad09f2a2a7d08bd1342b413c10eda949c0b6930a424a4",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-3f3fba95789e",
+    "name": "菜花炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配菜花分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "菜花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "菜花洗净，掰成小朵，较厚的梗对半切开。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入菜花，加50毫升水，小火加盖焖炒至梗部能轻松扎透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-c08a05f05e5194f6d38716adf8fbbbb488caed5b56d70131e5914739cab7a697",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-28290a85af52",
+    "name": "芹菜炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配芹菜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "芹菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "芹菜洗净，撕去粗筋，斜切成短段。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入芹菜，大火炒至颜色转深、茎段断生。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-3a38a94e4ff0d0a6803ad1e130ee1ceb7aca28c82df8c2699749814594dd7e30",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-d52f6486583a",
+    "name": "洋葱炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配洋葱分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "洋葱",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "洋葱洗净，剥掉外皮，顺纹切成细条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入洋葱，中火炒至边缘透明，带出甜味。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-4d895de49449150ceebb767a7ff16851a7029a0f4995878fee109f559312c00d",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-f33f6d1dbf9d",
+    "name": "胡萝卜炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配胡萝卜分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜洗净，削皮后切细丝。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入胡萝卜，中火炒至变软，油色微微发黄。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-7d0aef5d50c73ef8aab95d4382dec72471dd14f64ce457415731fb6bc0373d35",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-f4f8f45900cb",
+    "name": "香菇炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配香菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "香菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "香菇洗净，去硬蒂，菌盖切成薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入香菇，中火炒出水分，继续炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-a0e5f2ac1c8e9d07c81f9dc850a02524423a9658be1a81a1963ca6b19ddbd315",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-b906b434401d",
+    "name": "杏鲍菇炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配杏鲍菇分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "杏鲍菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "杏鲍菇洗净，切成薄片，再改刀切条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入杏鲍菇，平铺煎至两面金黄、完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-5976c19063527bc7bfc01ab2c92660d26fc2776e81157789a20b3d86aa3bb115",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-2752779c6c99",
+    "name": "荷兰豆炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配荷兰豆分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "荷兰豆",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "荷兰豆洗净，去掉两端，撕去两侧硬筋。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入荷兰豆，加50毫升水，加盖焖至豆粒和豆荚完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-e99dd1e7b38ed3ae6b2e7cf01174dea63347369af163f837743489983eb20f15",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-a706c0ba5af4",
+    "name": "玉米炒鸡胸肉",
+    "time": 25,
+    "description": "AI 生成 · 鸡胸肉斜切成厚薄一致的小片，搭配玉米分开炒熟再合锅",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡胸肉",
+        "qty": 200,
+        "unit": "克",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "熟玉米粒",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "淀粉",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "熟玉米粒洗净，取熟玉米粒，沥干水分。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉斜切成厚薄一致的小片，用生抽和淀粉抓匀，静置五分钟。",
+        "seconds": 300
+      },
+      {
+        "text": "锅中放一半油烧热，摊开鸡胸肉，翻炒至中心完全熟透，盛入干净盘中。",
+        "seconds": 0
+      },
+      {
+        "text": "余油炒香蒜末，加入熟玉米粒，中火将玉米粒炒至热透。",
+        "seconds": 0
+      },
+      {
+        "text": "鸡胸肉回锅，加盐翻匀，炒至热透。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-474cb7782e45b131082af5ef2ecefeccf9b267846f45b985d053a396c0f9eaa8",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-8f279f05ef8c",
+    "name": "青椒炒土豆",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配土豆，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "土豆",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "土豆洗净，削皮切薄片，冲去表面淀粉后沥干。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入土豆，中小火煎炒至两面微黄、中心软熟。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-4e14ab7d8351275920e97d4eae79b13567d6b13cb1bf8947dfdb8283f872f255",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-116ec01c243b",
+    "name": "青椒炒西兰花",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配西兰花，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "西兰花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "西兰花洗净，分成小朵，粗梗去皮切薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入西兰花，加50毫升水，小火加盖焖炒至花梗熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-efe4ccda68880f7993c3ccdac36c787ed452a4d06eabcc6468fd1326a3b51e80",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-9df07345625c",
+    "name": "青椒炒菜花",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配菜花，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "菜花",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "菜花洗净，掰成小朵，较厚的梗对半切开。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入菜花，加50毫升水，小火加盖焖炒至梗部能轻松扎透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-7e27d310067041e1ad7bb837a94e864cc59254736d0e0e0985c480b12cbd72e1",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-2777c86e2c24",
+    "name": "青椒炒白菜",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配白菜，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "白菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "白菜洗净，菜帮斜切，叶子撕小块，分开放。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入白菜，先炒软菜帮，再加叶子炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-3cb9dcba51de175e1c482f88fd9324453561a997abffb3705b3cb9b4a8dafdf7",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-478c1d205606",
+    "name": "青椒炒包菜",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配包菜，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "包菜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "包菜洗净，去掉硬芯，把叶片撕成小块。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入包菜，大火炒至叶边略焦、菜梗变软。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-adaea982ed6d3e176f2fce985988181ff4b13990217d99481ee8093b8095470b",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-4b194087d7fb",
+    "name": "青椒炒胡萝卜",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配胡萝卜，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜洗净，削皮后切细丝。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入胡萝卜，中火炒至变软，油色微微发黄。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-8a061105969c0fab7eb38da5c0a6ef76d26420fa448f2ec65e5acc4d65a879a6",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-152693b67988",
+    "name": "青椒炒木耳",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配木耳，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水发木耳",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 50,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "水发木耳洗净，用已泡发的木耳，去根撕小朵。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入水发木耳，加50毫升水，盖锅盖小火焖至完全熟透，关小火再揭盖。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-aaf6a8e4a453237f8b73a3c3692e8e10be67d7779079e7b95c3476d67c5c0d02",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-8803b2f27293",
+    "name": "青椒炒香菇",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配香菇，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "香菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "香菇洗净，去硬蒂，菌盖切成薄片。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入香菇，中火炒出水分，继续炒至熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-d3c1a87ac7f2b80552b19babf6b47c5c00bc109d952b35ef390c056ceba933ce",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-592b2760d940",
+    "name": "青椒炒杏鲍菇",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配杏鲍菇，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "杏鲍菇",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "杏鲍菇洗净，切成薄片，再改刀切条。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入杏鲍菇，平铺煎至两面金黄、完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-210f1bc5ce4ad4da8104faa1fdf040c3a4be19760322b3eb06712f6cc534f32b",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-7215990bae29",
+    "name": "青椒炒豆芽",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配豆芽，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "豆芽",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "豆芽洗净，挑去老根，沥净水分。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入豆芽，翻炒至豆芽变软且完全熟透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-9a450bc16add933b0b3ec13a5cd1c7ff5378533e1b3c6b6adfd95d0a5c98a8b2",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-272e742c00d5",
+    "name": "青椒炒莲藕",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配莲藕，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "莲藕",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "莲藕洗净，去皮切薄片，冲净表面淀粉后沥干。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入莲藕，中火翻炒至藕片熟透，仍有脆感。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-c048d6cb6e01a6b8e3b0240267b9f86f183c128f2fa9614c5fd27297e1d0808f",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-7c91c6adcd09",
+    "name": "青椒炒玉米",
+    "time": 18,
+    "description": "AI 生成 · 蒜香青椒搭配玉米，清爽下饭",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "qty": 100,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "熟玉米粒",
+        "qty": 180,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 5,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 2,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "熟玉米粒洗净，取熟玉米粒，沥干水分。蒜切末。",
+        "seconds": 0
+      },
+      {
+        "text": "青椒洗净去籽，切成小片。",
+        "seconds": 0
+      },
+      {
+        "text": "中火热油，先炒香蒜末，放入熟玉米粒，中火将玉米粒炒至热透。",
+        "seconds": 0
+      },
+      {
+        "text": "加入青椒炒至断生，加盐翻匀出锅。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-1f7547c054a7b1ba52c14d7c8a3578387f7d6b292acaad60f879772cddb9f6a1",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-ed24b089f6b9",
+    "name": "南瓜粥",
+    "time": 65,
+    "description": "AI 生成 · 南瓜与大米同煮，米粒软糯",
+    "kind": "主食",
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "南瓜",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘洗干净，南瓜去皮去瓤切小丁。",
+        "seconds": 0
+      },
+      {
+        "text": "将大米和南瓜放入电饭煲，倒入水，注意不要超过煮粥水位线。",
+        "seconds": 0
+      },
+      {
+        "text": "选择煮粥模式，约一小时，按实际程序煮至米粒开花、南瓜软熟，搅匀盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-473233c34535fcdeac3481d70747821339c071ce75522f2d0ce54081704c65f3",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-08dfecd3010f",
+    "name": "红薯粥",
+    "time": 65,
+    "description": "AI 生成 · 红薯与大米同煮，米粒软糯",
+    "kind": "主食",
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "红薯",
+        "qty": 120,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘洗干净，红薯去皮后切一厘米的小块。",
+        "seconds": 0
+      },
+      {
+        "text": "将大米和红薯放入电饭煲，倒入水，注意不要超过煮粥水位线。",
+        "seconds": 0
+      },
+      {
+        "text": "选择煮粥模式，约一小时，按实际程序煮至米粒开花、红薯软熟，搅匀盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-71b343b802bb8253228d902d0fd60c9056119d23646c354f4da6df7d9325f968",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-974000d5661e",
+    "name": "紫薯粥",
+    "time": 65,
+    "description": "AI 生成 · 紫薯与大米同煮，米粒软糯",
+    "kind": "主食",
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "紫薯",
+        "qty": 120,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘洗干净，紫薯去皮切成小丁。",
+        "seconds": 0
+      },
+      {
+        "text": "将大米和紫薯放入电饭煲，倒入水，注意不要超过煮粥水位线。",
+        "seconds": 0
+      },
+      {
+        "text": "选择煮粥模式，约一小时，按实际程序煮至米粒开花、紫薯软熟，搅匀盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-7fe202308c6e505ffc6911cafbd4547e90f4c47a2e50bcb86e3e6a7018b723b7",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-6d0f1425c359",
+    "name": "胡萝卜粥",
+    "time": 65,
+    "description": "AI 生成 · 胡萝卜与大米同煮，米粒软糯",
+    "kind": "主食",
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘洗干净，胡萝卜去皮后擦成细丝。",
+        "seconds": 0
+      },
+      {
+        "text": "将大米和胡萝卜放入电饭煲，倒入水，注意不要超过煮粥水位线。",
+        "seconds": 0
+      },
+      {
+        "text": "选择煮粥模式，约一小时，按实际程序煮至米粒开花、胡萝卜软熟，搅匀盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-20b81400b19fc68e4166bac169690dcebf42e6baece506bc3f1918dd0aa160c5",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-0ad8de4e7836",
+    "name": "玉米粥",
+    "time": 65,
+    "description": "AI 生成 · 玉米与大米同煮，米粒软糯",
+    "kind": "主食",
+    "equipment": "电饭煲",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "大米",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "熟玉米粒",
+        "qty": 120,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 750,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "大米淘洗干净，玉米取熟玉米粒。",
+        "seconds": 0
+      },
+      {
+        "text": "将大米和熟玉米粒放入电饭煲，倒入水，注意不要超过煮粥水位线。",
+        "seconds": 0
+      },
+      {
+        "text": "选择煮粥模式，约一小时，按实际程序煮至米粒开花、玉米软熟，搅匀盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-ebbd8186fb3c011c9ca5d1cfc792c6845abe36f9309902cea3e80ba06fa429cd",
+    "meals": [
+      "早餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-8051fcbe0876",
+    "name": "小米粥",
+    "time": 40,
+    "description": "AI 生成 · 小火慢熬，米香清淡",
+    "kind": "主食",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "小米",
+        "qty": 80,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 900,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "小米淘洗干净，沥干。",
+        "seconds": 0
+      },
+      {
+        "text": "水烧开后加入小米，搅动锅底防粘。",
+        "seconds": 0
+      },
+      {
+        "text": "再次煮沸后转小火煮约三十分钟，期间偶尔搅动，煮至小米软烂。",
+        "seconds": 1800
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-9430712a1d60f5b38cbbbfed677e59e3548e3096cc989ec687d01c4dace85a29",
+    "meals": [
+      "早餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-d3bd15f65ffd",
+    "name": "燕麦粥",
+    "time": 10,
+    "description": "AI 生成 · 快熟燕麦片煮成绵滑热粥",
+    "kind": "主食",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "快熟燕麦片",
+        "qty": 80,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 500,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "锅里加水烧开，缓缓撒入快熟燕麦片。",
+        "seconds": 0
+      },
+      {
+        "text": "转小火边煮边搅拌，按包装说明煮至麦片熟软，粥体浓稠。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-972ba3a8fc27a0343997c59db9dba6c338956bbc29737f9fd7787ff2df535b27",
+    "meals": [
+      "早餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-b949cede39d8",
+    "name": "鸡蛋饼",
+    "time": 18,
+    "description": "AI 生成 · 小火摊薄，两面煎到微黄",
+    "kind": "主食",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "面粉",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 100,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "鸡蛋打散，加水和盐拌匀。",
+        "seconds": 0
+      },
+      {
+        "text": "分次加面粉，搅成无颗粒面糊。",
+        "seconds": 0
+      },
+      {
+        "text": "锅底刷油，舀入一勺面糊摊薄，底部定形后翻面。",
+        "seconds": 0
+      },
+      {
+        "text": "小火煎至两面金黄且中心熟透，分批煎完剩余面糊。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-0c10f1d917c25fc7b76927ec2daa48d8a5e9e800522420a32734dac578144279",
+    "meals": [
+      "早餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-e1749138b5bd",
+    "name": "胡萝卜鸡蛋饼",
+    "time": 18,
+    "description": "AI 生成 · 小火摊薄，两面煎到微黄",
+    "kind": "主食",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "qty": 2,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "面粉",
+        "qty": 70,
+        "unit": "克",
+        "category": "主食",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 100,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "胡萝卜",
+        "qty": 60,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "胡萝卜洗净去皮擦成细丝，鸡蛋打散，加水和盐拌匀。",
+        "seconds": 0
+      },
+      {
+        "text": "分次加面粉，搅成无颗粒面糊。拌入胡萝卜丝。",
+        "seconds": 0
+      },
+      {
+        "text": "锅底刷油，舀入一勺面糊摊薄，底部定形后翻面。",
+        "seconds": 0
+      },
+      {
+        "text": "小火煎至两面金黄且中心熟透，分批煎完剩余面糊。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-226c80aa9ded0aa2480e5465f363977216a7b6357719902f0d6bbe8133d87a7c",
+    "meals": [
+      "早餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-e407ddeef51c",
+    "name": "葱花炒蛋",
+    "time": 10,
+    "description": "AI 生成 · 小葱提香，蛋块松软",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "qty": 3,
+        "unit": "个",
+        "category": "肉蛋",
+        "scalable": true
+      },
+      {
+        "name": "葱",
+        "qty": 15,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "食用油",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "盐",
+        "qty": 1,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "葱洗净切碎，和盐一起加入蛋液打匀。",
+        "seconds": 0
+      },
+      {
+        "text": "中火烧热油，倒入蛋液，边缘凝固后从外向内轻推。",
+        "seconds": 0
+      },
+      {
+        "text": "翻面炒至蛋块完全凝固，盛出。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-fd10c375c8dc8ebdefdced2cec20f0cf018b418edc1398fab895fc94d990125f",
+    "meals": [
+      "早餐",
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-216e56c65538",
+    "name": "凉拌菠菜",
+    "time": 18,
+    "description": "AI 生成 · 菠菜沥干再拌，蒜醋汁更入味",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "菠菜",
+        "qty": 220,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "陈醋",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 800,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "菠菜摘去老叶，洗净切段。蒜剁成末。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中水烧开，下入菠菜煮至完全熟透，捞出沥干，摊开放凉。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜末、陈醋、生抽和芝麻油调匀，淋在菠菜上拌匀，即拌即吃。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-46df52e93ed99ae96bab87afc0e4cf49fd584c7cdaf29e53a1ac4fce67148ebb",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-2da8416ae717",
+    "name": "凉拌豆芽",
+    "time": 18,
+    "description": "AI 生成 · 豆芽沥干再拌，蒜醋汁更入味",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "绿豆芽",
+        "qty": 220,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "陈醋",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 800,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "豆芽挑掉老根后洗净。蒜剁成末。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中水烧开，下入绿豆芽煮至完全熟透，捞出沥干，摊开放凉。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜末、陈醋、生抽和芝麻油调匀，淋在绿豆芽上拌匀，即拌即吃。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-2c502b95ee75d246c60d0481a70fdc1401b3467657726f6c9337a75879f92e29",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-e3c8132b0dc8",
+    "name": "凉拌木耳",
+    "time": 18,
+    "description": "AI 生成 · 木耳沥干再拌，蒜醋汁更入味",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "水发木耳",
+        "qty": 220,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "陈醋",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 800,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "木耳用水发木耳，洗净去根撕成小朵。蒜剁成末。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中水烧开，下入水发木耳煮至完全熟透，捞出沥干，摊开放凉。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜末、陈醋、生抽和芝麻油调匀，淋在水发木耳上拌匀，即拌即吃。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-f40a32645fa5350508fc3b6c5108e15472a940f853fe28443f9f16de25d2dc40",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-795ea7f6907a",
+    "name": "凉拌金针菇",
+    "time": 18,
+    "description": "AI 生成 · 金针菇沥干再拌，蒜醋汁更入味",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "金针菇",
+        "qty": 220,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "陈醋",
+        "qty": 12,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 8,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "水",
+        "qty": 800,
+        "unit": "毫升",
+        "category": "其他",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "金针菇切掉根部，分成小束洗净。蒜剁成末。",
+        "seconds": 0
+      },
+      {
+        "text": "锅中水烧开，下入金针菇煮至完全熟透，捞出沥干，摊开放凉。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜末、陈醋、生抽和芝麻油调匀，淋在金针菇上拌匀，即拌即吃。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-3540e5283fc46027f1ba6d96f0cfad71230384fa661c75a6dfeb8e0755a46d48",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "按锅具和食材大小调整加热时间，确认熟透后再食用。"
+  },
+  {
+    "id": "gen-7eaa52bd7588",
+    "name": "凉拌黄瓜",
+    "time": 10,
+    "description": "AI 生成 · 现拍现拌，脆嫩酸香",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "ingredients": [
+      {
+        "name": "黄瓜",
+        "qty": 300,
+        "unit": "克",
+        "category": "蔬果",
+        "scalable": true
+      },
+      {
+        "name": "蒜",
+        "qty": 6,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "陈醋",
+        "qty": 15,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "生抽",
+        "qty": 10,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "芝麻油",
+        "qty": 5,
+        "unit": "毫升",
+        "category": "调料",
+        "scalable": true
+      },
+      {
+        "name": "白糖",
+        "qty": 3,
+        "unit": "克",
+        "category": "调料",
+        "scalable": true
+      }
+    ],
+    "steps": [
+      {
+        "text": "黄瓜洗净去两端，用干净刀板拍裂后切小块。",
+        "seconds": 0
+      },
+      {
+        "text": "蒜切末，加入陈醋、生抽和白糖，搅至糖融化。",
+        "seconds": 0
+      },
+      {
+        "text": "黄瓜放入碗里，淋上调味汁和芝麻油拌匀。",
+        "seconds": 0
+      }
+    ],
+    "servings": 2,
+    "version": 2,
+    "status": "dev-approved",
+    "photo": "upload-5e4bfabff413e8c8b17fb30ddfc5fe4e90a00dc39604e960aef68b8f29b30821",
+    "meals": [
+      "午餐",
+      "晚餐"
+    ],
+    "ai_generated": true,
+    "note": "刀板和餐具请与处理生肉的分开使用。"
+  }
+]

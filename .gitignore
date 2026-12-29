@@ -6,3 +6,7 @@ __pycache__/
 unpackage/
 node_modules/
 .DS_Store
+server/data/backups/
+server/data/photos/
+server/data/*.tmp
+server/data/*.init-*

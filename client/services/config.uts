@@ -1,3 +1,8 @@
 // 开发机：微信开发者工具或 HBuilderX Web 使用此地址。
 // 真机请改为电脑同一可信局域网 IP；线上必须 HTTPS 且配置合法请求域名。
-export const API_BASE = 'http://192.168.10.21:8000/api/v1'
+export const API_BASE = 'http://192.168.10.4:8000/api/v1'
+
+export function foodPhoto(key:string):string {
+  if(key.startsWith('upload-')) return API_BASE.substring(0,API_BASE.length-7)+'/photos/'+key+'.jpg'
+  return '/static/food/'+key+'.jpg'
+}

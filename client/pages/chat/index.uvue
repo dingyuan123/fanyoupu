@@ -1,6 +1,6 @@
 <template>
-  <view class="screen">
-    <scroll-view class="main" direction="vertical">
+  <view class="screen chat-screen">
+    <scroll-view class="main chat-history" direction="vertical" :scroll-top="scrollTop">
       <view class="body">
         <template v-if="!ready">
           <FYEmpty :kind="error.length>0?'network-error':'loading'" :title="error.length>0?'加载失败':'谱谱正在准备…'" :desc="error.length>0?error:'连接本地服务'"/>
@@ -9,19 +9,76 @@
         <template v-else>
           <view class="hero"><view class="grow"><text class="h1">我是谱谱！</text><text class="sub">今天想让我帮你做什么？</text></view><image class="face" src="/static/pupu/pupu-wink.png" mode="aspectFit"/></view>
           <view class="choices"><text v-for="v in quickChat" :key="v" class="choice selected" @click="sendChat(v)">{{ v }}</text></view>
-          <view v-for="(m,index) in messages" :key="index" :class="str(m,'role')=='user'?'card bubble-user':'card'"><text class="name">{{ str(m,'message') }}</text><view v-if="m.getJSON('recommendation')!=null"><FYRecipe v-for="r in chatRecipes(m)" :key="str(r,'id')" :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" action-icon="heart-outline" action-text="收藏" @open="openRecipe(str(r,'id'))" @action="favorite(str(r,'id'))"/><FYButton label="使用这套菜单" :secondary="true" @activate="useChat(m)"/></view></view>
-          <view class="row"><input class="input grow" v-model="chatInput" placeholder="和谱谱说说…"/><FYButton label="发送" @activate="sendChat(chatInput)"/></view>
-          <text class="tiny note">规则对话开发版，未接入 AI 大模型及语音。</text>
+          <view v-for="(m,index) in messages" :key="index" :class="str(m,'role')=='user'?'card bubble-user':(str(m,'recipe_id').length>0?'card catalog-reply':'card')">
+            <text class="name">{{ str(m,'message') }}</text>
+            <text v-if="str(m,'role')=='assistant'" class="tiny note">{{ str(m,'source')=='mimo'||str(m,'message').startsWith('AI 生成') ? 'AI 生成，仅供参考' : '谱谱回复，仅供参考' }}</text>
+            <text v-if="str(m,'fallback')=='limit'" class="tiny note">试用额度已达上限，已使用本地规则</text>
+            <text v-if="str(m,'fallback')=='unavailable'" class="tiny note">模型暂不可用，已使用本地规则</text>
+            <view v-if="chatRecipes(m).length>0">
+              <FYRecipe v-for="r in chatRecipes(m)" :key="str(r,'id')" :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" action-icon="heart-outline" action-text="收藏" @open="openRecipe(str(r,'id'))" @action="favorite(str(r,'id'))"/>
+              <FYButton label="使用这套菜单" :secondary="true" @activate="useChat(m)"/>
+            </view>
+            <FYButton v-if="str(m,'recipe_id').length>0" label="查看完整菜谱" :secondary="true" @activate="openRecipe(str(m,'recipe_id'),num(m,'people'))"/>
+            <FYButton v-if="str(m,'shopping_plan_id').length>0" label="打开买菜清单" :secondary="true" @activate="openChatShop(str(m,'shopping_plan_id'))"/>
+          </view>
+          <view v-if="chatting && draftReply.length==0" class="card">
+            <view class="row">
+              <image class="thinking-face" src="/static/pupu/pupu-thinking.png" mode="aspectFit"/>
+              <text class="name">谱谱正在想…</text>
+            </view>
+            <view class="skeleton-lines">
+              <view class="skeleton-line"></view>
+              <view class="skeleton-line skeleton-short"></view>
+            </view>
+          </view>
+          <view v-else-if="chatting" class="card">
+            <text class="name">{{ draftReply }}</text>
+            <text class="tiny note">AI 生成，仅供参考</text>
+          </view>
         </template>
       </view>
     </scroll-view>
+    <view v-if="ready" class="composer">
+      <view class="row">
+        <input class="input grow" v-model="chatInput" :disabled="chatting" :maxlength="300"
+          placeholder="和谱谱说说…" confirm-type="send" :cursor-spacing="12" @confirm="sendChat(chatInput)"/>
+        <FYButton :disabled="busy" :label="chatting?'回复中':'发送'" @activate="sendChat(chatInput)"/>
+      </view>
+      <text class="tiny">{{ wechatSignedIn ? '启用 AI 时会发送当前问题和最近 5 轮对话，请勿输入隐私信息。' : '微信登录后可体验 AI 对话。' }}</text>
+    </view>
   </view>
 </template>
 <script setup lang="uts">
+import { ref, watch } from 'vue'
+import { busy, chatting, draftReply, wechatSignedIn } from '../../services/app-state.uts'
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
 import FYRecipe from '../../components/FYRecipe.uvue'
-import { str, num, ready, error, messages, chatInput as sharedChatInput, quickChat, ensureLoaded, openRecipe, favorite, chatRecipes, sendChat, useChat } from '../../services/app-state.uts'
+import { str, num, ready, error, messages, chatInput as sharedChatInput, quickChat, ensureLoaded, openRecipe, favorite, chatRecipes, sendChat, useChat, openChatShop } from '../../services/app-state.uts'
 const chatInput=sharedChatInput
+const scrollTop=ref(0)
+watch(()=>messages.value.length+':'+draftReply.value.length,()=>{
+  scrollTop.value=scrollTop.value==99999?100000:99999
+})
 onShow(()=>{ensureLoaded()})
 </script>
+<style>
+.thinking-face { width:40px; height:40px; margin-right:8px; }
+.skeleton-line { height:10px; margin-top:10px; border-radius:5px; background-color:#DBE7D5; width:92%; }
+.skeleton-short { width:58%; margin-bottom:4px; }
+/* #ifdef MP-WEIXIN */
+.skeleton-lines { animation:pupu-breathe 1.4s ease-in-out infinite; }
+.catalog-reply { animation:pupu-reveal 180ms ease-out; }
+@keyframes pupu-breathe {
+  0%, 100% { opacity:0.45; }
+  50% { opacity:1; }
+}
+@keyframes pupu-reveal {
+  from { opacity:0.3; transform:translateY(4px); }
+  to { opacity:1; transform:translateY(0px); }
+}
+/* #endif */
+.chat-screen { height:100vh; overflow:hidden; }
+.chat-history { height:0; min-height:0; }
+.composer { flex-shrink:0; padding:0 16px 10px; background-color:#FFF8EB; border-top-width:1px; border-top-style:solid; border-top-color:#DED8CB; }
+</style>

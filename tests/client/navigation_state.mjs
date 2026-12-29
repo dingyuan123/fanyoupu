@@ -23,10 +23,19 @@ fixtures.plans=[plan]
 globalThis.mock = { fixtures, recipe, plan, loads:0, calls:[], stack:['/pages/index/index'], storage:new Map() }
 const prelude = `
 const M=globalThis.mock
+function streamChat(body,onText){
+  return new Promise((resolve,reject)=>{M.request={body,onText,resolve,reject}})
+}
 const ref=value=>({value})
 const computed=fn=>({get value(){return fn()}})
-const token='guest'
-const setToken=()=>{}
+let token='guest'
+let isWechatSession=false
+const isUnauthorized=error=>error.message.startsWith('401 ')
+function useWechatToken(value){token=value;isWechatSession=true}
+function clearCurrentSession(){token='guest';isWechatSession=false}
+async function exchangeWechatLogin(){
+  return {token:'wechat',state:{...M.fixtures,pantry:[],plans:[],favorites:['tomato']}}
+}
 const getCurrentPages=()=>M.stack
 const uni={
   navigateTo({url,success,complete}){M.calls.push(['push',url]);M.stack.push(url);success?.({});complete?.({})},
@@ -42,6 +51,7 @@ async function ensureSession(){M.loads++;return M.fixtures}
 async function requestList(path){M.calls.push(['api',path]);return [M.recipe]}
 async function requestObject(path,method='GET',data=null){
   M.calls.push(['api',path,method,data])
+  if(path==='/session/logout')return {ok:true}
   if(path==='/recommendations')return {recipes:[M.recipe],minutes:10,reason:'测试'}
   if(path.startsWith('/recipes/'))return M.recipe
   if(path==='/plans/p1/cook')return {...M.plan,status:'烹饪中',...data}
@@ -103,4 +113,44 @@ s.back();s.selectTab('plan')
 assert.equal(M.stack.at(-1),'/pages/plan/index')
 await assert.rejects(()=>s.initCook('invalid'),/未找到/)
 assert.equal(s.menu.value[0].id,'tomato')
-console.log('Native routing/state smoke: PASS (mock runtime, not HBuilderX)')
+s.chatInput.value='guest draft'
+await s.signInWithWechat()
+assert.equal(s.wechatSignedIn.value,true)
+assert.deepEqual(s.favoriteIds.value,['tomato'])
+assert.deepEqual(s.pantry.value,[])
+assert.equal(s.chatInput.value,'')
+assert.equal(s.activeId.value,'')
+s.chatInput.value='private draft'
+await s.signOutWechat()
+assert.ok(M.calls.some(call=>call[1]==='/session/logout'&&call[2]==='POST'))
+assert.equal(s.wechatSignedIn.value,false)
+assert.deepEqual(s.favoriteIds.value,[])
+assert.equal(s.pantry.value[0].name,'番茄')
+assert.equal(s.chatInput.value,'')
+s.sendChat('番茄炒蛋怎么做')
+assert.equal(s.chatting.value,true)
+assert.equal(s.draftReply.value,'')
+assert.equal(s.messages.value.at(-1).role,'user')
+const pending=M.request
+s.sendChat('重复发送')
+assert.equal(M.request,pending)
+pending.resolve({source:'catalog',message:'番茄炒蛋',recipe_id:'tomato'})
+await settled()
+assert.equal(s.chatting.value,false)
+assert.equal(s.messages.value.at(-1).recipe_id,'tomato')
+s.sendChat('怎么切番茄')
+M.request.onText('先洗净')
+assert.equal(s.chatting.value,true)
+assert.equal(s.draftReply.value,'先洗净')
+M.request.resolve({source:'mimo',message:'先洗净再切块'})
+await settled()
+assert.equal(s.chatting.value,false)
+assert.equal(s.draftReply.value,'')
+const count=s.messages.value.length
+s.sendChat('再来一道')
+M.request.reject(new Error('网络中断'))
+await settled()
+assert.equal(s.chatting.value,false)
+assert.equal(s.chatInput.value,'再来一道')
+assert.equal(s.messages.value.length,count)
+console.log('Native routing, account switching and chat state smoke: PASS (mock runtime)')

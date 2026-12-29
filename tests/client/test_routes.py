@@ -27,7 +27,8 @@ class RouteTests(unittest.TestCase):
 
     def test_subpackages_have_individual_pages(self):
         self.assertEqual(len(CFG["subPackages"]), 3)
-        self.assertEqual(len(SUB), 8)
+        self.assertEqual(len(SUB), 10)
+        self.assertTrue({"packages/recipes/mine/index","packages/recipes/shared/index"} <= SUB)
         self.assertFalse(MAIN & SUB)
         actual = {p.relative_to(ROOT).as_posix()[:-5] for folder in ("pages", "packages") for p in (ROOT / folder).rglob("*.uvue")}
         self.assertEqual(actual, ROUTES)

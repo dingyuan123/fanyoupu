@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饭有谱 · 菜谱管理</title><link rel="stylesheet" href="/desk/style.css"></head>
+<body>
+<header><img src="/static/pupu/pupu-happy.png" alt=""><strong>饭有谱</strong><span>菜谱管理</span><small>本机管理 · 两人份</small></header>
+<main>
+<aside><nav id="tabs"></nav>
+<div class="tools"><input id="search" type="search" placeholder="搜索菜名、食材或批次"><label><input type="checkbox" id="missing">仅看缺图</label></div>
+<div id="list"></div><footer><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></footer>
+</aside>
+<section><div id="empty">正在读取菜谱…</div>
+<form hidden id="editor">
+<div class="scroll">
+<div class="title"><h2 id="title"></h2><span id="status"></span></div>
+<div id="hint"></div>
+<div class="overview"><div><label class="cover"><img id="preview" alt="选择成品图"><span>选择或更换图片</span><input type="file" hidden id="file" accept="image/jpeg,image/webp,image/png"></label>
+<button type="button" id="remove">移除图片</button></div>
+<div class="info">
+<label>菜名<input id="name" required maxlength="40" minlength="2"></label>
+<label>简介<input id="description" required maxlength="80"></label>
+<div class="fields"><label>总分钟<input type="number" id="time" min="5" max="120" required></label>
+<label>分类<select id="kind"></select></label><label>口味<select id="taste"></select></label><label>厨具<select id="equipment"></select></label></div>
+<div id="meals"></div></div></div>
+<p>请使用有权展示的成品图，支持 JPG、PNG、WebP，最大 10 MB。</p>
+<h3>食材用量 <small>勾选「换算」后用量随人数变化</small></h3>
+<div id="ingredients"></div><button id="addFood" type="button">＋ 添加食材</button>
+<h3>烹饪步骤 <small>计时单位为秒，无需计时填 0</small></h3>
+<div id="steps"></div><button id="addStep" type="button">＋ 添加步骤</button>
+<label id="notes">烹饪提示<input id="note" maxlength="140"></label>
+<label id="reasons">审核备注（仅后台可见）<input id="reason" maxlength="300" placeholder="退回时请填写需要修正的内容"></label>
+</div>
+<footer><button type="button" id="reject">退回</button><span id="message" role="status"></span><button id="save" value="save">保存草稿</button><button id="publish" value="publish" class="primary">审核通过并入库</button></footer>
+</form></section></main><script src="/desk/app.js"></script></body></html>

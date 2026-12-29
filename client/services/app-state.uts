@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
-import { requestObject, requestList, ensureSession, setToken, token } from './api.uts'
+import { streamChat } from './api.uts'
+import { requestObject, requestList, ensureSession, token, isWechatSession, clearCurrentSession, exchangeWechatLogin, useWechatToken, isUnauthorized } from './api.uts'
 
 export const blank = (): UTSJSONObject => ({} as UTSJSONObject)
 export const str = (o:UTSJSONObject,k:string):string => o.getString(k) ?? ''
@@ -8,6 +9,7 @@ export const bool = (o:UTSJSONObject,k:string):boolean => o.getBoolean(k) ?? fal
 export const arr = (o:UTSJSONObject,k:string):UTSJSONObject[] => o.getArray<UTSJSONObject>(k) ?? []
 export const strings = (o:UTSJSONObject,k:string):string[] => o.getArray<string>(k) ?? []
 export const ready=ref(false)
+export const wechatSignedIn=ref(false)
 export const busy=ref(false)
 export const error=ref('')
 export const state=ref<UTSJSONObject>(blank())
@@ -82,7 +84,18 @@ export function back(fallback:string='home'){
 export function openPantry(){push('/packages/kitchen/pantry/index')}
 export function toast(message:string){uni.showToast({title:message,icon:'none',duration:2000})}
 export function showError(e:any){const err=e as Error;toast(err.message)}
-export async function task(fn:()=>Promise<void>){if(busy.value)return;busy.value=true;try{await fn()}catch(e){showError(e)}finally{busy.value=false}}
+export async function task(fn:()=>Promise<void>){
+  if(busy.value)return
+  busy.value=true
+  try{await fn()}catch(e){
+    if(wechatSignedIn.value && isUnauthorized(e as Error)){
+      resetSessionView()
+      busy.value=false
+      await ensureLoaded()
+      toast('登录状态已更新，请确认后重试')
+    }else{showError(e)}
+  }finally{busy.value=false}
+}
 export function applyState(s:UTSJSONObject) {
   state.value=s
   preference.value=s.getJSON('preferences') ?? blank()
@@ -99,6 +112,7 @@ export async function load(){
   busy.value=true;error.value='';ready.value=false
   try{
     applyState(await ensureSession())
+    wechatSignedIn.value=isWechatSession
     applyRec(await requestObject('/recommendations','POST',requestPrefs()))
     if(plans.value.length>0)applyActive(plans.value[0])
     ready.value=true
@@ -211,10 +225,25 @@ export function removePantry(id:string){task(async()=>{applyState(await requestO
 export function openSearch(){push('/packages/recipes/search/index')}
 export async function initSearch(){keyword.value='';hits.value=await requestList('/recipes')}
 export function search(){task(async()=>{hits.value=await requestList('/recipes?q='+encodeURIComponent(keyword.value))})}
-export function openRecipe(id:string){push('/packages/recipes/detail/index?id='+encodeURIComponent(id))}
-export async function initRecipe(id:string){
+export function openRecipe(id:string,people:number=0){
+  const query=people>0?'&people='+people.toString():''
+  push('/packages/recipes/detail/index?id='+encodeURIComponent(id)+query)
+}
+export async function initRecipe(id:string,people:number=0){
   if(id.length==0)throw new Error('缺少菜谱编号')
-  detail.value=await requestObject('/recipes/'+encodeURIComponent(id)+'?people='+pPeople.value.toString())
+  const portions=people>=1&&people<=6?people:pPeople.value
+  detail.value=await requestObject('/recipes/'+encodeURIComponent(id)+'?people='+portions.toString())
+}
+export function previewRecipe(){
+  const recipe=detail.value
+  if(!strings(preference.value,'devices').includes(str(recipe,'equipment'))){
+    toast('请先在饮食偏好中核对可用厨具')
+    return
+  }
+  pPeople.value=num(recipe,'servings')
+  pMinutes.value=Math.max(pMinutes.value,num(recipe,'time'))
+  applyRec({recipes:[recipe],minutes:num(recipe,'time'),reason:'已预览这道菜，确认后生成买菜清单。'} as UTSJSONObject)
+  selectTab('home')
 }
 export function favorite(id:string){task(async()=>{applyState(await requestObject('/favorites','PUT',{recipe_id:id,saved:!favoriteIds.value.includes(id)} as UTSJSONObject));favorites.value=favorites.value.filter((r:UTSJSONObject)=>favoriteIds.value.includes(str(r,'id')));toast('已更新收藏')})}
 export function openFavorites(){push('/packages/recipes/favorites/index')}
@@ -237,9 +266,118 @@ export function toggleTimer(){if(timerEnd.value>0){timerLeft.value=Math.max(0,Ma
 export function pad(v:number):string{return v<10?'0'+v.toString():v.toString()}
 export function tick(){if(timerEnd.value>0){timerLeft.value=Math.max(0,Math.ceil((timerEnd.value-Date.now())/1000));if(timerLeft.value==0){timerEnd.value=0;persistTimer();toast('计时到啦，请查看食材熟度')}}timerDisplay.value=pad(Math.floor(timerLeft.value/60))+':'+pad(timerLeft.value%60)}
 export function chatRecipes(m:UTSJSONObject):UTSJSONObject[]{return arr(m.getJSON('recommendation')??blank(),'recipes')}
+export const chatting=ref(false)
+export const draftReply=ref('')
 export function sendChat(message:string){if(message.trim().length==0)return;task(async()=>{
-  const response=await requestObject('/chat','POST',{message:message} as UTSJSONObject)
-  messages.value.push({role:'user',message:message} as UTSJSONObject);response['role']='assistant';messages.value.push(response);chatInput.value=''
+  if(message.length>300)throw new Error('一次最多输入300字')
+  let previous:string[]=[]
+  let previousPrefs:UTSJSONObject|null=null
+  for(let i=messages.value.length-1;i>=0;i--){
+    const recipes=chatRecipes(messages.value[i])
+    if(recipes.length>0){
+      previous=recipes.map((recipe:UTSJSONObject)=>str(recipe,'id'))
+      previousPrefs=messages.value[i].getJSON('preferences')
+      break
+    }
+  }
+  const history:UTSJSONObject[]=[]
+  for(let i=Math.max(0,messages.value.length-10);i+1<messages.value.length;i+=2){
+    history.push({question:str(messages.value[i],'message'),answer:str(messages.value[i+1],'message').slice(0,300)} as UTSJSONObject)
+  }
+  chatting.value=true
+  draftReply.value=''
+  messages.value.push({role:'user',message:message} as UTSJSONObject)
+  chatInput.value=''
+  try{
+    const body:UTSJSONObject={message:message,previous_recipe_ids:previous,previous_preferences:previousPrefs,history:history}
+    const response=await streamChat(body,(text:string)=>{draftReply.value+=text})
+    response['role']='assistant'
+    messages.value.push(response)
+  }catch(e){
+    messages.value.pop()
+    chatInput.value=message
+    throw e
+  }finally{
+    draftReply.value=''
+    chatting.value=false
+  }
 })}
-export function useChat(m:UTSJSONObject){task(async()=>{const p=m.getJSON('preferences'),r=m.getJSON('recommendation');if(p!=null&&r!=null){const update=requestPrefs();update['meal']=str(p,'meal');update['minutes']=num(p,'minutes');update['taste']=str(p,'taste');applyState(await requestObject('/preferences','PUT',update));applyRec(await requestObject('/recommendations','POST',requestPrefs()));selectTab('home')}})}
-export function deleteSession(){uni.showModal({title:'删除游客数据？',content:'饭计划、冰箱与收藏将永久删除。',success:(r)=>{if(r.confirm)task(async()=>{await requestObject('/session','DELETE');if(activeId.value.length>0)uni.removeStorageSync(timerKey());setToken('');activeId.value='';active.value=blank();shopping.value=[];messages.value=[];favorites.value=[];hits.value=[];timerEnd.value=0;timerLeft.value=0;applyState(await ensureSession());applyRec(await requestObject('/recommendations','POST',requestPrefs()));selectTab('home')})}})}
+export function useChat(m:UTSJSONObject){task(async()=>{
+  const prefs=m.getJSON('preferences'), recommendation=m.getJSON('recommendation')
+  if(prefs==null||recommendation==null||chatRecipes(m).length==0)return
+  const update=requestPrefs()
+  update['meal']=str(prefs,'meal');update['minutes']=num(prefs,'minutes')
+  update['taste']=str(prefs,'taste');update['people']=num(prefs,'people')
+  applyState(await requestObject('/preferences','PUT',update))
+  applyRec(recommendation)
+  selectTab('home')
+})}
+
+export function openChatShop(id:string){task(async()=>{
+  applyState(await requestObject('/state'))
+  requirePlan(id)
+  openShop(id)
+})}
+function resetSessionView(){
+  ready.value=false
+  wechatSignedIn.value=false
+  activeId.value=''
+  applyState(blank())
+  applyRec(blank())
+  active.value=blank();shopping.value=[];favorites.value=[];hits.value=[];detail.value=blank()
+  messages.value=[];chatInput.value='';keyword.value=''
+  foodId.value='';foodName.value='';foodQty.value='';allocation.value=blank();haveQty.value='0'
+  cookRecipe.value=blank();cookStep.value=blank();isLastStep.value=false
+  timerEnd.value=0;timerLeft.value=0;timerDisplay.value='00:00'
+  initPrefs()
+}
+
+function clearAccountTimers(){
+  for(let i=0;i<plans.value.length;i++){
+    uni.removeStorageSync('fyp_timer_'+token+'_'+str(plans.value[i],'id'))
+  }
+}
+
+export async function signInWithWechat(){
+  if(wechatSignedIn.value)return
+  await task(async()=>{
+    const session=await exchangeWechatLogin()
+    const nextToken=str(session,'token'), nextState=session.getJSON('state')
+    if(nextToken.length==0||nextState==null)throw new Error('登录响应异常，请重试')
+    useWechatToken(nextToken)
+    resetSessionView()
+    applyState(nextState)
+    wechatSignedIn.value=true
+    ready.value=true
+    if(plans.value.length>0)applyActive(plans.value[0])
+    applyRec(await requestObject('/recommendations','POST',requestPrefs()))
+  })
+}
+
+export async function signOutWechat(){
+  if(!wechatSignedIn.value)return
+  await task(async()=>{
+    await requestObject('/session/logout','POST')
+    clearAccountTimers()
+    clearCurrentSession()
+    resetSessionView()
+  })
+  if(!ready.value)await ensureLoaded()
+}
+
+export function deleteSession(){
+  uni.showModal({
+    title:wechatSignedIn.value?'删除饭有谱账号？':'删除游客数据？',
+    content:'饭计划、冰箱与收藏将永久删除。',
+    success:async(r)=>{
+      if(!r.confirm)return
+      await task(async()=>{
+        await requestObject('/session','DELETE')
+        clearAccountTimers()
+        clearCurrentSession()
+        resetSessionView()
+      })
+      if(!ready.value)await ensureLoaded()
+    }
+  })
+}

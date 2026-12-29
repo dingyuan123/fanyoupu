@@ -1,14 +1,27 @@
 import { API_BASE } from './config.uts'
 const TOKEN_KEY = 'fyp_dev_session'
+const WECHAT_TOKEN_KEY = 'fyp_wechat_session'
 export let token: string = ''
+export let isWechatSession: boolean = false
 export function restoreToken() {
-  const saved = uni.getStorageSync(TOKEN_KEY)
+  const account = uni.getStorageSync(WECHAT_TOKEN_KEY)
+  isWechatSession = typeof account == 'string' && (account as string).length > 0
+  const saved = isWechatSession ? account : uni.getStorageSync(TOKEN_KEY)
   token = typeof saved == 'string' ? saved as string : ''
 }
 export function setToken(value: string) {
   token = value
   if (value.length > 0) uni.setStorageSync(TOKEN_KEY, value)
   else uni.removeStorageSync(TOKEN_KEY)
+}
+export function clearCurrentSession() {
+  if (isWechatSession) uni.removeStorageSync(WECHAT_TOKEN_KEY)
+  else setToken('')
+  restoreToken()
+}
+
+export function isUnauthorized(error: Error): boolean {
+  return error.message.startsWith('401 ')
 }
 type ApiMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 export function request(path: string, method: ApiMethod = 'GET', data: UTSJSONObject | null = null): Promise<any> {
@@ -25,8 +38,9 @@ export function request(path: string, method: ApiMethod = 'GET', data: UTSJSONOb
         if (res.statusCode >= 200 && res.statusCode < 300) {
           resolve(res.data)
         } else {
-          const result = res.data as UTSJSONObject
-          const detail = result.getString('detail') ?? '请求失败，请检查输入'
+          const detail = res.data != null && typeof res.data == 'object'
+            ? (res.data as UTSJSONObject).getString('detail') ?? '请求失败，请检查输入'
+            : '服务暂时不可用，请稍后重试'
           reject(new Error(res.statusCode.toString() + ' ' + detail))
         }
       },
@@ -44,15 +58,101 @@ export async function requestList(path: string): Promise<UTSJSONObject[]> {
 }
 export async function ensureSession(): Promise<UTSJSONObject> {
   restoreToken()
-  if (token.length > 0) {
+  while (token.length > 0) {
     try { return await requestObject('/state') }
     catch (e) {
       const error = e as Error
-      if (!error.message.startsWith('401')) throw error
-      setToken('')
+      if (!isUnauthorized(error)) throw error
+      clearCurrentSession()
     }
   }
   const session = await requestObject('/session', 'POST')
   setToken(session.getString('token') ?? '')
   return await requestObject('/state')
+}
+
+function wechatCode(): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    // #ifdef MP-WEIXIN
+    uni.login({
+      provider: 'weixin',
+      success: (result) => {
+        const code = result.code ?? ''
+        if (code.length > 0) resolve(code)
+        else reject(new Error('未获取到微信登录凭证，请重试'))
+      },
+      fail: (_) => reject(new Error('微信登录未完成，请重试'))
+    })
+    // #endif
+    // #ifndef MP-WEIXIN
+    reject(new Error('请在微信小程序内使用微信登录'))
+    // #endif
+  })
+}
+
+export async function exchangeWechatLogin(): Promise<UTSJSONObject> {
+  return await requestObject('/session/wechat', 'POST', { code: await wechatCode() } as UTSJSONObject)
+}
+
+export function useWechatToken(value: string) {
+  uni.setStorageSync(WECHAT_TOKEN_KEY, value)
+  restoreToken()
+}
+
+export function streamChat(body: UTSJSONObject, onText: (text:string)=>void): Promise<UTSJSONObject> {
+  // #ifdef MP-WEIXIN
+  return new Promise<UTSJSONObject>((resolve, reject) => {
+    let pending = ''
+    let completed = false
+    function consume(data:ArrayBuffer) {
+      const bytes = new Uint8Array(data)
+      for(let i=0;i<bytes.length;i++){
+        if(bytes[i]!=10){
+          pending += String.fromCharCode(bytes[i])
+          continue
+        }
+        const line = pending.trim()
+        pending = ''
+        if(line.length==0 || completed)continue
+        try{
+          const event = JSON.parseObject(line)
+          if(event==null)throw new Error('无效响应')
+          const done = event.getJSON('done')
+          if(done!=null){
+            completed=true
+            resolve(done)
+          }else{
+            onText(event.getString('delta') ?? '')
+          }
+        }catch(e){
+          completed=true
+          reject(new Error('回复格式异常，请重试'))
+        }
+      }
+    }
+    const connection = wx.request({
+      url: API_BASE+'/chat/stream',
+      method:'POST',
+      data:body,
+      header:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      enableChunked:true,
+      responseType:'arraybuffer',
+      timeout:70000,
+      success:(res)=>{
+        if(completed)return
+        if(res.statusCode!=200){
+          reject(new Error(res.statusCode.toString()+' 对话失败，请重试'))
+          return
+        }
+        if(res.data instanceof ArrayBuffer && res.data.byteLength>0)consume(res.data)
+        if(!completed)reject(new Error('回复中断，请重试'))
+      },
+      fail:(_)=>reject(new Error('连接中断，请检查网络后重试'))
+    })
+    connection.onChunkReceived((chunk)=>consume(chunk.data))
+  })
+  // #endif
+  // #ifndef MP-WEIXIN
+  return requestObject('/chat','POST',body)
+  // #endif
 }

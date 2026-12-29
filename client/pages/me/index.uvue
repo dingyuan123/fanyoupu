@@ -7,14 +7,27 @@
           <FYButton v-if="error.length>0" label="重试" @activate="ensureLoaded"/>
         </template>
         <template v-else>
-          <view class="hero"><view class="grow"><text class="h1">我的小厨房</text><text class="sub">游客开发会话 · 本地保存</text></view><image class="face" src="/static/pupu/pupu-happy.png" mode="aspectFit"/></view>
+          <view class="hero"><view class="grow"><text class="h1">我的小厨房</text><text class="sub">{{ wechatSignedIn ? '已登录微信账号' : '游客模式' }}</text></view><image class="face" src="/static/pupu/pupu-happy.png" mode="aspectFit"/></view>
           <view class="card">
+            <view v-if="wechatSignedIn" class="line list-item" @click="push('/packages/recipes/mine/index')"><text class="name">我的菜谱</text><text class="link">记录与分享 ›</text></view>
             <view class="line list-item" @click="openPantry()"><text class="name">我的冰箱</text><text class="link">查看 ›</text></view>
             <view class="line list-item" @click="openPrefs"><text class="name">饮食偏好</text><text class="link">查看 ›</text></view>
             <view class="line list-item" @click="openFavorites"><text class="name">我的收藏</text><text class="link">查看 ›</text></view>
             <view class="line list-item" @click="openSearch"><text class="name">菜谱搜索</text><text class="link">查看 ›</text></view>
           </view>
-          <view class="card"><text class="h2">开发状态</text><text class="sub note">微信登录、AI、语音未接入。仅在可信本地网络测试。</text><FYButton label="删除游客及数据" :secondary="true" @activate="deleteSession"/></view>
+          <view class="card">
+            <text class="h2">账号</text>
+            <template v-if="wechatSignedIn">
+              <FYButton label="退出登录" :secondary="true" :disabled="busy" @activate="signOutWechat"/>
+            </template>
+            <template v-else>
+              <!-- #ifdef MP-WEIXIN -->
+              <text class="sub note">饭计划、冰箱和收藏可随账号使用。登录后仍会保留此设备的游客数据。</text>
+              <FYButton :label="busy ? '请稍候' : '微信登录'" :disabled="busy" @activate="signInWithWechat"/>
+              <!-- #endif -->
+            </template>
+            <FYButton :label="wechatSignedIn ? '删除账号及数据' : '删除游客及数据'" :secondary="true" :disabled="busy" @activate="deleteSession"/>
+          </view>
         </template>
       </view>
     </scroll-view>
@@ -23,6 +36,7 @@
 <script setup lang="uts">
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
-import { ready, error, openPantry, ensureLoaded, openPrefs, openSearch, openFavorites, deleteSession } from '../../services/app-state.uts'
+import { push } from '../../services/app-state.uts'
+import { ready, busy, error, openPantry, ensureLoaded, openPrefs, openSearch, openFavorites, deleteSession, wechatSignedIn, signInWithWechat, signOutWechat } from '../../services/app-state.uts'
 onShow(()=>{ensureLoaded()})
 </script>

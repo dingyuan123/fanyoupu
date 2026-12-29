@@ -74,6 +74,14 @@
       "root": "packages/recipes",
       "pages": [
         {
+          "path": "mine/index",
+          "style": { "navigationBarTitleText": "我的菜谱", "disableScroll": true }
+        },
+        {
+          "path": "shared/index",
+          "style": { "navigationBarTitleText": "分享菜谱", "disableScroll": true }
+        },
+        {
           "path": "search/index",
           "style": {
             "navigationBarTitleText": "菜谱搜索",
@@ -136,8 +144,8 @@
       {
         "pagePath": "pages/chat/index",
         "text": "谱谱",
-        "iconPath": "static/icons/sparkles-outline.png",
-        "selectedIconPath": "static/icons/sparkles-duotone.png"
+        "iconPath": "static/pupu/tab-happy.png",
+        "selectedIconPath": "static/pupu/tab-wink.png"
       },
       {
         "pagePath": "pages/shop/index",

@@ -27,6 +27,8 @@ await click('go','pantry');has('冰箱还没有记录');verifyImages();await cli
 await click('nav','home');await click('go','prefs');has('保存并重新推荐');
 await form('prefsform',{meal:'晚餐',people:'2',minutes:'30',taste:'不限',excluded:'',device:['炒锅','电饭煲','蒸锅']});has('就吃这个');
 await click('confirm');has('买菜清单');assert.equal(js('S.state.plans.length'),1);verifyImages();
+await click('nav','chat');await click('chat-send','帮我列买菜清单');has('打开买菜清单');
+await click('open-shop',js('S.active'));has('买菜清单');
 const idx=js('current().shopping[0].id');await click('allocate',idx);has('实际已有量',modal);await form('allocationform',{have:'0'},{id:idx});
 await click('check',idx);assert.ok(js('current().shopping[0].checked'));
 await click('manual');await form('foodform',{name:'纸巾',qty:'1',unit:'包'},{kind:'manual',id:''});has('纸巾');verifyImages();
@@ -37,9 +39,10 @@ await js('init()');assert.equal(js('current().step'),snapshot);has('跟着谱谱
 for(let i=0;i<30&&js("current().status!=='已完成'");i++){await click('cook-next')}
 assert.equal(js('current().status'),'已完成');has('今天又有谱啦');has('这顿饭怎么样');verifyImages();
 await click('like',js('current().recipes[0].id'));
-await click('nav','chat');await click('chat-send','15分钟快手菜');has('使用这套菜单');await click('use-chat','1');assert.equal(js('S.state.preferences.minutes'),15);has('就吃这个');
+await click('nav','chat');await click('chat-send','番茄豆腐汤怎么做');has('查看完整菜谱');
+await click('chat-send','15分钟快手菜');has('使用这套菜单');await click('use-chat',String(js('S.chat.length-1')));assert.equal(js('S.state.preferences.minutes'),15);has('就吃这个');
 await click('go','search');await form('searchform',{q:'无菜谱123'});has('没有找到匹配的菜');verifyImages();
 await click('clear-search');await click('detail','tomato');has('番茄炒蛋');await click('favorite','tomato');assert.ok(js("S.state.favorites.includes('tomato')"));
 await click('nav','me');await click('go','favorites');has('番茄炒蛋');verifyImages();
 await click('nav','me');await click('delete-session');has('确认删除',modal);await click('delete-confirm');assert.equal(js('S.state.plans.length'),0);
-console.log('Web DOM-shim + real HTTP flow passed: 19 checkpoints; assets checked.');
+console.log('Web DOM-shim + real HTTP flow passed: 21 checkpoints; assets checked.');
