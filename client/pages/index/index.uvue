@@ -7,17 +7,33 @@
           <FYButton v-if="error.length>0" label="重试" @activate="ensureLoaded"/>
         </template>
         <template v-else>
-          <view class="hero"><view class="grow"><text class="h1">今天吃什么？</text><text class="sub">好好吃饭，谱谱陪你安排～</text></view><image class="face" src="/static/pupu/pupu-happy.png" mode="aspectFit"/></view>
-          <view class="line"><text class="chip" @click="openPrefs">{{ pMeal }} · {{ pPeople }}人 · {{ pMinutes }}分钟</text><text class="link" @click="openPrefs">调整条件 ›</text></view>
+          <view class="hero"><view class="grow"><text class="h1">{{ dailyLabel.length>0?dailyLabel:pMeal }}吃什么？</text><text class="sub">按人数搭配，换一套也能保留喜欢的菜。</text></view><image class="face" src="/static/pupu/pupu-happy.png" mode="aspectFit"/></view>
+          <view class="line card">
+            <view class="row">
+              <text class="choice" @click="changePeople(-1)">−</text>
+              <text class="name">{{ pPeople }} 人用餐</text>
+              <text class="choice" @click="changePeople(1)">＋</text>
+            </view>
+            <text class="link" @click="openPrefs">家庭偏好 ›</text>
+          </view>
           <view v-if="menu.length>0" class="card">
-            <view class="line"><text class="h2">谱谱推荐这顿饭</text><text class="tiny">约 {{ menuMinutes }} 分钟</text></view>
-            <FYRecipe v-for="r in menu" :key="str(r,'id')" :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" action-icon="swap-outline" action-text="换菜" @open="openRecipe(str(r,'id'))" @action="swap(str(r,'id'))"/>
+            <view class="line"><text class="h2">{{ dailyPlan.length>0?dailyStatus:'谱谱推荐' }}</text><text class="tiny">约 {{ menuMinutes }} 分钟</text></view>
+            <view v-for="r in menu" :key="str(r,'id')">
+              <FYRecipe :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" :action-icon="dailyPlan.length>0||str(rec,'preview')=='yes'?'search-duotone':'swap-outline'" :action-text="dailyPlan.length>0||str(rec,'preview')=='yes'?'详情':'换菜'" @open="openRecipe(str(r,'id'))" @action="dailyPlan.length>0||str(rec,'preview')=='yes'?openRecipe(str(r,'id')):swap(str(r,'id'))"/>
+              <view v-if="dailyPlan.length==0&&str(rec,'preview')!='yes'" class="row"><text :class="locks.includes(str(r,'id'))?'choice selected':'choice'" @click="toggleLock(str(r,'id'))">{{ locks.includes(str(r,'id'))?'已保留 · 取消':'保留这道菜' }}</text></view>
+            </view>
+            <text v-if="menuCost.length>0" class="name">{{ menuCost }}</text>
+            <text v-if="menuCost.length>0" class="tiny">按参考单价估算，采购已考虑冰箱库存。实际售价和包装可能不同。</text>
             <text class="tiny note">{{ recommendReason }}</text>
-            <view class="row"><view class="grow"><FYButton label="换一套" :secondary="true" @activate="recommend(true)"/></view><view class="grow"><FYButton label="就吃这个" @activate="confirmMenu(false)"/></view></view>
+            <view v-if="dailyPlan.length>0">
+              <FYButton label="查看饭计划" @activate="selectTab('plan')"/>
+              <FYButton v-if="dailyStatus!='已完成'" label="重新搭配" :secondary="true" @activate="recommend(true)"/>
+            </view>
+            <view v-else class="row"><view class="grow"><FYButton :label="str(rec,'preview')=='yes'?'返回推荐':'换一套'" :secondary="true" @activate="recommend(str(rec,'preview')!='yes')"/></view><view class="grow"><FYButton label="就吃这个" @activate="confirmMenu(false)"/></view></view>
           </view>
           <view v-else><FYEmpty kind="no-results" title="暂无匹配菜谱" :desc="recommendReason"/><FYButton label="调整条件" @activate="openPrefs"/></view>
           <view class="row"><view class="shortcut grow" @click="openPantry()"><image class="icon" src="/static/icons/fridge-duotone.png"/><text class="shortcut-text">我的冰箱</text></view><view class="shortcut grow" @click="openSearch"><image class="icon" src="/static/icons/search-duotone.png"/><text class="shortcut-text">菜谱搜索</text></view></view>
-          <text class="tiny note">本地开发版 · 规则推荐 · 菜谱待人工复核</text>
+          <text class="tiny note">谱谱提醒：请核对食材、过敏原和实际熟度。</text>
         </template>
       </view>
     </scroll-view>
@@ -27,6 +43,14 @@
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
 import FYRecipe from '../../components/FYRecipe.uvue'
-import { str, num, ready, error, menu, recommendReason, menuMinutes, pMeal, pPeople, pMinutes, openPantry, ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe } from '../../services/app-state.uts'
-onShow(()=>{ensureLoaded()})
+import { rec, dailyPlan, dailyStatus, dailyLabel, menuCost, locks, changePeople, toggleLock, showHome, selectTab, str, num, ready, error, menu, recommendReason, menuMinutes, pMeal, pPeople, checkPeriod, openPantry, ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe } from '../../services/app-state.uts'
+let clockId=0
+function stopClock(){clearInterval(clockId)}
+onShow(()=>{
+  stopClock()
+  showHome()
+  clockId=setInterval(()=>{checkPeriod()},30000)
+})
+onHide(()=>{stopClock()})
+onUnload(()=>{stopClock()})
 </script>

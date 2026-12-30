@@ -26,14 +26,14 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 2,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -91,14 +91,14 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -203,14 +203,14 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 2,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -264,14 +264,14 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -318,14 +318,14 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 2,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -379,7 +379,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -434,14 +434,14 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 2,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -495,7 +495,7 @@
         "qty": 2,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -658,7 +658,7 @@
         "qty": 5,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -816,7 +816,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -871,14 +871,14 @@
         "qty": 6,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -932,14 +932,14 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -994,7 +994,7 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "淀粉",
@@ -1008,7 +1008,7 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "水",
@@ -1069,7 +1069,7 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "淀粉",
@@ -1083,7 +1083,7 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1144,14 +1144,14 @@
         "qty": 6,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1212,14 +1212,14 @@
         "qty": 7,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1280,14 +1280,14 @@
         "qty": 5,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1355,7 +1355,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1416,7 +1416,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1484,7 +1484,7 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1552,7 +1552,7 @@
         "qty": 10,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1613,7 +1613,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1674,7 +1674,7 @@
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1729,14 +1729,14 @@
         "qty": 8,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [
@@ -1797,14 +1797,14 @@
         "qty": 5,
         "unit": "毫升",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       },
       {
         "name": "盐",
         "qty": 1,
         "unit": "克",
         "category": "调料",
-        "scalable": false
+        "scalable": true
       }
     ],
     "steps": [

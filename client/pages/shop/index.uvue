@@ -11,11 +11,12 @@
           <template v-if="activeId.length==0"><FYEmpty kind="empty-plan" title="还没有清单" desc="确认饭计划后，谱谱帮你整理要买的食材。"/><FYButton label="去推荐" @activate="selectTab('home')"/></template>
           <template v-else>
             <text class="sub note">{{ str(active,'meal') }} · {{ num(active,'people') }}人</text>
+            <view v-if="shopCost.length>0" class="card"><text class="name">{{ shopCost }}</text><text class="tiny note">按清单参考单价计算，点「核对」确认已有量。金额不含整包购买差价，采购地点仅作分类建议。</text></view>
             <view class="card"><view class="line"><text class="h2">已购 {{ checkedCount }} / {{ needCount }}</text><text class="chip">{{ needCount-checkedCount }} 项待买</text></view><FYButton v-if="str(active,'status')!='已完成'" label="手动添加条目" :secondary="true" @activate="openFood('manual',null)"/></view>
             <view class="card">
               <view v-for="i in shopping" :key="str(i,'id')" class="line list-item">
                 <view class="check" v-if="num(i,'qty')>0" @click="toggleChecked(i)"><image v-if="bool(i,'checked')" class="icon-small" src="/static/icons/check-outline.png"/></view>
-                <view class="grow"><text class="name">{{ str(i,'name') }}</text><text class="tiny">{{ bool(i,'manual')?'手动添加':'共需 '+num(i,'required')+str(i,'unit')+' · 已有 '+num(i,'have')+str(i,'unit') }}</text></view>
+                <view class="grow"><text class="name">{{ str(i,'name') }}</text><text v-if="num(i,'qty')>0" class="tiny">{{ str(i,'guide') }}</text><text class="tiny">{{ bool(i,'manual')?'手动添加':'共需 '+num(i,'required')+str(i,'unit')+' · 已有 '+num(i,'have')+str(i,'unit') }}</text></view>
                 <text class="name">{{ num(i,'qty') }}{{ str(i,'unit') }}</text>
                 <text v-if="str(active,'status')!='已完成'" class="link" @click="shoppingAction(i)">{{ bool(i,'manual')?'删除':'核对' }}</text>
               </view>
@@ -31,6 +32,6 @@
 <script setup lang="uts">
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
-import { str, num, bool, ready, error, active, activeId, shopping, checkedCount, needCount, selectTab, ensureLoaded, ensureShopSelection, openCook, toggleChecked, shoppingAction, openFood } from '../../services/app-state.uts'
+import { shopCost, str, num, bool, ready, error, active, activeId, shopping, checkedCount, needCount, selectTab, ensureLoaded, ensureShopSelection, openCook, toggleChecked, shoppingAction, openFood } from '../../services/app-state.uts'
 onShow(()=>{ensureLoaded().then(()=>{ensureShopSelection()})})
 </script>

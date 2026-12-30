@@ -3,7 +3,7 @@
   "info": {
     "title": "饭有谱开发 API",
     "description": "本地开发环境，非线上发布版本。",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -320,6 +320,102 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/family": {
+      "put": {
+        "summary": "Set Family",
+        "operationId": "set_family_api_v1_family_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Family"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily": {
+      "post": {
+        "summary": "Daily Menu",
+        "operationId": "daily_menu_api_v1_daily_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1517,7 +1613,7 @@
               "type": "string"
             },
             "type": "array",
-            "maxItems": 4,
+            "maxItems": 6,
             "title": "Previous Recipe Ids"
           },
           "previous_preferences": {
@@ -1604,12 +1700,22 @@
             "maxItems": 3,
             "title": "Devices"
           },
+          "target_date": {
+            "type": "string",
+            "title": "Target Date",
+            "default": ""
+          },
+          "unlimited": {
+            "type": "boolean",
+            "title": "Unlimited",
+            "default": false
+          },
           "recipe_ids": {
             "items": {
               "type": "string"
             },
             "type": "array",
-            "maxItems": 4,
+            "maxItems": 6,
             "minItems": 1,
             "title": "Recipe Ids"
           },
@@ -1630,7 +1736,7 @@
         "properties": {
           "recipe_index": {
             "type": "integer",
-            "maximum": 4.0,
+            "maximum": 5.0,
             "minimum": 0.0,
             "title": "Recipe Index"
           },
@@ -1648,6 +1754,156 @@
           "step"
         ],
         "title": "Cook"
+      },
+      "DailyRequest": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "open",
+              "refresh",
+              "swap",
+              "lock",
+              "people"
+            ],
+            "title": "Action",
+            "default": "open"
+          },
+          "recipe_id": {
+            "type": "string",
+            "title": "Recipe Id",
+            "default": ""
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 6.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "slot": {
+            "type": "string",
+            "title": "Slot",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DailyRequest"
+      },
+      "Family": {
+        "properties": {
+          "people": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "People",
+            "default": 2
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "早餐",
+              "午餐",
+              "晚餐"
+            ],
+            "title": "Meal",
+            "default": "晚餐"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 5.0,
+            "title": "Minutes",
+            "default": 30
+          },
+          "taste": {
+            "type": "string",
+            "enum": [
+              "不限",
+              "清淡",
+              "家常",
+              "不辣"
+            ],
+            "title": "Taste",
+            "default": "不限"
+          },
+          "excluded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Excluded"
+          },
+          "devices": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "炒锅",
+                "电饭煲",
+                "蒸锅"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Devices"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Limit",
+            "default": 0
+          },
+          "dishes": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Dishes",
+            "default": 0
+          },
+          "soup": {
+            "type": "string",
+            "enum": [
+              "需要",
+              "偶尔",
+              "不要"
+            ],
+            "title": "Soup",
+            "default": "偶尔"
+          },
+          "staple": {
+            "type": "boolean",
+            "title": "Staple",
+            "default": false
+          },
+          "budget": {
+            "type": "number",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "default": 0
+          },
+          "skill": {
+            "type": "string",
+            "enum": [
+              "新手",
+              "熟练"
+            ],
+            "title": "Skill",
+            "default": "新手"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Family"
       },
       "Favorite": {
         "properties": {

@@ -8,7 +8,9 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Header, Depends, Query, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import StreamingResponse
-from . import generated, mimo
+from . import generated, mimo, daily
+from .daily import allowed
+from .kitchen import portion, estimate, priced_plan
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ConfigDict
 from .catalog import RECIPES,BY_ID,canonical,conflicts,scaled,refresh_catalog
@@ -30,7 +32,7 @@ async def lifespan(app):
     yield
 
 
-app=FastAPI(title="饭有谱开发 API",version="0.1.0",description="本地开发环境，非线上发布版本。", lifespan=lifespan)
+app=FastAPI(title="饭有谱开发 API",version="0.2.0",description="本地开发环境，非线上发布版本。", lifespan=lifespan)
 # HBuilderX Web development uses a localhost origin on a different port.
 # Override narrowly when testing on a trusted LAN, never use a wildcard in production.
 origins=[x.strip() for x in os.getenv("FYP_CORS_ORIGINS","").split(",") if x.strip()]
@@ -77,7 +79,9 @@ def item(items,iid):
     return i
 def mutable(p):
     if p["status"]=="已完成":fail(409,"已完成计划不可修改，可重新安排")
-def public(s):return dict(s,today=date())
+def public(s):
+    return dict({k:v for k,v in s.items() if k not in ("recent","daily")},today=date(),
+                plans=[priced_plan(p) for p in s["plans"]])
 class Model(BaseModel):
     model_config=ConfigDict(extra="forbid",str_strip_whitespace=True,allow_inf_nan=False)
 class Preferences(Model):
@@ -90,7 +94,9 @@ class Preferences(Model):
 class RecRequest(Preferences):
     avoid:list[str]=Field(default_factory=list,max_length=20)
 class Confirm(Preferences):
-    recipe_ids:list[str]=Field(min_length=1,max_length=4)
+    target_date:str=""
+    unlimited:bool=False
+    recipe_ids:list[str]=Field(min_length=1,max_length=6)
     replace:bool=False
 class Food(Model):
     name:str=Field(min_length=1,max_length=50)
@@ -103,7 +109,7 @@ class ShoppingChange(Model):
 class Allocation(Model):
     have:float=Field(ge=0,le=100000)
 class Cook(Model):
-    recipe_index:int=Field(ge=0,le=4)
+    recipe_index:int=Field(ge=0,le=5)
     step:int=Field(ge=0,le=100)
 class Feedback(Model):
     recipe_id:str
@@ -114,7 +120,7 @@ class Turn(Model):
 
 class Chat(Model):
     message:str=Field(min_length=1,max_length=300)
-    previous_recipe_ids:list[str]=Field(default_factory=list,max_length=4)
+    previous_recipe_ids:list[str]=Field(default_factory=list,max_length=6)
     previous_preferences:Preferences|None=None
     history:list[Turn]=Field(default_factory=list,max_length=5)
 class Favorite(Model):
@@ -171,6 +177,7 @@ def delete_self(uid=Depends(auth)):
 def prefs(b:Preferences,uid=Depends(auth)):
     with state(uid,True) as s:
         s["preferences"]=b.model_dump()
+        s.pop("daily",None)
         return public(s)
 def optional_user(authorization:str=Header(default="")):
     return auth(authorization) if authorization else None
@@ -184,40 +191,109 @@ def recipes(q:str=Query("",max_length=60),uid=Depends(optional_user)):
 def recipe(rid:str,people:int=Query(2,ge=1,le=6),uid=Depends(optional_user)):
     r=BY_ID.get(rid) or next((r for r in generated.visible(db,uid) if r["id"]==rid),None)
     if not r:fail(404,"菜谱不存在")
-    return dict(r,ingredients=scaled(r,people),servings=people)
-def allowed(r,b):
-    if b.taste=="不辣" and r["taste"]=="辣":return False
-    excluded = b.excluded + (["辣椒", "青椒"] if b.taste == "不辣" else [])
-    return (not conflicts(r,excluded) and r["equipment"] in b.devices and r["time"]<=b.minutes and (b.taste!="清淡" or r["taste"]=="清淡"))
-def duration(rs):return sum(r["time"] for r in rs) # conservative serial cooking
+    return portion(r,people)
+def duration(rs):return sum(r["time"] for r in rs)
+
+def menu_result(rs,people,s,reason=""):
+    if not rs:
+        reason="没有符合条件的菜谱，请核对时间、口味、设备和忌口。"
+    costs=estimate(aggregate(rs,people,s["pantry"]),preview=True)
+    budget=s.get("family",{}).get("budget",0)
+    if budget and costs["cost"]>budget:
+        reason+=f" 食材参考价超过 ¥{budget:g} 预算。"
+    return dict(recipes=[portion(r,people) for r in rs],minutes=duration(rs),
+                reason=reason.strip(),estimate=costs,source="rules")
+
 def recommend(b,s,excluded_ids=(),ingredient=None):
-    options=[r for r in generated.visible(db) if b.meal in r["meals"] and r["id"] not in excluded_ids and allowed(r,b)]
-    pantry={(i["name"],i["unit"]):i["qty"] for i in s["pantry"] if i["qty"] is not None}
-    # Only stocked ingredients can contribute to the pantry score.
-    stocked = {}
-    matches = set()
-    for r in options:
-        stocked[r["id"]] = [
-            ((i["name"], i["unit"]), i["qty"]) for i in scaled(r, b.people)
-            if i["name"] != "水" and (i["name"], i["unit"]) in pantry
-        ]
-        if ingredient and any(canonical(ingredient) in i["name"] for i in r["ingredients"]):
-            matches.add(r["id"])
-    def score(rs):
-        n=len(rs)
-        target=1 if b.meal=="早餐" else (2 if b.people<=2 else 3)
-        required={}
-        for r in rs:
-            for k,qty in stocked[r["id"]]:
-                required[k]=required.get(k,0)+qty
-        matched=sum(min(pantry.get(k,0)/q,1) for k,q in required.items())
-        kinds=len(set(r["kind"] for r in rs))
-        return 4*kinds + 4*min(n,target)-5*max(0,n-target) + matched*3 - sum(10 for r in rs if r["id"] in b.avoid) - sum(5 for r in rs if r["id"] in s["disliked"]) - duration(rs)*.025
-    candidates=(rs for n in range(1,4) for rs in itertools.combinations(options,n) if duration(rs)<=b.minutes
-                and (not ingredient or any(r["id"] in matches for r in rs)))
-    rs=max(candidates,key=score,default=None)
-    if not rs:return {"recipes":[],"minutes":0,"reason":"当前时间、设备、口味或忌口条件下没有合适菜谱。请核对条件；不会自动放宽忌口。","source":"rules"}
-    return {"recipes":[dict(r,ingredients=scaled(r,b.people),servings=b.people) for r in rs],"minutes":duration(rs),"reason":"按可用时间、设备、口味、忌口及已有食材筛选；实际用时因人而异。","source":"rules"}
+    rs=daily.choose(generated.visible(db),b,s,daily.slot()[0],avoid=b.avoid,
+                    excluded=excluded_ids,ingredient=ingredient,history=s.get("recent",[]))
+    return menu_result(rs,b.people,s,"已考虑库存、家庭偏好和近期做过的菜。")
+
+class Family(Preferences):
+    limit:int=Field(default=0,ge=0,le=120)
+    dishes:int=Field(default=0,ge=0,le=4)
+    soup:Literal["需要","偶尔","不要"]="偶尔"
+    staple:bool=False
+    budget:float=Field(default=0,ge=0,le=9999)
+    skill:Literal["新手","熟练"]="新手"
+
+@app.put("/api/v1/family")
+def set_family(b:Family,uid=Depends(auth)):
+    if not b.devices or 0<b.limit<5:fail(422,"请核对厨具和用时")
+    with state(uid,True) as s:
+        s["preferences"]=b.model_dump(include=set(Preferences.model_fields))
+        s["family"]=b.model_dump(include=set(daily.DEFAULTS))
+        s.pop("daily",None)
+        return public(s)
+
+class DailyRequest(Model):
+    action:Literal["open","refresh","swap","lock","people"]="open"
+    recipe_id:str=""
+    people:int|None=Field(default=None,ge=1,le=6)
+    slot:str=""
+
+@app.post("/api/v1/daily")
+def daily_menu(b:DailyRequest,uid=Depends(auth)):
+    day,meal=daily.slot()
+    slot=day+meal
+    if b.slot and b.slot!=slot:fail(409,"餐次已切换，请刷新首页")
+    catalog={r["id"]:r for r in generated.visible(db)}
+    with state(uid,True) as s:
+        family={**daily.DEFAULTS,**s.get("family",{})}
+        prefs=RecRequest(**s["preferences"])
+        prefs.meal=meal
+        prefs.minutes=family["limit"] or 720
+        current=s.get("daily",{})
+        if current.get("slot")!=slot:current={}
+        existing=next((p for p in s["plans"] if p["date"]==day and p["meal"]==meal),None)
+        label=("明日" if day!=date() else "今日")+meal
+        meta=dict(slot=slot,day=day,meal=meal,label=label,limit=family["limit"],family=family)
+        if existing and b.action=="open" and not current.get("editing"):
+            warn=any(conflicts(r,prefs.excluded) for r in existing["recipes"])
+            return dict(**meta,recipes=existing["recipes"],minutes=existing["minutes"],
+                        people=existing["people"],plan_id=existing["id"],status=existing["status"],
+                        locks=[],estimate=estimate(existing["shopping"]),
+                        reason="与当前忌口冲突，请调整菜单。" if warn else "已为你保留这顿饭的计划。")
+        if existing and existing["status"]=="已完成":
+            fail(409,"这顿饭已完成")
+        ids=current.get("ids",existing["recipe_ids"] if existing else [])
+        prefs.people=b.people or current.get("people",existing["people"] if existing else prefs.people)
+        if b.action=="people":
+            s["preferences"]["people"]=prefs.people
+        valid=all(k in catalog and daily.allowed(catalog[k],prefs) for k in ids)
+        if not valid:
+            ids=[]
+        locks=[k for k in current.get("locks",[]) if k in ids]
+        if b.action in ("lock","swap") and b.recipe_id not in ids:fail(409,"菜单已更新，请刷新")
+        if b.action=="lock":
+            if b.recipe_id in locks:locks.remove(b.recipe_id)
+            else:locks.append(b.recipe_id)
+        reason="已结合库存和近期用餐记录，优先搭配不同食材。"
+        if b.action=="swap" and b.recipe_id in locks:fail(409,"请先取消保留")
+        if b.action=="refresh" and ids and set(ids)==set(locks):fail(409,"所有菜都已保留，请先取消一项")
+        recent=s.setdefault("recent",[])
+        if not ids or b.action in ("refresh","swap","people"):
+            single=catalog[b.recipe_id] if b.action=="swap" else None
+            fixed=[k for k in ids if k!=b.recipe_id] if single else locks
+            selected=daily.choose(catalog.values(),prefs,s,day,locked=fixed,
+                                  avoid=ids,history=recent,single=single)
+            if single:
+                if not selected:fail(409,"没有合适的替换菜，已保留原菜单")
+                ids[ids.index(b.recipe_id)]=selected[-1]["id"]
+            else:
+                new=[r["id"] for r in selected]
+                if b.action=="refresh" and (set(new)==set(ids) or len(new)<=len(locks)):
+                    fail(409,"暂无其他搭配，请调整偏好或取消保留")
+                ids=new
+            if ids and (not recent or ids!=recent[-1]):
+                recent.append(ids.copy())
+                del recent[:-5]
+        s["daily"]=dict(slot=slot,ids=ids,locks=locks,people=prefs.people,editing=bool(existing))
+        if len(ids)<len(daily.targets(prefs,family,day)):
+            reason="可选菜品有限，已优先满足用时、厨具和忌口。"
+        return dict(**meta,people=prefs.people,locks=locks,
+                    **menu_result([catalog[k] for k in ids],prefs.people,s,reason))
+
 @app.post("/api/v1/recommendations")
 def rec(b:RecRequest,uid=Depends(auth)):
     with state(uid) as s:
@@ -228,7 +304,7 @@ def aggregate(rs,people,pantry,old=None):
     a={}
     for r in rs:
         for i in scaled(r,people):
-            if i["name"] == "水":continue
+            if i["name"] in ("水","凉开水","温水"):continue
             k=(i["name"],i["unit"])
             if k not in a:a[k]={"id":key(),"name":i["name"],"unit":i["unit"],"category":i["category"],"required":0,"have":0,"qty":0,"checked":False,"manual":False,"sources":[]}
             a[k]["required"]+=i["qty"];a[k]["sources"].append(r["name"])
@@ -241,6 +317,9 @@ def aggregate(rs,people,pantry,old=None):
     return list(a.values())+[i for i in old or [] if i["manual"]]
 @app.post("/api/v1/plans")
 def confirm(b:Confirm,uid=Depends(auth)):
+    day=b.target_date or date()
+    if day!=date() and (day,b.meal)!=daily.slot():fail(422,"计划日期无效")
+    if b.unlimited:b.minutes=720
     catalog={r["id"]:r for r in generated.visible(db,uid)}
     with state(uid,True) as s:
         if len(set(b.recipe_ids))!=len(b.recipe_ids):fail(422,"不可重复选择菜品")
@@ -248,16 +327,19 @@ def confirm(b:Confirm,uid=Depends(auth)):
         rs=[catalog[r] for r in b.recipe_ids]
         b.excluded=list(set(b.excluded+s["preferences"]["excluded"]))
         if any(not allowed(r,b) for r in rs) or duration(rs)>b.minutes:fail(422,"菜单与时间、忌口或设备条件冲突，请重新选择")
-        p=next((p for p in s["plans"] if p["date"]==date() and p["meal"]==b.meal),None)
+        p=next((p for p in s["plans"] if p["date"]==day and p["meal"]==b.meal),None)
         same=p and p["recipe_ids"]==b.recipe_ids and p["people"]==b.people
-        if same:return p
+        if same:
+            s.pop("daily",None)
+            return priced_plan(p)
         if p and not b.replace:fail(409,"这一餐已有计划，请确认是否替换")
         if p:mutable(p)
         shopping=aggregate(rs,b.people,s["pantry"],p["shopping"] if p else [])
-        new={"id":p["id"] if p else key(),"date":date(),"meal":b.meal,"people":b.people,"recipe_ids":b.recipe_ids,"recipes":[dict(r,ingredients=scaled(r,b.people),servings=b.people) for r in rs],"minutes":duration(rs),"status":"已确认","shopping":shopping,"recipe_index":0,"step":0}
+        new={"id":p["id"] if p else key(),"date":day,"meal":b.meal,"people":b.people,"recipe_ids":b.recipe_ids,"recipes":[portion(r,b.people) for r in rs],"minutes":duration(rs),"status":"已确认","shopping":shopping,"recipe_index":0,"step":0}
         if p:s["plans"][s["plans"].index(p)]=new
         else:s["plans"].insert(0,new)
-        return new
+        s.pop("daily",None)
+        return priced_plan(new)
 @app.post("/api/v1/pantry")
 def add_pantry(b:Food,uid=Depends(auth)):
     with state(uid,True) as s:
@@ -282,36 +364,37 @@ def allocate(pid:str,iid:str,b:Allocation,uid=Depends(auth)):
         p=plan(s,pid);mutable(p);i=item(p["shopping"],iid)
         if i["manual"] or b.have>i["required"]:fail(422,"已有量不能超过需求量")
         i.update(have=b.have,qty=round(i["required"]-b.have,2),checked=False)
-        return p
+        return priced_plan(p)
 @app.put("/api/v1/plans/{pid}/shopping/{iid}")
 def check(pid:str,iid:str,b:ShoppingChange,uid=Depends(auth)):
     with state(uid,True) as s:
-        p=plan(s,pid);mutable(p);item(p["shopping"],iid)["checked"]=b.checked;return p
+        p=plan(s,pid);mutable(p);item(p["shopping"],iid)["checked"]=b.checked;return priced_plan(p)
 @app.post("/api/v1/plans/{pid}/shopping")
 def add_shopping(pid:str,b:ManualFood,uid=Depends(auth)):
     with state(uid,True) as s:
         p=plan(s,pid);mutable(p)
-        p["shopping"].append(dict(b.model_dump(),id=key(),name=canonical(b.name),checked=False,manual=True,category="手动添加",have=0,required=b.qty,suggested_have=0,sources=[]));return p
+        p["shopping"].append(dict(b.model_dump(),id=key(),name=canonical(b.name),checked=False,manual=True,category="手动添加",have=0,required=b.qty,suggested_have=0,sources=[]));return priced_plan(p)
 @app.delete("/api/v1/plans/{pid}/shopping/{iid}")
 def del_shopping(pid:str,iid:str,uid=Depends(auth)):
     with state(uid,True) as s:
         p=plan(s,pid);mutable(p);i=item(p["shopping"],iid)
         if not i["manual"]:fail(422,"自动条目请核对已有食材")
-        p["shopping"].remove(i);return p
+        p["shopping"].remove(i);return priced_plan(p)
 @app.put("/api/v1/plans/{pid}/cook")
 def cook(pid:str,b:Cook,uid=Depends(auth)):
     with state(uid,True) as s:
         p=plan(s,pid);mutable(p)
         if b.recipe_index>=len(p["recipes"]) or b.step>=len(p["recipes"][b.recipe_index]["steps"]):fail(422,"步骤不存在")
         if any(conflicts(r,s["preferences"]["excluded"]) for r in p["recipes"]):fail(409,"当前计划与最新忌口冲突，请重新确认菜单")
-        p.update(status="烹饪中",recipe_index=b.recipe_index,step=b.step);return p
+        p.update(status="烹饪中",recipe_index=b.recipe_index,step=b.step);return priced_plan(p)
 @app.post("/api/v1/plans/{pid}/complete")
 def complete(pid:str,uid=Depends(auth)):
     with state(uid,True) as s:
         p=plan(s,pid)
         if p["status"] not in ["烹饪中","已完成"]:fail(409,"请先进入跟做")
         if p["status"]!="已完成" and (p["recipe_index"]!=len(p["recipes"])-1 or p["step"]!=len(p["recipes"][-1]["steps"])-1):fail(409,"请先到达最后一道菜的最后一步")
-        p["status"]="已完成";return p
+        p.setdefault("completed_on",date())
+        p["status"]="已完成";return priced_plan(p)
 @app.put("/api/v1/favorites")
 def favorite(b:Favorite,uid=Depends(auth)):
     if not any(r["id"]==b.recipe_id for r in generated.visible(db,uid)):fail(404,"菜谱不存在")
@@ -348,6 +431,7 @@ def chat(b:Chat,uid=Depends(auth)):
             return {"message":"先在「我的 → 饮食偏好」保存不能吃的食材，我再按保存的忌口推荐。","recommendation":None,"source":"rules"}
         if any(w in b.message for w in ["推荐","吃什么","换","分钟","晚饭","晚餐","午饭","午餐","早餐","早饭","菜","不辣","清淡","人份"]):
             p=RecRequest(**s["preferences"])
+            p.meal=daily.slot()[1]
             if "换" in b.message and b.previous_preferences is not None:
                 previous=b.previous_preferences
                 p.people, p.meal, p.minutes, p.taste=previous.people, previous.meal, previous.minutes, previous.taste
@@ -376,8 +460,9 @@ def recipe_card(recipe, people, uid):
     if conflicts(recipe, prefs.excluded):
         return {"message":"这道菜和保存的忌口有冲突，换一道吧。"}
     people = people or prefs.people
-    amounts = "、".join(f"{i['name']} {i['qty']:g}{i['unit']}" for i in scaled(recipe, people))
-    lines = "\n".join(f"{n}. {step['text']}" for n,step in enumerate(recipe["steps"],1))
+    cooked = portion(recipe, people)
+    amounts = "、".join(f"{i['name']} {i['amount']}" for i in cooked["ingredients"])
+    lines = "\n".join(f"{n}. {step['text']} {step['seasoning']}" for n,step in enumerate(cooked["steps"],1))
     message = f"{recipe['name']} · {people}人份 · {recipe['time']}分钟 · {recipe['equipment']}\n{amounts}\n{lines}"
     result = {"recipe_id":recipe["id"], "people":people}
     if recipe.get("ai_generated"):
@@ -424,6 +509,7 @@ def model_card(intent, b, uid):
     if intent.intent == "menu":
         with state(uid) as s:
             prefs = RecRequest(**s["preferences"])
+            prefs.meal=daily.slot()[1]
             for field in ("people", "minutes", "meal", "taste"):
                 value = getattr(intent, field)
                 if value is None and intent.swap and b.previous_preferences:

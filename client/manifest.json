@@ -2,8 +2,8 @@
 	"name": "饭有谱",
 	"appid": "__UNI__69B99E8",
 	"description": "温暖治愈的家庭厨房助手（开发版）",
-	"versionName": "0.1.0",
-	"versionCode": "1",
+	"versionName": "0.2.0",
+	"versionCode": "2",
 	"uni-app-x": {
 		"vapor": false
 	},

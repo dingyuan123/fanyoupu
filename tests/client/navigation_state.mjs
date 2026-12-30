@@ -51,6 +51,8 @@ async function ensureSession(){M.loads++;return M.fixtures}
 async function requestList(path){M.calls.push(['api',path]);return [M.recipe]}
 async function requestObject(path,method='GET',data=null){
   M.calls.push(['api',path,method,data])
+  if(path==='/daily')return {recipes:[M.recipe],minutes:10,reason:'测试',meal:'午餐',slot:'2026-12-29午餐',people:M.fixtures.preferences.people,limit:0,locks:data.action==='lock'?[data.recipe_id]:[],estimate:{summary:'食材约 ¥5'}}
+  if(path==='/family'){M.fixtures.preferences=data;return M.fixtures}
   if(path==='/session/logout')return {ok:true}
   if(path==='/recommendations')return {recipes:[M.recipe],minutes:10,reason:'测试'}
   if(path.startsWith('/recipes/'))return M.recipe
@@ -68,6 +70,12 @@ const settled=()=>new Promise(resolve=>setImmediate(resolve))
 await Promise.all([s.ensureLoaded(),s.ensureLoaded()])
 assert.equal(M.loads,1,'initial session only loaded once')
 assert.equal(s.menu.value[0].id,'tomato')
+assert.equal(s.pMinutes.value,720)
+assert.equal(s.menuCost.value,'食材约 ¥5')
+s.toggleLock('tomato');await settled()
+assert.deepEqual(s.locks.value,['tomato'])
+s.recommend(true);await settled()
+assert.equal(M.calls.at(-1)[3].action,'refresh')
 s.openSearch()
 assert.equal(M.stack.at(-1),'/packages/recipes/search/index')
 await s.initSearch()

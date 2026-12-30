@@ -47,7 +47,7 @@ def test_portions_and_search(client):
     c=client
     r=ok(c.get("/api/v1/recipes/tomato?people=4"))
     assert next(i for i in r["ingredients"] if i["name"]=="鸡蛋")["qty"]==6
-    assert next(i for i in r["ingredients"] if i["name"]=="盐")["qty"]==2
+    assert next(i for i in r["ingredients"] if i["name"]=="盐")["qty"]==4
     assert "tomato" in [r["id"] for r in ok(c.get("/api/v1/recipes",params={"q":"西红柿"}))]
     assert ok(c.get("/api/v1/recipes",params={"q":"不存在的菜"}))==[]
 def test_plan_idempotent_and_aggregation(client):
@@ -347,6 +347,104 @@ def test_recipe_shares(client):
     ok(client.delete("/api/v1/session",headers=owner))
     assert read(token).status_code == 404
 
+
+def test_daily_boundaries(client):
+    from datetime import datetime
+    cases=[("09:29","早餐"),("09:30","午餐"),("14:29","午餐"),("14:30","晚餐"),("20:29","晚餐"),("20:30","早餐")]
+    for time,meal in cases:
+        day="2027-01-01" if time=="20:30" else "2026-12-31"
+        assert main.daily.slot(datetime.fromisoformat("2026-12-31T"+time))==(day,meal)
+    h=guest(client)
+    with patch.object(main.daily,"slot",return_value=("2027-01-01","早餐")),patch.object(main,"date",return_value="2026-12-31"):
+        r=ok(client.post("/api/v1/daily",headers=h,json={}))
+        assert r["label"]=="明日早餐" and r["limit"]==0
+        p=ok(confirm(client,h,[x["id"] for x in r["recipes"]],meal="早餐",target_date=r["day"],unlimited=True))
+        assert p["date"]=="2027-01-01"
+        assert ok(client.post("/api/v1/daily",headers=h,json={}))["plan_id"]==p["id"]
+        assert client.post("/api/v1/daily",headers=h,json={"slot":"旧餐次","action":"refresh"}).status_code==409
+        assert confirm(client,h,meal="晚餐",target_date=r["day"]).status_code==422
+
+def test_daily_family_and_rotation(client):
+    c=client;h=guest(c)
+    def fetch(**data):
+        return ok(c.post("/api/v1/daily",headers=h,json=data))
+    def ids(result):
+        return [r["id"] for r in result["recipes"]]
+    with patch.object(main.daily,"slot",return_value=(main.date(),"午餐")):
+        settings=pref(c,h,people=3,soup="不要",dishes=2,staple=False,budget=40,limit=0,excluded=["牛肉"])
+        ok(c.put("/api/v1/family",headers=h,json=settings))
+        r=fetch()
+        assert len(ids(r))==2 and r==fetch()
+        first,second=ids(r)
+        assert fetch(action="lock",recipe_id=first)["locks"]==[first]
+        assert c.post("/api/v1/daily",headers=h,json=dict(action="swap",recipe_id=first)).status_code==409
+        r=fetch(action="swap",recipe_id=second)
+        assert ids(r)[0]==first and ids(r)[1]!=second
+        assert r==fetch()
+        seen=set(ids(r)[1:])
+        for _ in range(4):
+            r=fetch(action="refresh")
+            assert first in ids(r) and ids(r)[1] not in seen
+            seen.add(ids(r)[1])
+            assert all(not main.conflicts(x,["牛肉"]) for x in r["recipes"])
+        assert fetch(action="people",people=5)["people"]==5
+        assert ok(c.get("/api/v1/state",headers=h))["preferences"]["people"]==5
+        assert ok(c.get("/api/v1/state",headers=guest(c)))["preferences"]["people"]==2
+
+def test_family_dinner_and_breakfast(client):
+    c=client;h=guest(c)
+    settings=pref(c,h,people=6,soup="需要",dishes=4,staple=True,budget=100,limit=0)
+    ok(c.put("/api/v1/family",headers=h,json=settings))
+    with patch.object(main.daily,"slot",return_value=(main.date(),"晚餐")):
+        r=ok(c.post("/api/v1/daily",headers=h,json={}))
+        assert len(r["recipes"])==6
+        assert {"汤羹","主食"}.issubset({x["kind"] for x in r["recipes"]})
+        p=ok(confirm(c,h,[x["id"] for x in r["recipes"]],meal="晚餐",unlimited=True))
+        assert len(p["recipe_ids"])==6
+        ok(c.put("/api/v1/plans/"+p["id"]+"/cook",headers=h,json=dict(recipe_index=5,step=0)))
+    with patch.object(main.daily,"slot",return_value=("2027-06-09","早餐")):
+        r=ok(c.post("/api/v1/daily",headers=h,json={}))
+        assert all("早餐" in x["meals"] for x in r["recipes"])
+
+def test_completed_cooldown_and_budget(client):
+    from app.daily import choose
+    s=main.initial()
+    b=main.RecRequest(minutes=120,people=1,meal="午餐")
+    s["plans"]=[dict(date="2026-12-01",completed_on="2026-12-30",status="已完成",recipes=[main.BY_ID["tomato"]])]
+    candidates=[main.BY_ID["tomato"],main.BY_ID["pepper"]]
+    assert choose(candidates,b,s,"2027-01-01")[0]["id"]=="pepper"
+    assert choose(candidates[:1],b,s,"2027-01-01")[0]["id"]=="tomato"
+    s["family"]={"budget":3.5}
+    assert choose(candidates,b,s,"2027-01-08")[0]["id"]=="tomato"
+    b.excluded=["猪肉","鸡蛋"]
+    assert choose(candidates,b,s,"2027-01-01")==[]
+
+def test_daily_cost_and_seasoning(client):
+    c=client;h=guest(c)
+    for r in main.RECIPES:
+        for count in (1,2,4,6):
+            result=main.portion(r,count)
+            assert all(i["amount"] for i in result["ingredients"])
+            assert main.estimate(main.aggregate([r],count,[]))["unknown"]==0
+    p=ok(confirm(c,h,["tomato"],people=4))
+    assert "盐 约2/3小勺（4克）" in p["recipes"][0]["steps"][-1]["seasoning"]
+    assert "20毫升" in p["recipes"][0]["steps"][1]["seasoning"]
+    egg=next(x for x in p["shopping"] if x["name"]=="鸡蛋")
+    path="/api/v1/plans/"+p["id"]+"/shopping"
+    changed=ok(c.put(path+"/"+egg["id"]+"/allocation",headers=h,json={"have":2}))
+    assert round(p["estimate"]["purchase"]-changed["estimate"]["purchase"],2)==2
+    changed=ok(c.post(path,headers=h,json={"name":"无报价","qty":1,"unit":"份"}))
+    assert changed["estimate"]["unknown"]==1
+    assert "暂无参考价" in changed["shopping"][-1]["guide"]
+
+def test_daily_desserts_and_variety(client):
+    s=main.initial()
+    b=main.RecRequest(minutes=120,people=2,meal="晚餐")
+    sweets=[r for r in main.RECIPES if r["name"] in ("鸡蛋布丁","清甜番薯糖水")]
+    assert len(sweets)==2 and not main.daily.choose(sweets,b,s,main.date())
+    s["family"]={"soup":"不要"}
+    options=[r for r in main.RECIPES if r["name"] in ("青椒炒牛肉","青椒炒豆芽","清炒黄瓜")]
+    assert {r["name"] for r in main.daily.choose(options,b,s,main.date())}=={"青椒炒牛肉","清炒黄瓜"}
 
 class ApiTests(unittest.TestCase):
     pass
