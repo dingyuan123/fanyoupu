@@ -1,21 +1,34 @@
 <template>
-  <view class="screen">
-    <scroll-view class="main" direction="vertical">
+  <view class="screen action-screen">
+    <scroll-view class="action-scroll" direction="vertical">
       <view class="body">
         <template v-if="!routeReady">
           <FYEmpty :kind="routeError.length>0?'network-error':'loading'" :title="routeError.length>0?'加载失败':'谱谱正在准备…'" :desc="routeError.length>0?routeError:'连接本地服务'"/>
           <FYButton v-if="routeError.length>0" label="重试" @activate="initialize"/>
         </template>
         <template v-else>
-          <text class="h1">我的冰箱</text><text class="sub note">记录现有食材，让谱谱更懂你的厨房。</text>
-          <FYButton label="添加食材" @activate="openFood('pantry',null)"/>
           <FYEmpty v-if="pantry.length==0" kind="empty-fridge" title="冰箱还没有记录" desc="添加家里的食材，下次推荐就能用上啦。"/>
-          <view v-else class="card">
-            <view v-for="i in pantry" :key="str(i,'id')" class="line list-item"><view class="grow"><text class="name">{{ str(i,'name') }}</text><text class="tiny">{{ amount(i) }}</text></view><text class="link" @click="openFood('pantry',i)">编辑</text><text class="link" @click="removePantry(str(i,'id'))">删除</text></view>
-          </view>
+          <template v-else>
+            <view class="collection-heading">
+              <text class="h2">现有食材</text><text class="collection-count">共 {{ pantry.length }} 条</text>
+            </view>
+            <view class="card inventory">
+              <view v-for="(i,index) in pantry" :key="str(i,'id')" :class="index==0?'food-row':'food-row divided'">
+                <view class="grow food-info">
+                  <text class="name">{{ str(i,'name') }}</text>
+                  <text class="sub">{{ amount(i) }}</text>
+                </view>
+                <text class="link food-action" @click="openFood('pantry',i)">编辑</text>
+                <text class="link food-action remove" @click="confirmRemove(i)">删除</text>
+              </view>
+            </view>
+          </template>
         </template>
       </view>
     </scroll-view>
+    <view v-if="routeReady" class="action-footer">
+      <FYButton label="添加食材" @activate="openFood('pantry',null)"/>
+    </view>
   </view>
 </template>
 <script setup lang="uts">
@@ -24,6 +37,11 @@ import FYEmpty from '../../../components/FYEmpty.uvue'
 import { str, ready, error, pantry, ensureLoaded, amount, openFood, removePantry } from '../../../services/app-state.uts'
 const routeReady=ref(false)
 const routeError=ref('')
+function confirmRemove(item:UTSJSONObject){
+  uni.showModal({title:'删除这条食材记录？',content:str(item,'name')+' · '+amount(item),confirmText:'删除',success:(result)=>{
+    if(result.confirm)removePantry(str(item,'id'))
+  }})
+}
 async function initialize(){
   routeReady.value=false;routeError.value=''
   try{
@@ -36,3 +54,11 @@ onLoad((options:OnLoadOptions)=>{
   initialize()
 })
 </script>
+<style>
+.inventory { padding:0 14px; }
+.food-row { display:flex; flex-direction:row; align-items:center; padding:12px 0; }
+.divided { border-top:1px solid #F0E7D8; }
+.food-info { display:flex; flex-direction:column; min-width:0; }
+.food-action { font-size:14px; line-height:28px; }
+.remove { color:#985435; }
+</style>

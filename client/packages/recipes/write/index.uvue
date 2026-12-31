@@ -1,0 +1,181 @@
+<template>
+  <view class="screen action-screen">
+    <scroll-view class="action-scroll" direction="vertical" :scroll-into-view="anchor">
+      <view class="body">
+        <template v-if="!canWrite">
+          <text class="sub">{{ message }}</text>
+          <FYButton v-if="!loading" label="返回我的" @activate="selectTab('me')"/>
+        </template>
+        <template v-else>
+          <view id="basics" class="card section">
+            <text class="h2">菜名</text>
+            <view :class="active=='dish'?'field focused':'field'">
+              <input class="entry" v-model="dish" :focus="active=='dish'" :maxlength="40" placeholder="输入菜名，如葱油拌面" :cursor-spacing="90" @focus="active='dish'" @blur="active=''"/>
+              <view class="suffix" @click="active='dish'"><image class="icon-small" src="/static/icons/edit-outline.png" mode="aspectFit"/></view>
+            </view>
+            <view class="row numbers">
+              <view class="grow number-field left">
+                <text class="field-label">用餐人数</text>
+                <view :class="active=='people'?'field focused':'field'">
+                  <input class="entry" v-model="people" :focus="active=='people'" type="number" :maxlength="1" placeholder="1–6" :cursor-spacing="90" @focus="active='people'" @blur="active=''"/>
+                  <text class="suffix unit" @click="active='people'">人份</text>
+                </view>
+              </view>
+              <view class="grow number-field">
+                <text class="field-label">预计用时</text>
+                <view :class="active=='minutes'?'field focused':'field'">
+                  <input class="entry" v-model="minutes" :focus="active=='minutes'" type="number" :maxlength="3" placeholder="1–600" :cursor-spacing="90" @focus="active='minutes'" @blur="active=''"/>
+                  <text class="suffix unit" @click="active='minutes'">分钟</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <view id="materials" class="card section">
+            <view class="row">
+              <text class="h2 grow">食材和用量</text>
+              <text class="tiny">{{ ingredients.length }}/600</text>
+            </view>
+            <view :class="active=='ingredients'?'box focused':'box'">
+              <textarea class="editor materials" v-model="ingredients" :auto-height="true" :cursor-spacing="96" :maxlength="600" :placeholder="example" @focus="active='ingredients'" @blur="active=''"/>
+            </view>
+          </view>
+          <view class="card section">
+            <view class="row">
+              <text class="h2 grow">做法</text>
+              <text :class="stepText.length>maxStepsLength?'tiny warning':'tiny'">{{ stepText.length }}/{{ maxStepsLength }}</text>
+            </view>
+            <view v-for="(step,index) in steps" :id="'step-'+step.id" :key="step.id" class="step-block">
+              <view class="row step-heading">
+                <text class="step-number">第 {{ index+1 }} 步</text>
+                <view class="grow"/>
+                <text v-if="steps.length>1" class="remove" @click="removeStep(index)">删除</text>
+              </view>
+              <view :class="active=='step-'+step.id?'box focused':'box'">
+                <textarea v-model="step.text" class="editor" :auto-height="true" :cursor-spacing="108" :maxlength="1800" :placeholder="index==0?'例如，小葱洗净切段，葱白和葱叶分开放':'写下这一步的做法、火候或时间'" @focus="active='step-'+step.id" @blur="active=''"/>
+              </view>
+            </view>
+            <view class="add-step" @click="addStep">
+              <image class="icon-small" src="/static/icons/plus-outline.png" mode="aspectFit"/>
+              <text class="add-title">添加步骤</text>
+            </view>
+            <text v-if="stepText.length>maxStepsLength" class="sub warning">做法含序号最多 1800 字，请精简后保存。</text>
+          </view>
+          <text class="privacy">保存后仅自己可见，可在预览页开启好友分享。</text>
+        </template>
+      </view>
+    </scroll-view>
+    <view v-if="canWrite" class="action-footer">
+      <FYButton :label="busy?'正在保存…':'保存并预览'" :disabled="busy" @activate="save"/>
+    </view>
+  </view>
+</template>
+<script setup lang="uts">
+import FYButton from '../../../components/FYButton.uvue'
+import { busy, task, toast, str, ensureLoaded, wechatSignedIn, selectTab, back } from '../../../services/app-state.uts'
+import { requestObject } from '../../../services/api.uts'
+
+type RecipeStep = { id:number, text:string }
+const loading=ref(true)
+const canWrite=ref(false)
+const message=ref('正在打开菜谱…')
+const dish=ref('')
+const people=ref('2')
+const minutes=ref('30')
+const ingredients=ref('')
+const example='每行写一种，例如\n面条 200 克\n小葱 1 把'
+const active=ref('')
+const anchor=ref('')
+let nextId=2
+const maxStepsLength=1800
+const steps=ref<RecipeStep[]>([{id:1,text:''}])
+// 与已发布的菜谱及分享接口共用带序号的多行文本。
+const stepText=computed(()=>{
+  if(steps.value.length==1&&!steps.value[0].text.trim())return ''
+  return steps.value.map((step:RecipeStep,index:number)=>(index+1).toString()+'. '+step.text.trim()).join('\n')
+})
+
+function reveal(id:string){
+  anchor.value=''
+  nextTick(()=>{anchor.value=id})
+}
+function missingStep():boolean{
+  for(let i=0;i<steps.value.length;i++){
+    if(steps.value[i].text.trim().length==0){
+      reveal('step-'+steps.value[i].id)
+      toast('请先写完第 '+(i+1)+' 步')
+      return true
+    }
+  }
+  return false
+}
+function addStep(){
+  if(busy.value||missingStep())return
+  const nextPrefix='\n'+(steps.value.length+1)+'. '
+  if(stepText.value.length+nextPrefix.length>=maxStepsLength){toast('做法含序号最多 1800 字');return}
+  const id=nextId++
+  steps.value.push({id:id,text:''})
+  reveal('step-'+id)
+}
+function removeStep(index:number){
+  if(busy.value||steps.value.length<=1)return
+  if(steps.value[index].text.trim().length==0){
+    steps.value.splice(index,1)
+    return
+  }
+  uni.showModal({title:'删除第 '+(index+1)+' 步？',content:'删除后，其他步骤会自动重新编号。',confirmText:'删除',success:(result)=>{
+    if(result.confirm)steps.value.splice(index,1)
+  }})
+}
+function save(){
+  if(!dish.value.trim()){reveal('basics');toast('请填写菜名');return}
+  const servings=Number(people.value)
+  const duration=Number(minutes.value)
+  if(!(servings>=1&&servings<=6&&servings%1==0)){reveal('basics');toast('用餐人数请填 1 至 6 人');return}
+  if(!(duration>=1&&duration<=600&&duration%1==0)){reveal('basics');toast('用时请填 1 至 600 分钟');return}
+  if(!ingredients.value.trim()){reveal('materials');toast('请填写食材和用量');return}
+  if(missingStep())return
+  if(stepText.value.length>maxStepsLength){toast('做法含序号最多 1800 字');return}
+  task(async()=>{
+    const item=await requestObject('/my-recipes','POST',{
+      name:dish.value.trim(),people:servings,minutes:duration,
+      ingredients:ingredients.value.trim(),steps:stepText.value
+    } as UTSJSONObject)
+    uni.redirectTo({
+      url:'/packages/recipes/shared/index?id='+encodeURIComponent(str(item,'id')),
+      fail:(_)=>{toast('已保存，请在我的菜谱中查看');back('me')}
+    })
+  })
+}
+onLoad(async()=>{
+  try{
+    await ensureLoaded()
+    canWrite.value=wechatSignedIn.value
+    if(!canWrite.value)message.value='请先登录微信，再记录拿手菜。'
+  }catch(e){message.value=(e as Error).message}
+  finally{loading.value=false}
+})
+</script>
+<style>
+.section { display:flex; flex-direction:column; margin-top:0; margin-bottom:12px; padding:14px; }
+.field-label { color:#184F37; font-size:15px; font-weight:600; }
+.field, .box { display:flex; border:1px solid #B6C9B7; border-radius:12px; background-color:#FFFFFF; }
+.field { flex-direction:row; align-items:center; margin-top:7px; padding-left:12px; }
+.entry { flex:1; width:0; min-width:0; height:44px; color:#184F37; font-size:16px; }
+.numbers { margin-top:12px; }
+.number-field { display:flex; flex-direction:column; min-width:0; }
+.left { margin-right:12px; }
+.suffix { display:flex; align-items:center; justify-content:center; min-width:44px; height:44px; }
+.unit { color:#53705A; font-size:14px; text-align:center; line-height:44px; padding-right:8px; }
+.box { margin-top:8px; padding:9px 12px; }
+.focused { border-color:#2E7D5B; background-color:#F7FBF4; }
+.editor { width:100%; min-height:48px; font-size:15px; line-height:23px; color:#184F37; }
+.materials { min-height:70px; }
+.step-block { margin-top:6px; }
+.step-heading { min-height:32px; }
+.step-number { padding:0 10px; line-height:28px; border-radius:14px; background-color:#E6EFDE; color:#2E7D5B; font-size:14px; font-weight:600; }
+.remove { color:#985435; font-size:14px; line-height:44px; min-width:48px; text-align:right; }
+.add-step { display:flex; flex-direction:row; align-items:center; justify-content:center; margin-top:14px; min-height:46px; background-color:#E6EFDE; border-radius:12px; }
+.add-title { color:#2E7D5B; font-size:15px; font-weight:600; margin-left:6px; }
+.warning { color:#985435; }
+.privacy { display:block; color:#53705A; font-size:13px; line-height:20px; text-align:center; }
+</style>

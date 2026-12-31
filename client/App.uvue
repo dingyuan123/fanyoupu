@@ -7,6 +7,12 @@ export default {
 page { display:flex; flex-direction:column; background-color: #FFF8EB; color: #184F37; }
 .screen { flex:1; height:100%; display:flex; flex-direction:column; background-color:#FFF8EB; }
 .main { flex:1; }
+/* 底部操作栏独占一行，列表只占剩余高度。 */
+.action-screen { height:100vh; overflow:hidden; }
+.action-scroll { flex:1; height:0; min-height:0; }
+.action-footer { flex-shrink:0; background-color:#FFFDF8; border-top:1px solid #F0E7D8; padding:8px 12px; padding-bottom:calc(8px + env(safe-area-inset-bottom)); }
+.collection-heading { display:flex; flex-direction:row; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.collection-count { color:#53705A; font-size:13px; }
 .body { padding:16px; padding-bottom:30px; }
 .hero { display:flex; flex-direction:row; align-items:center; min-height:142px; border-radius:20px; background-color:#E7EFDC; padding:16px; margin-bottom:14px; }
 .face { width:110px; height:110px; }

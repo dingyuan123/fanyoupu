@@ -27,12 +27,28 @@ class RouteTests(unittest.TestCase):
 
     def test_subpackages_have_individual_pages(self):
         self.assertEqual(len(CFG["subPackages"]), 3)
-        self.assertEqual(len(SUB), 10)
-        self.assertTrue({"packages/recipes/mine/index","packages/recipes/shared/index"} <= SUB)
+        self.assertEqual(len(SUB), 11)
+        self.assertTrue({"packages/recipes/mine/index", "packages/recipes/write/index", "packages/recipes/shared/index"} <= SUB)
         self.assertFalse(MAIN & SUB)
         actual = {p.relative_to(ROOT).as_posix()[:-5] for folder in ("pages", "packages") for p in (ROOT / folder).rglob("*.uvue")}
         self.assertEqual(actual, ROUTES)
         self.assertEqual(CFG["pages"][0]["path"], "pages/index/index")
+
+    def test_fixed_actions_outside_scroll(self):
+        for route, label in [
+            ("kitchen/pantry", "添加食材"),
+            ("recipes/mine", "记一道拿手菜"),
+            ("recipes/write", "保存并预览"),
+        ]:
+            page = (ROOT / "packages" / route / "index.uvue").read_text(encoding="utf-8")
+            content, footer = page.split("</scroll-view>")
+            self.assertIn('class="action-scroll"', content)
+            self.assertNotIn(label, content)
+            self.assertIn('class="action-footer"', footer)
+            self.assertIn(label, footer)
+        mine = (ROOT / "packages/recipes/mine/index.uvue").read_text(encoding="utf-8")
+        self.assertNotIn("<textarea", mine)
+        self.assertIn("push('/packages/recipes/write/index')", mine)
 
     def test_no_simulated_page_navigation(self):
         for route in ROUTES:

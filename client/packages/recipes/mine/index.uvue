@@ -1,73 +1,76 @@
 <template>
-  <view class="screen">
-    <scroll-view class="main" direction="vertical">
+  <view class="screen action-screen">
+    <scroll-view class="action-scroll" direction="vertical">
       <view class="body">
-        <FYButton :label="writing?'收起草稿':'记一道拿手菜'" @activate="writing=!writing"/>
-        <view v-if="writing" class="card">
-          <text class="h2">菜名</text>
-          <input v-model="dish" class="input note" :maxlength="40" placeholder="例如 外婆的葱油拌面"/>
-          <view class="row">
-            <input v-model="people" class="input grow" type="number" :maxlength="1"/>
-            <text class="name">人份</text>
-            <input v-model="minutes" class="input grow" type="number" :maxlength="3"/>
-            <text class="name">分钟</text>
+        <template v-if="error.length>0">
+          <text class="sub note">{{ error }}</text>
+          <FYButton label="重试" :secondary="true" @activate="reload"/>
+        </template>
+        <text v-else-if="loading&&items.length==0" class="sub">正在打开你的菜谱…</text>
+        <view v-else-if="items.length==0" class="card empty-book">
+          <image class="book-art" src="/static/icons/recipe-duotone.png" mode="aspectFit"/>
+          <text class="h2">写下第一道拿手菜</text>
+          <text class="sub">记下食材和做法，想分享时再发给好友。</text>
+        </view>
+        <template v-else>
+          <view class="collection-heading">
+            <text class="h2">全部菜谱</text><text class="collection-count">共 {{ items.length }} 道</text>
           </view>
-          <text class="h2 note">食材和用量</text>
-          <textarea class="editor" v-model="ingredients" :maxlength="600" placeholder="每行写一种食材和用量"/>
-          <text class="h2 note">做法</text>
-          <textarea class="editor" v-model="steps" :maxlength="1800" placeholder="按顺序写下做法和火候"/>
-          <text class="tiny note">保存后仅自己可见，可在预览页开启分享。</text>
-          <FYButton label="保存并预览" :disabled="busy" @activate="save"/>
-        </view>
-        <text v-if="error.length>0" class="sub note">{{ error }}</text>
-        <FYButton v-if="error.length>0" label="重试" @activate="reload"/>
-        <text v-if="items.length==0&&!writing&&error.length==0" class="sub note">记下第一道拿手菜，或从菜谱详情选择分享。</text>
-        <view v-for="item in items" :key="str(item,'id')" class="card" @click="openCopy(item)">
-          <view class="line"><text class="h2 grow">{{ str(item,'name') }}</text><text class="link">{{ str(item,'token').length>0?'分享中 ›':'仅自己可见 ›' }}</text></view>
-          <text class="sub">{{ num(item,'people') }} 人份 · {{ num(item,'minutes') }} 分钟</text>
-        </view>
+          <view v-for="item in items" :key="str(item,'id')" class="card recipe-row" @click="openCopy(item)">
+            <image v-if="str(item,'photo').length>0" class="cover" :src="foodPhoto(str(item,'photo'))" mode="aspectFill"/>
+            <view v-else class="cover notebook"><image class="icon" src="/static/icons/recipe-duotone.png" mode="aspectFit"/></view>
+            <view class="grow recipe-info">
+              <text class="recipe-title">{{ str(item,'name') }}</text>
+              <text class="sub">{{ num(item,'people') }} 人份 · {{ num(item,'minutes') }} 分钟</text>
+            </view>
+            <text v-if="str(item,'token').length>0" class="chip">分享中</text>
+            <text v-else class="tiny">仅自己可见</text>
+            <image class="arrow" src="/static/icons/chevron-right-outline.png" mode="aspectFit"/>
+          </view>
+        </template>
       </view>
     </scroll-view>
+    <view v-if="wechatSignedIn" class="action-footer">
+      <FYButton label="记一道拿手菜" @activate="openWriter"/>
+    </view>
   </view>
 </template>
 <script setup lang="uts">
 import FYButton from '../../../components/FYButton.uvue'
-import { busy, task, toast, push, str, num, ensureLoaded, wechatSignedIn } from '../../../services/app-state.uts'
-import { requestObject, requestList } from '../../../services/api.uts'
+import { push, str, num, ensureLoaded, wechatSignedIn } from '../../../services/app-state.uts'
+import { requestList } from '../../../services/api.uts'
+import { foodPhoto } from '../../../services/config.uts'
 const items=ref<UTSJSONObject[]>([])
-const writing=ref(false)
-const dish=ref('')
-const ingredients=ref('')
-const steps=ref('')
-const people=ref('2')
-const minutes=ref('30')
 const error=ref('')
+const loading=ref(true)
+function openWriter(){
+  push('/packages/recipes/write/index')
+}
 function openCopy(item:UTSJSONObject){
-  push('/packages/recipes/shared/index?id='+str(item,'id'))
+  push('/packages/recipes/shared/index?id='+encodeURIComponent(str(item,'id')))
 }
 async function reload(){
   error.value=''
+  loading.value=true
   try{
     await ensureLoaded()
     if(!wechatSignedIn.value)throw new Error('请先登录微信')
     items.value=await requestList('/my-recipes')
   }catch(e){error.value=(e as Error).message}
+  finally{loading.value=false}
 }
-function save(){
-  const servings=parseInt(people.value)
-  const duration=parseInt(minutes.value)
-  if(!dish.value.trim()||!ingredients.value.trim()||!steps.value.trim()){toast('请填写菜名、食材和做法');return}
-  if(!(servings>=1&&servings<=6&&duration>=1&&duration<=600)){toast('请填写 1 至 6 人份、1 至 600 分钟');return}
-  task(async()=>{
-    const item=await requestObject('/my-recipes','POST',{name:dish.value,ingredients:ingredients.value,steps:steps.value,people:servings,minutes:duration} as UTSJSONObject)
-    writing.value=false
-    dish.value='';ingredients.value='';steps.value=''
-    openCopy(item)
-  })
-}
-onLoad((options:OnLoadOptions)=>{writing.value=options['write']=='1'})
+onLoad((options:OnLoadOptions)=>{
+  if(options['write']=='1')openWriter()
+})
 onShow(()=>{reload()})
 </script>
 <style>
-.editor { width:100%; height:128px; background-color:#FFF8EB; padding:10px; border-radius:12px; font-size:15px; box-sizing:border-box; }
+.empty-book { display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 16px; }
+.book-art { width:68px; height:68px; margin-bottom:16px; }
+.recipe-row { display:flex; flex-direction:row; align-items:center; padding:12px; }
+.cover { width:54px; height:54px; border-radius:13px; margin-right:12px; flex-shrink:0; }
+.notebook { display:flex; align-items:center; justify-content:center; background-color:#E7EFDC; }
+.recipe-info { display:flex; flex-direction:column; min-width:0; margin-right:6px; }
+.recipe-title { color:#184F37; font-size:16px; font-weight:600; line-height:23px; word-break:break-all; }
+.arrow { width:16px; height:16px; margin-left:3px; }
 </style>

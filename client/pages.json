@@ -78,6 +78,10 @@
           "style": { "navigationBarTitleText": "我的菜谱", "disableScroll": true }
         },
         {
+          "path": "write/index",
+          "style": { "navigationBarTitleText": "记一道拿手菜", "disableScroll": true }
+        },
+        {
           "path": "shared/index",
           "style": { "navigationBarTitleText": "分享菜谱", "disableScroll": true }
         },
