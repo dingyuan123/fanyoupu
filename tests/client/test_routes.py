@@ -45,6 +45,7 @@ class RouteTests(unittest.TestCase):
             self.assertIn('class="action-scroll"', content)
             self.assertNotIn(label, content)
             self.assertIn('class="action-footer"', footer)
+            self.assertIn(':compact="true"', footer)
             self.assertIn(label, footer)
         mine = (ROOT / "packages/recipes/mine/index.uvue").read_text(encoding="utf-8")
         self.assertNotIn("<textarea", mine)

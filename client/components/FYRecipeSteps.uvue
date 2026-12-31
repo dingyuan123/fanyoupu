@@ -1,0 +1,30 @@
+<template>
+  <view class="method">
+    <view class="method-heading">
+      <text class="method-title">做法</text>
+      <text class="method-count">共 {{ steps.length }} 步</text>
+    </view>
+    <view v-for="(step,index) in steps" :key="index" :class="index==0?'instruction':'instruction separated'">
+      <text class="step-badge">{{ index+1 }}</text>
+      <view class="instruction-body">
+        <text class="instruction-text">{{ step.getString('text') }}</text>
+        <text v-if="step.getString('seasoning')" class="seasoning">{{ step.getString('seasoning') }}</text>
+      </view>
+    </view>
+  </view>
+</template>
+<script setup lang="uts">
+defineProps<{ steps: UTSJSONObject[] }>()
+</script>
+<style>
+.method { display:flex; flex-direction:column; }
+.method-heading { display:flex; flex-direction:row; align-items:center; justify-content:space-between; margin-bottom:2px; }
+.method-title { color:#184F37; font-size:18px; font-weight:700; }
+.method-count { color:#53705A; font-size:13px; }
+.instruction { display:flex; flex-direction:row; align-items:flex-start; padding:14px 0; }
+.separated { border-top:1px solid #F0E7D8; }
+.step-badge { flex-shrink:0; width:26px; height:26px; line-height:26px; text-align:center; border-radius:13px; background-color:#E6EFDE; color:#236A4A; font-weight:600; font-size:13px; }
+.instruction-body { display:flex; flex-direction:column; flex:1; min-width:0; margin-left:12px; }
+.instruction-text { color:#184F37; font-size:15px; line-height:26px; word-break:break-all; }
+.seasoning { color:#53705A; margin-top:6px; font-size:13px; line-height:21px; }
+</style>

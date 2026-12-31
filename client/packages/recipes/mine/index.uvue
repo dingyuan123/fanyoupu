@@ -31,7 +31,7 @@
       </view>
     </scroll-view>
     <view v-if="wechatSignedIn" class="action-footer">
-      <FYButton label="记一道拿手菜" @activate="openWriter"/>
+      <FYButton label="记一道拿手菜" :compact="true" @activate="openWriter"/>
     </view>
   </view>
 </template>

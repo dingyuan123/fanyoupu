@@ -11,7 +11,7 @@
           <text class="h1">{{ str(detail,'name') }}</text><text class="sub note">{{ str(detail,'description') }}</text>
           <view class="choices"><text class="chip">{{ num(detail,'time') }} 分钟</text><text class="chip">{{ num(detail,'servings') }}人份</text><text class="chip">{{ str(detail,'equipment') }}</text></view>
           <view class="card"><text class="h2">准备食材</text><text class="tiny note">平量小勺 5 毫升，汤勺 15 毫升。粉料为近似值，调味先少放。</text><view v-for="i in arr(detail,'ingredients')" :key="str(i,'name')" class="line list-item"><text class="name">{{ str(i,'name') }}</text><text class="sub">{{ str(i,'amount').length>0?str(i,'amount'):num(i,'qty').toString()+str(i,'unit') }}</text></view></view>
-          <view class="card"><text class="h2">做法</text><view v-for="(step,index) in arr(detail,'steps')" :key="index" class="row list-item"><text class="chip">{{ index+1 }}</text><view class="grow"><text class="name">{{ str(step,'text') }}</text><text v-if="str(step,'seasoning').length>0" class="tiny note">{{ str(step,'seasoning') }}</text></view></view></view>
+          <view class="card"><FYRecipeSteps :steps="arr(detail,'steps')"/></view>
           <view v-if="str(detail,'note').length>0" class="card">
             <text class="h2">注意事项</text>
             <text class="sub note">{{ str(detail,'note') }}</text>
@@ -31,6 +31,7 @@
 <script setup lang="uts">
 import { foodPhoto } from "../../../services/config.uts"
 import FYButton from '../../../components/FYButton.uvue'
+import FYRecipeSteps from '../../../components/FYRecipeSteps.uvue'
 import FYEmpty from '../../../components/FYEmpty.uvue'
 import { previewRecipe, pPeople } from '../../../services/app-state.uts'
 import { busy, push, task, wechatSignedIn, selectTab } from '../../../services/app-state.uts'

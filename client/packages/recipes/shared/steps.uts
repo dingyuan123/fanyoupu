@@ -1,0 +1,17 @@
+// 分享接口保留多行文本。旧菜谱可能没有编号，新菜谱的单个步骤也可以换行。
+export function sharedSteps(source:string):UTSJSONObject[]{
+  const lines=source.split('\n').map((line:string)=>line.trim()).filter((line:string)=>line.length>0)
+  const numbered=lines.length>0&&/^1[.．、](?!\d)/.test(lines[0])
+  const bodies:string[]=[]
+  for(const line of lines){
+    const prefix=line.match(/^(\d+)[.．、](?!\d)\s*/)
+    if(numbered&&prefix!=null&&parseInt(prefix[1])==bodies.length+1){
+      bodies.push(line.slice(prefix[0].length))
+    }else if(numbered&&bodies.length>0){
+      bodies[bodies.length-1]+='\n'+line
+    }else{
+      bodies.push(line)
+    }
+  }
+  return bodies.map((body:string)=>({text:body,seasoning:''} as UTSJSONObject))
+}

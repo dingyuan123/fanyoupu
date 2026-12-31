@@ -27,7 +27,7 @@
       </view>
     </scroll-view>
     <view v-if="routeReady" class="action-footer">
-      <FYButton label="添加食材" @activate="openFood('pantry',null)"/>
+      <FYButton label="添加食材" :compact="true" @activate="openFood('pantry',null)"/>
     </view>
   </view>
 </template>

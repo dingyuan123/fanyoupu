@@ -65,7 +65,7 @@
       </view>
     </scroll-view>
     <view v-if="canWrite" class="action-footer">
-      <FYButton :label="busy?'正在保存…':'保存并预览'" :disabled="busy" @activate="save"/>
+      <FYButton :label="busy?'正在保存…':'保存并预览'" :compact="true" :disabled="busy" @activate="save"/>
     </view>
   </view>
 </template>

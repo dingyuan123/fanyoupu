@@ -1,15 +1,16 @@
 <template>
-  <view :class="secondary ? 'action alt' : 'action'" @click="tap">
+  <view :class="[secondary ? 'action alt' : 'action', compact ? 'compact' : '']" @click="tap">
     <text :class="secondary ? 'label alt-label' : 'label'">{{ label }}</text>
   </view>
 </template>
 <script setup lang="uts">
-const props = defineProps({ label: {type: String, default:''}, secondary:{type:Boolean,default:false}, disabled:{type:Boolean,default:false} })
+const props = defineProps({ label: {type: String, default:''}, secondary:{type:Boolean,default:false}, disabled:{type:Boolean,default:false}, compact:{type:Boolean,default:false} })
 const emit = defineEmits(['activate'])
 function tap() { if (!props.disabled) emit('activate') }
 </script>
 <style>
 .action { display:flex; align-items:center; justify-content:center; border-radius:12px; background-color:#2E7D5B; min-height:46px; padding:12px; margin:4px; }
+.compact { box-sizing:border-box; height:44px; min-height:44px; padding:0 12px; margin:0 4px; }
 .alt { background-color:#E6EFDE; }
 .label { font-size:15px; font-weight:600; color:#FFFFFF; }
 .alt-label { color:#2E7D5B; }
