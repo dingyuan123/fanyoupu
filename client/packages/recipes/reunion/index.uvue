@@ -1,10 +1,10 @@
 <template>
-  <view class="screen action-screen">
+  <view class="screen action-screen reunion">
     <scroll-view class="action-scroll" direction="vertical" :scroll-into-view="anchor">
       <view class="body">
         <view id="dinner-top" class="welcome row">
-          <view class="grow">
-            <text class="h1">一桌家乡味</text>
+          <view class="grow stack">
+            <text class="h1 headline">一桌家乡味</text>
             <text class="sub">挑个家乡口味，配一桌团圆饭。</text>
           </view>
           <image class="chef" src="/static/pupu/pupu-wink.png" mode="aspectFit"/>
@@ -38,7 +38,7 @@
                 <text class="pick">{{ day==str(result,'eve')?'除夕 · ':'' }}{{ day }} ›</text>
               </picker>
             </view>
-            <text class="tiny">沿用家庭口味、忌口和厨具，菜数和份量按聚餐人数搭配。</text>
+            <text class="tiny">按人数配菜，沿用家里的口味、忌口和厨具设置。</text>
           </view>
           <view v-if="recipes.length==0" class="card">
             <text class="h2">暂时配不出合适的年菜</text>
@@ -53,14 +53,14 @@
             <text v-if="signatures.length>0" class="highlights">本桌招牌 · {{ signatures }}</text>
             <text v-if="str(result,'reason').length>0" class="notice">{{ str(result,'reason') }}</text>
             <text v-if="prep.length>0" class="notice">{{ prep }}</text>
-            <text class="sub note">按整桌分食估量，点菜名看这道菜的备料和做法。</text>
+            <text class="sub note">按整桌分食估量，点菜名看备料和做法。</text>
             <view v-for="r in recipes" :key="str(r,'id')" class="dish row">
               <view class="grow row" @click="openReunionRecipe(r,people)">
                 <image v-if="str(r,'photo').length>0" class="photo" :src="foodPhoto(str(r,'photo'))" mode="aspectFill"/>
                 <view v-else class="photo placeholder">
                   <image class="icon" src="/static/icons/pot-duotone.png" mode="aspectFit"/>
                 </view>
-                <view class="grow">
+                <view class="grow stack">
                   <text class="dish-name">{{ str(r,'name') }}</text>
                   <text :class="bool(r,'signature')?'meta special':'meta'">{{ bool(r,'signature')?'招牌 · ':'' }}{{ str(r,'course') }} · {{ num(r,'time') }} 分钟</text>
                 </view>
@@ -166,23 +166,32 @@ onShow(()=>{
 })
 </script>
 <style>
-.welcome { background-color:#FFE9CC; border-radius:18px; padding:12px 14px; margin-bottom:12px; }
-.chef { width:76px; height:76px; }
+/* 微信端增量编译时也要明确排列方向，避免相邻 text 按行内元素排版。 */
+.reunion { position:fixed; top:0; left:0; right:0; bottom:0; height:auto; display:flex; flex-direction:column; overflow:hidden; }
+.action-scroll { flex:1; height:0; min-height:0; }
+.body,.card,.stack,.action-footer { display:flex; flex-direction:column; box-sizing:border-box; }
+.card,.action-footer { flex-shrink:0; }
+.card { margin-top:0; margin-bottom:12px; }
+.row { display:flex; flex-direction:row; align-items:center; }
+.grow { flex:1; min-width:0; }
+.welcome { background-color:#FFE9CC; border-radius:18px; padding:8px 14px; margin-bottom:12px; }
+.headline { margin-bottom:0; line-height:34px; }
+.chef { width:76px; height:76px; flex-shrink:0; }
 .options { padding-top:8px; }
 .between { justify-content:space-between; }
 .regions { display:flex; flex-direction:row; margin:4px 0; }
-.region { justify-content:center; height:44px; margin:0 2px; }
-.pill { font-size:14px; text-align:center; background-color:#FFF1DA; color:#78462B; border-radius:12px; line-height:36px; }
+.region { display:flex; flex-direction:column; justify-content:center; height:44px; margin:0 2px; }
+.pill { width:100%; font-size:14px; text-align:center; background-color:#FFF1DA; color:#78462B; border-radius:12px; line-height:36px; }
 .chosen { background-color:#2E7D5B; color:#FFFFFF; font-weight:600; }
 .control { min-height:48px; border-top:1px solid #F0E7D8; }
-.sign { width:44px; line-height:44px; text-align:center; color:#2E7D5B; font-size:22px; }
+.sign { width:44px; line-height:44px; text-align:center; color:#2E7D5B; background-color:#E6EFDE; border-radius:12px; font-size:22px; }
 .muted { opacity:0.4; }
 .count { min-width:52px; text-align:center; color:#184F37; font-size:16px; font-weight:600; }
 .pick,.change { color:#2E7D5B; font-size:14px; line-height:44px; text-align:right; }
 .change { min-width:44px; }
 .dish { padding:10px 0; border-top:1px solid #F0E7D8; }
-.photo { width:58px; height:56px; border-radius:12px; margin-right:10px; }
-.placeholder { background-color:#FFF1DA; align-items:center; justify-content:center; }
+.photo { flex-shrink:0; width:58px; height:56px; border-radius:12px; margin-right:10px; }
+.placeholder { display:flex; background-color:#FFF1DA; align-items:center; justify-content:center; }
 .dish-name { color:#184F37; font-weight:600; font-size:16px; line-height:22px; }
 .meta { color:#53705A; font-size:13px; line-height:20px; margin-top:4px; }
 .special,.notice { color:#985435; }
