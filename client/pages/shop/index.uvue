@@ -10,7 +10,7 @@
           <text class="h1">买菜清单</text>
           <template v-if="activeId.length==0"><FYEmpty kind="empty-plan" title="还没有清单" desc="确认饭计划后，谱谱帮你整理要买的食材。"/><FYButton label="去推荐" @activate="selectTab('home')"/></template>
           <template v-else>
-            <text class="sub note">{{ str(active,'meal') }} · {{ num(active,'people') }}人</text>
+            <text class="sub note">{{ str(active,'meal') }} · {{ num(active,'people') }}人{{ str(active,'meal')=='年夜饭'?' · '+str(active,'region')+'风味 · '+str(active,'date'):'' }}</text>
             <view v-if="shopCost.length>0" class="card"><text class="name">{{ shopCost }}</text><text class="tiny note">按清单参考单价计算，点「核对」确认已有量。金额不含整包购买差价，采购地点仅作分类建议。</text></view>
             <view class="card"><view class="line"><text class="h2">已购 {{ checkedCount }} / {{ needCount }}</text><text class="chip">{{ needCount-checkedCount }} 项待买</text></view><FYButton v-if="str(active,'status')!='已完成'" label="手动添加条目" :secondary="true" @activate="openFood('manual',null)"/></view>
             <view class="card">

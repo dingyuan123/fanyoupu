@@ -1,0 +1,361 @@
+[
+  {
+    "id": "eve-lotus-soup",
+    "name": "莲藕排骨汤",
+    "region": "湖北",
+    "kind": "汤羹",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "time": 100,
+    "description": "粉藕煨到软糯，汤里带着莲藕的回甜。",
+    "prep": "",
+    "ingredients": [
+      {"name":"猪排骨","qty":300,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"莲藕","qty":300,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"姜","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":5,"unit":"克","category":"调料","scalable":true},
+      {"name":"盐","qty":2,"unit":"克","category":"调料","scalable":true},
+      {"name":"水","qty":1000,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"排骨冷水下锅，煮出浮沫后捞出，另备清水。莲藕削皮切滚刀块，姜切片。","seconds":0},
+      {"text":"排骨和姜片入锅，加食材表中的清水。煮开转小火，加盖煨 40 分钟。","seconds":0},
+      {"text":"加入藕块再煨约 45 分钟，直到排骨熟透、莲藕能被筷子轻松穿过。","seconds":0},
+      {"text":"加盐调味，出锅撒小葱。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-pearl-balls",
+    "name": "珍珠圆子",
+    "region": "湖北",
+    "kind": "主菜",
+    "equipment": "蒸锅",
+    "taste": "家常",
+    "time": 50,
+    "description": "外层糯米晶莹，里面是带藕丁的肉馅。",
+    "prep": "糯米提前冷藏浸泡 4 小时，浸泡时间另计。",
+    "ingredients": [
+      {"name":"猪肉末","qty":250,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"糯米","qty":80,"unit":"克","category":"主食","scalable":true},
+      {"name":"莲藕","qty":60,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"姜","qty":5,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":6,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"盐","qty":1,"unit":"克","category":"调料","scalable":true},
+      {"name":"淀粉","qty":8,"unit":"克","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"提前将糯米冷藏浸泡 4 小时，沥干备用。莲藕切小丁，姜和小葱切末。","seconds":0},
+      {"text":"肉末加入藕丁、姜葱末、生抽、盐和淀粉，朝同一方向搅至起黏。","seconds":0},
+      {"text":"搓成直径约 3 厘米的丸子，在糯米中滚匀，留出间距摆入蒸盘。","seconds":0},
+      {"text":"水开上锅，大火蒸约 30 分钟，确认肉馅中心熟透、糯米无硬芯后上桌。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-rice-fish",
+    "name": "粉蒸鱼块",
+    "region": "湖北",
+    "kind": "主菜",
+    "equipment": "蒸锅",
+    "taste": "家常",
+    "time": 40,
+    "description": "鱼块裹上米粉蒸熟，垫底的南瓜吸足鲜味。",
+    "prep": "",
+    "ingredients": [
+      {"name":"鲈鱼","qty":350,"unit":"克","category":"水产","scalable":true},
+      {"name":"南瓜","qty":200,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"蒸肉米粉","qty":50,"unit":"克","category":"调料","scalable":true},
+      {"name":"姜","qty":6,"unit":"克","category":"调料","scalable":true},
+      {"name":"料酒","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"生抽","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"食用油","qty":10,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"去鳞去内脏的鱼切成小块，姜切丝，南瓜切薄片铺在盘底。","seconds":0},
+      {"text":"鱼块加姜丝、料酒和生抽拌匀，腌 10 分钟。","seconds":0},
+      {"text":"鱼块拌入原味蒸肉米粉和食用油，平铺在南瓜上。","seconds":0},
+      {"text":"水开后上锅蒸约 20 分钟，确认鱼肉熟透、米粉无硬芯。上桌前提醒家人留意鱼刺。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-garlic-pork",
+    "name": "蒜泥白肉",
+    "region": "四川",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "time": 55,
+    "description": "薄肉片裹蒜泥红油，年夜饭的一道开胃凉菜。",
+    "prep": "",
+    "ingredients": [
+      {"name":"猪五花肉","qty":280,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"黄瓜","qty":120,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"姜","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"大蒜","qty":15,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"米醋","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"辣椒油","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"白糖","qty":3,"unit":"克","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"五花肉切成厚度约 3 厘米的长条，冷水入锅，加入姜片煮开后撇去浮沫。","seconds":0},
+      {"text":"转小火煮约 35 分钟，确认中心熟透。捞出稍晾，用熟食刀板切薄片。","seconds":0},
+      {"text":"黄瓜切片垫底，肉片铺上。大蒜捣泥，加生抽、米醋、辣椒油和白糖调成汁。","seconds":0},
+      {"text":"上桌前把蒜泥汁均匀淋在肉片上。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-pepper-chicken",
+    "name": "藤椒鸡片",
+    "region": "四川",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "辣",
+    "time": 35,
+    "description": "藤椒油提香，鸡片鲜麻，适合提前备好。",
+    "prep": "",
+    "ingredients": [
+      {"name":"去骨鸡腿肉","qty":300,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"姜","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"藤椒油","qty":8,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"青椒","qty":40,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"生抽","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"米醋","qty":5,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"鸡腿肉冷水入锅，加姜片与小葱煮开，撇去浮沫。","seconds":0},
+      {"text":"转小火煮约 20 分钟，确认鸡肉中心完全熟透。捞出稍晾，用熟食刀板切片。","seconds":0},
+      {"text":"青椒切圈，加藤椒油、生抽和米醋拌匀，淋在鸡片上。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-poached-shrimp",
+    "name": "白灼鲜虾",
+    "region": "粤式",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "time": 15,
+    "description": "整虾快速白灼，蘸上姜葱汁。",
+    "prep": "",
+    "ingredients": [
+      {"name":"鲜虾","qty":350,"unit":"克","category":"水产","scalable":true},
+      {"name":"姜","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"米醋","qty":5,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"鲜虾剪去虾须、挑去虾线。姜切片另留少许切末，小葱切段。","seconds":0},
+      {"text":"清水加姜片和葱段煮滚，放虾煮至虾肉完全熟透、通体不透明，捞起沥干。","seconds":0},
+      {"text":"姜末加生抽和米醋调成蘸汁，与虾一起上桌。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-soy-chicken",
+    "name": "豉油鸡腿",
+    "region": "粤式",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "time": 35,
+    "description": "豉油慢焖入味，切件后浇回锅里的汁。",
+    "prep": "",
+    "ingredients": [
+      {"name":"去骨鸡腿肉","qty":350,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"姜","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":25,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"老抽","qty":5,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"冰糖","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"水","qty":300,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"姜切片，小葱打结。锅内放清水、生抽、老抽和冰糖，加入姜葱煮开。","seconds":0},
+      {"text":"鸡腿肉皮朝下放入，小火加盖焖约 20 分钟，中途翻面并把汤汁淋在鸡肉上。","seconds":0},
+      {"text":"确认鸡腿肉完全熟透，用熟食刀板切件，锅内汤汁煮沸略收浓后浇上。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-oil-shrimp",
+    "name": "油爆虾",
+    "region": "江南",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "time": 20,
+    "description": "虾壳红亮，薄薄裹上一层酸甜酱汁。",
+    "prep": "",
+    "ingredients": [
+      {"name":"鲜虾","qty":300,"unit":"克","category":"水产","scalable":true},
+      {"name":"姜","qty":6,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"料酒","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"生抽","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"白糖","qty":8,"unit":"克","category":"调料","scalable":true},
+      {"name":"米醋","qty":10,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"食用油","qty":25,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"剪去虾须，挑去虾线，充分擦干虾身。姜切丝，小葱切段。","seconds":0},
+      {"text":"料酒、生抽、白糖与米醋调匀备用。","seconds":0},
+      {"text":"锅中加食用油，炒香姜葱，分批下虾翻炒至虾壳变红。","seconds":0},
+      {"text":"倒入调味汁，大火翻炒收汁，确认虾肉完全熟透后盛盘。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-sweet-lotus",
+    "name": "桂花糯米藕",
+    "region": "江南",
+    "kind": "配菜",
+    "equipment": "炒锅",
+    "taste": "清淡",
+    "time": 110,
+    "description": "糯米酿进藕孔，切片淋上桂花糖汁。",
+    "prep": "糯米提前冷藏浸泡 4 小时，浸泡时间另计。",
+    "ingredients": [
+      {"name":"莲藕","qty":400,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"糯米","qty":70,"unit":"克","category":"主食","scalable":true},
+      {"name":"冰糖","qty":35,"unit":"克","category":"调料","scalable":true},
+      {"name":"糖桂花","qty":15,"unit":"克","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"糯米提前冷藏浸泡 4 小时后沥干。选两端完整的藕，洗净去皮，切下一端留作盖子。","seconds":0},
+      {"text":"把糯米松松灌入藕孔，盖回藕盖并用牙签固定。","seconds":0},
+      {"text":"放锅中加水没过莲藕，加入冰糖，煮开后小火加盖煨约 90 分钟，至藕软糯且糯米熟透。","seconds":0},
+      {"text":"取出全部牙签，放至温热切片，淋上糖桂花。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-dumplings",
+    "name": "白菜猪肉水饺",
+    "region": "北方",
+    "kind": "主食",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "time": 55,
+    "description": "白菜猪肉馅，适合一家人围坐着包。",
+    "prep": "",
+    "ingredients": [
+      {"name":"饺子皮","qty":240,"unit":"克","category":"主食","scalable":true},
+      {"name":"猪肉末","qty":170,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"白菜","qty":200,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"姜","qty":5,"unit":"克","category":"调料","scalable":true},
+      {"name":"小葱","qty":10,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":12,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"芝麻油","qty":5,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"盐","qty":2,"unit":"克","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"白菜切碎，拌盐静置 10 分钟，挤去多余水分。姜和小葱切末。","seconds":0},
+      {"text":"猪肉末加姜葱末、生抽、芝麻油搅匀，再拌入白菜。","seconds":0},
+      {"text":"饺子皮放上适量馅，捏紧封口，包好后分批下入沸水。","seconds":0},
+      {"text":"用勺背轻推防粘，保持沸腾，煮到皮和肉馅中心都完全熟透再捞出。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  },
+  {
+    "id": "eve-braised-meatballs",
+    "name": "四喜丸子",
+    "region": "北方",
+    "kind": "主菜",
+    "equipment": "炒锅",
+    "taste": "家常",
+    "time": 55,
+    "description": "用煎焖的家常做法，圆圆满满端上桌。",
+    "prep": "",
+    "ingredients": [
+      {"name":"猪肉末","qty":280,"unit":"克","category":"肉蛋","scalable":true},
+      {"name":"莲藕","qty":80,"unit":"克","category":"蔬果","scalable":true},
+      {"name":"姜","qty":6,"unit":"克","category":"调料","scalable":true},
+      {"name":"生抽","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"老抽","qty":5,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"淀粉","qty":12,"unit":"克","category":"调料","scalable":true},
+      {"name":"食用油","qty":15,"unit":"毫升","category":"调料","scalable":true},
+      {"name":"水","qty":300,"unit":"毫升","category":"调料","scalable":true}
+    ],
+    "steps": [
+      {"text":"莲藕和姜切末，同猪肉末、淀粉一起搅打至起黏。","seconds":0},
+      {"text":"搓成直径约 5 厘米的丸子，锅内加食用油，小火将丸子各面煎到定型。","seconds":0},
+      {"text":"加入清水、生抽和老抽，煮开后转小火加盖焖约 30 分钟，中间轻轻翻面。","seconds":0},
+      {"text":"确认丸子中心完全熟透，开盖收汁，盛盘淋汁。","seconds":0}
+    ],
+    "photo": "",
+    "meals": [
+      "年夜饭"
+    ],
+    "servings": 2,
+    "version": 1,
+    "status": "seasonal"
+  }
+]

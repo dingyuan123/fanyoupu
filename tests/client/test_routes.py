@@ -27,7 +27,8 @@ class RouteTests(unittest.TestCase):
 
     def test_subpackages_have_individual_pages(self):
         self.assertEqual(len(CFG["subPackages"]), 3)
-        self.assertEqual(len(SUB), 11)
+        self.assertEqual(len(SUB), 12)
+        self.assertIn("packages/recipes/reunion/index", SUB)
         self.assertTrue({"packages/recipes/mine/index", "packages/recipes/write/index", "packages/recipes/shared/index"} <= SUB)
         self.assertFalse(MAIN & SUB)
         actual = {p.relative_to(ROOT).as_posix()[:-5] for folder in ("pages", "packages") for p in (ROOT / folder).rglob("*.uvue")}
@@ -56,7 +57,7 @@ class RouteTests(unittest.TestCase):
         self.assertTrue(CFG["pages"][0]["style"]["disableScroll"])
         top, rest = page.split("<scroll-view")
         dishes, bottom = rest.split("</scroll-view>")
-        for label in ["家庭偏好", "我的冰箱", "菜谱搜索", "menuSummary"]:
+        for label in ["家庭偏好", "我的冰箱", "菜谱搜索", "年夜饭", "menuSummary"]:
             self.assertIn(label, top)
         for label in ['v-for="r in menu"', "toggleLock(", "openRecipe(", "swapDish("]:
             self.assertIn(label, dishes)

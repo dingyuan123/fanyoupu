@@ -3,7 +3,7 @@
   "info": {
     "title": "饭有谱开发 API",
     "description": "本地开发环境，非线上发布版本。",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "paths": {
     "/api/v1/health": {
@@ -460,6 +460,54 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RecRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reunion": {
+      "post": {
+        "summary": "Reunion Menu",
+        "operationId": "reunion_menu_api_v1_reunion_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
               }
             }
           }
@@ -1736,7 +1784,7 @@
         "properties": {
           "recipe_index": {
             "type": "integer",
-            "maximum": 5.0,
+            "exclusiveMaximum": 12.0,
             "minimum": 0.0,
             "title": "Recipe Index"
           },
@@ -2211,6 +2259,59 @@
         "additionalProperties": false,
         "type": "object",
         "title": "RecRequest"
+      },
+      "Request": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "refresh",
+              "swap",
+              "confirm"
+            ],
+            "title": "Action",
+            "default": "preview"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region",
+            "default": "湖北"
+          },
+          "people": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "People",
+            "default": 6
+          },
+          "day": {
+            "type": "string",
+            "title": "Day",
+            "default": ""
+          },
+          "ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Ids"
+          },
+          "swap_id": {
+            "type": "string",
+            "title": "Swap Id",
+            "default": ""
+          },
+          "replace": {
+            "type": "boolean",
+            "title": "Replace",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Request"
       },
       "SharedLink": {
         "properties": {

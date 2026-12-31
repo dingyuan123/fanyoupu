@@ -12,8 +12,8 @@
           <FYButton v-if="plans.length==0" label="去推荐" @activate="selectTab('home')"/>
           <view v-for="p in plans" :key="str(p,'id')" class="card">
             <view class="line"><text class="h2">{{ str(p,'meal') }}</text><text class="chip">{{ str(p,'status') }}</text></view>
-            <text class="sub">{{ str(p,'date') }} · {{ num(p,'people') }}人</text>
-            <FYRecipe v-for="r in arr(p,'recipes')" :key="str(r,'id')" :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" :action-icon="favoriteIds.includes(str(r,'id'))?'heart-active':'heart-outline'" action-text="收藏" @open="openRecipe(str(r,'id'))" @action="favorite(str(r,'id'))"/>
+            <text class="sub">{{ str(p,'date') }} · {{ num(p,'people') }}人{{ str(p,'meal')=='年夜饭'?' · '+str(p,'region')+'风味 · '+arr(p,'recipes').length+' 道':'' }}</text>
+            <FYRecipe v-for="r in arr(p,'recipes')" :key="str(r,'id')" :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" :action-icon="favoriteIds.includes(str(r,'id'))?'heart-active':'heart-outline'" action-text="收藏" @open="str(p,'meal')=='年夜饭'?openReunionRecipe(r,num(p,'people')):openRecipe(str(r,'id'))" @action="favorite(str(r,'id'))"/>
             <view class="row"><view class="grow"><FYButton label="买菜清单" :secondary="true" @activate="openShop(str(p,'id'))"/></view><view class="grow"><FYButton :label="str(p,'status')=='已完成'?'查看完成':'继续做饭'" @activate="openCook(str(p,'id'))"/></view></view>
           </view>
         </template>
@@ -25,6 +25,6 @@
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
 import FYRecipe from '../../components/FYRecipe.uvue'
-import { str, num, arr, ready, error, plans, favoriteIds, selectTab, ensureLoaded, openShop, openCook, openRecipe, favorite } from '../../services/app-state.uts'
+import { str, num, arr, ready, error, plans, favoriteIds, selectTab, ensureLoaded, openShop, openCook, openRecipe, openReunionRecipe, favorite } from '../../services/app-state.uts'
 onShow(()=>{ensureLoaded()})
 </script>

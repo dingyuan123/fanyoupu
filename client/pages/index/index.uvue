@@ -36,6 +36,10 @@
             <image class="quick-icon" src="/static/icons/search-duotone.png" mode="aspectFit"/>
             <text class="shortcut-text">菜谱搜索</text>
           </view>
+          <view class="quick festival grow row" @click="push('/packages/recipes/reunion/index')">
+            <image class="quick-icon" src="/static/icons/pot-duotone.png" mode="aspectFit"/>
+            <text class="shortcut-text">年夜饭</text>
+          </view>
         </view>
       </view>
       <template v-if="menu.length>0">
@@ -109,7 +113,7 @@ import {
   rec, dailyPlan, dailyStatus, dailyLabel, menuCost, priceText, menuNotice, conflict,
   locks, changePeople, toggleLock, showHome, selectTab, str, num, ready, error, menu,
   recommendReason, menuMinutes, menuSummary, pMeal, pPeople, checkPeriod, openPantry,
-  ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe, busy, toast
+  ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe, busy, toast, push
 } from '../../services/app-state.uts'
 const preview=computed(()=>str(rec.value,'preview')=='yes')
 const editable=computed(()=>dailyPlan.value.length==0&&!preview.value)
@@ -160,8 +164,9 @@ onUnload(()=>{stopClock()})
 .chevron { width:16px; height:16px; margin-left:3px; }
 .shortcuts { margin-top:10px; }
 .quick { height:48px; justify-content:center; border-radius:14px; background-color:#FFFDF8; }
-.search { margin-left:10px; }
-.quick-icon { width:26px; height:26px; }
+.search,.festival { margin-left:6px; }
+.festival { background-color:#FFE6C6; }
+.quick-icon { width:22px; height:22px; }
 .menu-panel { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; margin:0 14px 10px; background-color:#FFFDF8; border-radius:18px; }
 .menu-heading { justify-content:space-between; padding:14px 14px 10px; }
 .summary { font-size:13px; color:#53705A; text-align:right; }
@@ -201,6 +206,8 @@ onUnload(()=>{stopClock()})
 }
 @media (max-width: 350px) {
   .headline { font-size:20px; }
+  .shortcut-text { margin-left:3px; font-size:13px; }
+  .quick-icon { width:19px; height:19px; }
   .summary,.tagline { font-size:12px; }
   .chef { width:60px; height:60px; }
   .dish-photo { width:48px; height:48px; margin-right:7px; }

@@ -9,6 +9,8 @@
         <template v-else>
           <image v-if="str(detail,'photo').length>0" class="food-photo" :src="foodPhoto(str(detail,'photo'))" mode="aspectFill"/>
           <text class="h1">{{ str(detail,'name') }}</text><text class="sub note">{{ str(detail,'description') }}</text>
+          <text v-if="guests>0" class="sub">年夜饭 · {{ guests }} 人分食，本菜按下方份量备料。</text>
+          <text v-if="str(detail,'prep').length>0" class="sub">{{ str(detail,'prep') }}</text>
           <view class="choices"><text class="chip">{{ num(detail,'time') }} 分钟</text><text class="chip">{{ num(detail,'servings') }}人份</text><text class="chip">{{ str(detail,'equipment') }}</text></view>
           <view class="card"><text class="h2">准备食材</text><text class="tiny note">平量小勺 5 毫升，汤勺 15 毫升。粉料为近似值，调味先少放。</text><view v-for="i in arr(detail,'ingredients')" :key="str(i,'name')" class="line list-item"><text class="name">{{ str(i,'name') }}</text><text class="sub">{{ str(i,'amount').length>0?str(i,'amount'):num(i,'qty').toString()+str(i,'unit') }}</text></view></view>
           <view class="card"><FYRecipeSteps :steps="arr(detail,'steps')"/></view>
@@ -18,8 +20,8 @@
             <text class="tiny note">{{ str(detail,'status')=='private'?'AI 生成 · 仅自己可见，做饭前请核对食材和步骤。':'AI 生成 · 已审核收录' }}</text>
           </view>
           <FYButton :label="favoriteIds.includes(str(detail,'id'))?'取消收藏':'收藏菜谱'" :secondary="true" @activate="favorite(str(detail,'id'))"/>
-          <FYButton v-if="num(detail,'servings')==pPeople" label="加入当前菜单" @activate="addRecipe"/>
-          <FYButton v-if="str(detail,'note').length>0||num(detail,'servings')!=pPeople" label="用这道菜配餐" :secondary="true" @activate="previewRecipe"/>
+          <FYButton v-if="guests==0&&num(detail,'servings')==pPeople" label="加入当前菜单" @activate="addRecipe"/>
+          <FYButton v-if="guests==0&&(str(detail,'note').length>0||num(detail,'servings')!=pPeople)" label="用这道菜配餐" :secondary="true" @activate="previewRecipe"/>
           <!-- #ifdef MP-WEIXIN -->
           <FYButton :label="wechatSignedIn?'分享给微信好友':'登录后分享菜谱'" :secondary="true" :disabled="busy" @activate="prepareShare"/>
           <!-- #endif -->
@@ -49,6 +51,7 @@ const routeReady=ref(false)
 const routeError=ref('')
 const routeId=ref('')
 const portions=ref(0)
+const guests=ref(0)
 async function initialize(){
   routeReady.value=false;routeError.value=''
   try{
@@ -61,6 +64,7 @@ async function initialize(){
 onLoad((options:OnLoadOptions)=>{
   routeId.value=options['id'] ?? ''
   portions.value=parseInt(options['people'] ?? '0')
+  guests.value=parseInt(options['guests'] ?? '0')
   initialize()
 })
 </script>

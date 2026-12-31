@@ -309,8 +309,12 @@ export function removePantry(id:string){task(async()=>{applyState(await requestO
 export function openSearch(){push('/packages/recipes/search/index')}
 export async function initSearch(){keyword.value='';hits.value=await requestList('/recipes')}
 export function search(){task(async()=>{hits.value=await requestList('/recipes?q='+encodeURIComponent(keyword.value))})}
-export function openRecipe(id:string,people:number=0){
-  const query=people>0?'&people='+people.toString():''
+export function openReunionRecipe(recipe:UTSJSONObject,guests:number){
+  openRecipe(str(recipe,'id'),num(recipe,'servings'),guests)
+}
+export function openRecipe(id:string,people:number=0,guests:number=0){
+  let query=people>0?'&people='+people.toString():''
+  if(guests>0)query+='&guests='+guests.toString()
   push('/packages/recipes/detail/index?id='+encodeURIComponent(id)+query)
 }
 export async function initRecipe(id:string,people:number=0){

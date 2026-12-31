@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Header, Depends, Query, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import StreamingResponse
-from . import generated, mimo, daily
+from . import generated, mimo, daily, reunion
 from .daily import allowed
 from .kitchen import portion, estimate, priced_plan
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,7 +32,7 @@ async def lifespan(app):
     yield
 
 
-app=FastAPI(title="饭有谱开发 API",version="0.2.0",description="本地开发环境，非线上发布版本。", lifespan=lifespan)
+app=FastAPI(title="饭有谱开发 API",version="0.2.1",description="本地开发环境，非线上发布版本。", lifespan=lifespan)
 # HBuilderX Web development uses a localhost origin on a different port.
 # Override narrowly when testing on a trusted LAN, never use a wildcard in production.
 origins=[x.strip() for x in os.getenv("FYP_CORS_ORIGINS","").split(",") if x.strip()]
@@ -109,7 +109,7 @@ class ShoppingChange(Model):
 class Allocation(Model):
     have:float=Field(ge=0,le=100000)
 class Cook(Model):
-    recipe_index:int=Field(ge=0,le=5)
+    recipe_index:int=Field(ge=0,lt=reunion.MAX_DISHES)
     step:int=Field(ge=0,le=100)
 class Feedback(Model):
     recipe_id:str
@@ -183,13 +183,16 @@ def optional_user(authorization:str=Header(default="")):
     return auth(authorization) if authorization else None
 
 
+def browsable(uid):
+    return generated.visible(db,uid) + reunion.SPECIALS
+
 @app.get("/api/v1/recipes")
 def recipes(q:str=Query("",max_length=60),uid=Depends(optional_user)):
     q=canonical(q)
-    return [r for r in generated.visible(db,uid) if not q or q in r["name"] or any(q in i["name"] for i in r["ingredients"])]
+    return [r for r in browsable(uid) if not q or q in r["name"] or any(q in i["name"] for i in r["ingredients"])]
 @app.get("/api/v1/recipes/{rid}")
 def recipe(rid:str,people:int=Query(2,ge=1,le=6),uid=Depends(optional_user)):
-    r=BY_ID.get(rid) or next((r for r in generated.visible(db,uid) if r["id"]==rid),None)
+    r=BY_ID.get(rid) or next((r for r in browsable(uid) if r["id"]==rid),None)
     if not r:fail(404,"菜谱不存在")
     return portion(r,people)
 def duration(rs):return sum(r["time"] for r in rs)
@@ -303,7 +306,8 @@ def rec(b:RecRequest,uid=Depends(auth)):
 def aggregate(rs,people,pantry,old=None):
     a={}
     for r in rs:
-        for i in scaled(r,people):
+        # Banquet plates have individually scaled quantities.
+        for i in (r["ingredients"] if people is None else scaled(r,people)):
             if i["name"] in ("水","凉开水","温水"):continue
             k=(i["name"],i["unit"])
             if k not in a:a[k]={"id":key(),"name":i["name"],"unit":i["unit"],"category":i["category"],"required":0,"have":0,"qty":0,"checked":False,"manual":False,"sources":[]}
@@ -315,12 +319,44 @@ def aggregate(rs,people,pantry,old=None):
         prior=next((x for x in old or [] if not x["manual"] and (x["name"],x["unit"])==k and x["required"]==i["required"]),None)
         if prior:i.update({k:prior[k] for k in ["id","have","qty","checked"]})
     return list(a.values())+[i for i in old or [] if i["manual"]]
+@app.post("/api/v1/reunion")
+def reunion_menu(b:reunion.Request,uid=Depends(auth)):
+    today=date()
+    day=reunion.dinner_date(b.day,today)
+    saving=b.action=="confirm"
+    with state(uid,saving) as s:
+        chosen=reunion.choose(b,Preferences(**s["preferences"]),s["disliked"])
+        plates=[reunion.plate(r,b.people,b.region) for r in chosen]
+        ids=[r["id"] for r in plates]
+        previous=next((p for p in s["plans"] if p["meal"]=="年夜饭" and p["date"]==day),None)
+        base=dict(meal="年夜饭",date=day,people=b.people,region=b.region,recipes=plates,
+                  recipe_ids=ids,minutes=duration(plates))
+        if not saving:
+            return dict(**base,regions=list(reunion.PROFILES),today=today,eve=reunion.EVE.isoformat(),
+                        last_day=reunion.last_date(today).isoformat(),
+                        reason=reunion.describe(plates,b.region,b.people),
+                        estimate=estimate(aggregate(plates,None,s["pantry"]),preview=True))
+        if previous:
+            if all(previous[k]==base[k] for k in ("region","people","recipe_ids")):
+                return priced_plan(previous)
+            mutable(previous)
+            if not b.replace:
+                fail(409,"这一天已有年夜饭计划")
+        shopping=aggregate(plates,None,s["pantry"],previous["shopping"] if previous else None)
+        result=dict(**base,id=previous["id"] if previous else key(),shopping=shopping,
+                    status="已确认",recipe_index=0,step=0)
+        if previous:
+            s["plans"][s["plans"].index(previous)]=result
+        else:
+            s["plans"].insert(0,result)
+        return priced_plan(result)
+
 @app.post("/api/v1/plans")
 def confirm(b:Confirm,uid=Depends(auth)):
     day=b.target_date or date()
     if day!=date() and (day,b.meal)!=daily.slot():fail(422,"计划日期无效")
     if b.unlimited:b.minutes=720
-    catalog={r["id"]:r for r in generated.visible(db,uid)}
+    catalog={r["id"]:r for r in browsable(uid)}
     with state(uid,True) as s:
         if len(set(b.recipe_ids))!=len(b.recipe_ids):fail(422,"不可重复选择菜品")
         if any(r not in catalog for r in b.recipe_ids):fail(422,"菜谱不存在")
@@ -397,12 +433,12 @@ def complete(pid:str,uid=Depends(auth)):
         p["status"]="已完成";return priced_plan(p)
 @app.put("/api/v1/favorites")
 def favorite(b:Favorite,uid=Depends(auth)):
-    if not any(r["id"]==b.recipe_id for r in generated.visible(db,uid)):fail(404,"菜谱不存在")
+    if not any(r["id"]==b.recipe_id for r in browsable(uid)):fail(404,"菜谱不存在")
     with state(uid,True) as s:
         s["favorites"]=[i for i in s["favorites"] if i!=b.recipe_id]+([b.recipe_id] if b.saved else []);return public(s)
 @app.post("/api/v1/feedback")
 def feedback(b:Feedback,uid=Depends(auth)):
-    if not any(r["id"]==b.recipe_id for r in generated.visible(db,uid)):fail(404,"菜谱不存在")
+    if not any(r["id"]==b.recipe_id for r in browsable(uid)):fail(404,"菜谱不存在")
     with state(uid,True) as s:
         s["disliked"]=[i for i in s["disliked"] if i!=b.recipe_id]+([] if b.liked else [b.recipe_id]);s["feedback"].append(dict(b.model_dump(),date=date()));return {"ok":True}
 @app.post("/api/v1/chat")
@@ -421,7 +457,7 @@ def chat(b:Chat,uid=Depends(auth)):
                 message+="先看这几项："+"、".join(f"{i['name']} {i['qty']:g}{i['unit']}" for i in needed[:5])+"。"
             return {"message":message,"shopping_plan_id":current["id"],"recommendation":None,"source":"rules"}
         if any(word in b.message for word in ("怎么做", "做法", "步骤")):
-            recipe=max((r for r in generated.visible(db,uid) if r["name"] in b.message),
+            recipe=max((r for r in browsable(uid) if r["name"] in b.message),
                        key=lambda r:len(r["name"]), default=None)
             if recipe:
                 lines="\n".join(f"{index}. {step['text']}" for index,step in enumerate(recipe["steps"],1))
@@ -472,7 +508,7 @@ def recipe_card(recipe, people, uid):
 
 
 def find_dish(uid, dish):
-    return next((r for r in generated.visible(db,uid) if r["name"]==dish), None)
+    return next((r for r in browsable(uid) if r["name"]==dish), None)
 
 
 def requested_recipe(intent, uid):
@@ -612,7 +648,7 @@ def personal_recipe(body:PersonalRecipe, uid=Depends(author)):
 
 @app.post("/api/v1/my-recipes/from/{rid}")
 def copy_recipe(rid:str, people:int=Query(2,ge=1,le=6), uid=Depends(author)):
-    recipe = next((r for r in generated.visible(db,uid) if r["id"]==rid), None)
+    recipe = next((r for r in browsable(uid) if r["id"]==rid), None)
     if not recipe:
         fail(404,"菜谱不存在")
     body = dict(name=recipe["name"], minutes=recipe["time"], people=people,

@@ -74,6 +74,10 @@
       "root": "packages/recipes",
       "pages": [
         {
+          "path": "reunion/index",
+          "style": { "navigationBarTitleText": "年夜饭", "disableScroll": true }
+        },
+        {
           "path": "mine/index",
           "style": { "navigationBarTitleText": "我的菜谱", "disableScroll": true }
         },
