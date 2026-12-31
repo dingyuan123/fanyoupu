@@ -21,6 +21,20 @@ export const rec=ref<UTSJSONObject>(blank())
 export const menu=ref<UTSJSONObject[]>([])
 export const recommendReason=ref('')
 export const menuMinutes=ref(0)
+export const menuSummary=computed(()=>{
+  let soup=0
+  let staple=0
+  menu.value.forEach((r:UTSJSONObject)=>{
+    const kind=str(r,'kind')
+    if(kind=='汤羹')soup++
+    if(kind=='主食')staple++
+  })
+  const dishes=menu.value.length-soup-staple
+  let summary=dishes>0?dishes.toString()+'菜':''
+  if(soup>0)summary+=soup.toString()+'汤'
+  if(staple>0)summary+=(summary.length>0?' + ':'')+staple.toString()+'份主食'
+  return summary
+})
 export const active=ref<UTSJSONObject>(blank())
 export const activeId=ref('')
 export const shopping=ref<UTSJSONObject[]>([])
@@ -185,6 +199,21 @@ export const dailyLabel=ref('')
 export const dailyPlan=ref('')
 export const dailyStatus=ref('')
 export const menuCost=ref('')
+const menuEstimate=computed(()=>rec.value.getJSON('estimate')??blank())
+export const conflict=computed(()=>recommendReason.value.includes('忌口冲突'))
+export const menuNotice=computed(()=>{
+  const notes:string[]=[]
+  const budget=num(rec.value.getJSON('family')??blank(),'budget')
+  if(conflict.value)notes.push(recommendReason.value)
+  else if(budget>0&&num(menuEstimate.value,'cost')>budget)notes.push('超过 ¥'+budget.toString()+' 预算')
+  const unknown=num(menuEstimate.value,'unknown')
+  if(unknown>0)notes.push(unknown.toString()+' 项未计价')
+  return notes.join(' · ')
+})
+export const priceText=computed(()=>{
+  if(num(menuEstimate.value,'unknown')==0)return menuCost.value
+  return '食材约 ¥'+num(menuEstimate.value,'cost').toFixed(1)+' · 预计采购 ¥'+num(menuEstimate.value,'purchase').toFixed(1)
+})
 export const shopCost=ref('')
 export function estimateText(o:UTSJSONObject):string{
   return str(o.getJSON('estimate')??blank(),'summary')
@@ -220,7 +249,7 @@ export function changePeople(delta:number){
   const count=pPeople.value+delta
   if(count>=1&&count<=6)task(async()=>{await fetchDaily('people','',count)})
 }
-export function recommend(change:boolean){task(async()=>{await fetchDaily(change?'refresh':'open')})}
+export function recommend(change:boolean){return task(async()=>{await fetchDaily(change?'refresh':'open')})}
 export function toggleLock(id:string){task(async()=>{await fetchDaily('lock',id)})}
 export function swap(id:string){task(async()=>{await fetchDaily('swap',id)})}
 export function confirmMenu(replace:boolean){task(async()=>{

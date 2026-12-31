@@ -1,49 +1,138 @@
 <template>
-  <view class="screen">
-    <scroll-view class="main" direction="vertical">
-      <view class="body">
-        <template v-if="!ready">
-          <FYEmpty :kind="error.length>0?'network-error':'loading'" :title="error.length>0?'加载失败':'谱谱正在准备…'" :desc="error.length>0?error:'连接本地服务'"/>
-          <FYButton v-if="error.length>0" label="重试" @activate="ensureLoaded"/>
-        </template>
-        <template v-else>
-          <view class="hero"><view class="grow"><text class="h1">{{ dailyLabel.length>0?dailyLabel:pMeal }}吃什么？</text><text class="sub">按人数搭配，换一套也能保留喜欢的菜。</text></view><image class="face" src="/static/pupu/pupu-happy.png" mode="aspectFit"/></view>
-          <view class="line card">
-            <view class="row">
-              <text class="choice" @click="changePeople(-1)">−</text>
-              <text class="name">{{ pPeople }} 人用餐</text>
-              <text class="choice" @click="changePeople(1)">＋</text>
+  <view class="screen home">
+    <view v-if="!ready" class="body">
+      <FYEmpty :kind="error.length>0?'network-error':'loading'" :title="error.length>0?'加载失败':'谱谱正在准备…'" :desc="error.length>0?error:'正在加载菜单'"/>
+      <FYButton v-if="error.length>0" label="重试" @activate="ensureLoaded"/>
+    </view>
+    <template v-else>
+      <view class="home-head">
+        <view class="welcome">
+          <view class="greeting row">
+            <view class="grow">
+              <text class="headline">{{ dailyLabel.length>0?dailyLabel:pMeal }}吃什么？</text>
+              <text class="tagline">选好人数，谱谱帮你配这一餐。</text>
             </view>
-            <text class="link" @click="openPrefs">家庭偏好 ›</text>
+            <image class="chef" src="/static/pupu/pupu-happy.png" mode="aspectFit"/>
           </view>
-          <view v-if="menu.length>0" class="card">
-            <view class="line"><text class="h2">{{ dailyPlan.length>0?dailyStatus:'谱谱推荐' }}</text><text class="tiny">约 {{ menuMinutes }} 分钟</text></view>
-            <view v-for="r in menu" :key="str(r,'id')">
-              <FYRecipe :title="str(r,'name')" :desc="str(r,'description')" :photo="str(r,'photo')" :minutes="num(r,'time')" :kind="str(r,'kind')" :action-icon="dailyPlan.length>0||str(rec,'preview')=='yes'?'search-duotone':'swap-outline'" :action-text="dailyPlan.length>0||str(rec,'preview')=='yes'?'详情':'换菜'" @open="openRecipe(str(r,'id'))" @action="dailyPlan.length>0||str(rec,'preview')=='yes'?openRecipe(str(r,'id')):swap(str(r,'id'))"/>
-              <view v-if="dailyPlan.length==0&&str(rec,'preview')!='yes'" class="row"><text :class="locks.includes(str(r,'id'))?'choice selected':'choice'" @click="toggleLock(str(r,'id'))">{{ locks.includes(str(r,'id'))?'已保留 · 取消':'保留这道菜' }}</text></view>
+          <view class="settings row">
+            <view class="row" v-if="dailyStatus!='已完成'">
+              <view class="counter" @click="changePeople(-1)"><text :class="pPeople<=1?'sign muted':'sign'">−</text></view>
+              <text class="people">{{ pPeople }} 人用餐</text>
+              <view class="counter" @click="changePeople(1)"><text :class="pPeople>=6?'sign muted':'sign'">＋</text></view>
             </view>
-            <text v-if="menuCost.length>0" class="name">{{ menuCost }}</text>
-            <text v-if="menuCost.length>0" class="tiny">按参考单价估算，采购已考虑冰箱库存。实际售价和包装可能不同。</text>
-            <text class="tiny note">{{ recommendReason }}</text>
-            <view v-if="dailyPlan.length>0">
-              <FYButton label="查看饭计划" @activate="selectTab('plan')"/>
-              <FYButton v-if="dailyStatus!='已完成'" label="重新搭配" :secondary="true" @activate="recommend(true)"/>
+            <text v-else class="people">{{ pPeople }} 人用餐</text>
+            <view class="row prefs" @click="openPrefs">
+              <text class="prefs-label">家庭偏好</text>
+              <image class="chevron" src="/static/icons/chevron-right-outline.png" mode="aspectFit"/>
             </view>
-            <view v-else class="row"><view class="grow"><FYButton :label="str(rec,'preview')=='yes'?'返回推荐':'换一套'" :secondary="true" @activate="recommend(str(rec,'preview')!='yes')"/></view><view class="grow"><FYButton label="就吃这个" @activate="confirmMenu(false)"/></view></view>
           </view>
-          <view v-else><FYEmpty kind="no-results" title="暂无匹配菜谱" :desc="recommendReason"/><FYButton label="调整条件" @activate="openPrefs"/></view>
-          <view class="row"><view class="shortcut grow" @click="openPantry()"><image class="icon" src="/static/icons/fridge-duotone.png"/><text class="shortcut-text">我的冰箱</text></view><view class="shortcut grow" @click="openSearch"><image class="icon" src="/static/icons/search-duotone.png"/><text class="shortcut-text">菜谱搜索</text></view></view>
-          <text class="tiny note">谱谱提醒：请核对食材、过敏原和实际熟度。</text>
-        </template>
+        </view>
+        <view class="row shortcuts">
+          <view class="quick grow row" @click="openPantry()">
+            <image class="quick-icon" src="/static/icons/fridge-duotone.png" mode="aspectFit"/>
+            <text class="shortcut-text">我的冰箱</text>
+          </view>
+          <view class="quick search grow row" @click="openSearch">
+            <image class="quick-icon" src="/static/icons/search-duotone.png" mode="aspectFit"/>
+            <text class="shortcut-text">菜谱搜索</text>
+          </view>
+        </view>
       </view>
-    </scroll-view>
+      <template v-if="menu.length>0">
+        <view class="menu-panel">
+          <view class="menu-heading row">
+            <text class="h2">{{ dailyPlan.length>0?dailyStatus:preview?'菜单预览':'谱谱推荐' }}</text>
+            <text class="summary">{{ menuSummary }} · 约 {{ menuMinutes }} 分钟</text>
+          </view>
+          <scroll-view class="dishes" direction="vertical" :scroll-into-view="anchor" :bounces="false" :show-scrollbar="true">
+            <view id="menu-start">
+              <view v-for="r in menu" :key="str(r,'id')" class="dish row">
+                <view class="dish-main grow row" @click="openRecipe(str(r,'id'))">
+                  <image v-if="str(r,'photo').length>0" class="dish-photo" :src="foodPhoto(str(r,'photo'))" mode="aspectFill"/>
+                  <view v-else class="dish-photo placeholder"><image class="icon" src="/static/icons/bowl-duotone.png" mode="aspectFit"/></view>
+                  <view class="grow dish-info">
+                    <text class="dish-name">{{ str(r,'name') }}</text>
+                    <text class="dish-meta">{{ str(r,'kind') }} · {{ num(r,'time') }} 分钟</text>
+                  </view>
+                </view>
+                <template v-if="editable">
+                  <view class="tool" @click="toggleLock(str(r,'id'))">
+                    <text v-if="locks.includes(str(r,'id'))" class="keep kept">已保留</text>
+                    <text v-else class="keep">保留</text>
+                  </view>
+                  <view class="tool" @click="swapDish(str(r,'id'))">
+                    <image :class="locks.includes(str(r,'id'))?'swap-icon muted':'swap-icon'" src="/static/icons/swap-outline.png" mode="aspectFit"/>
+                    <text :class="locks.includes(str(r,'id'))?'swap-label muted':'swap-label'">换菜</text>
+                  </view>
+                </template>
+                <view v-else class="tool" @click="openRecipe(str(r,'id'))">
+                  <text class="prefs-label">详情 ›</text>
+                </view>
+              </view>
+              <view class="notes">
+                <text v-if="recommendReason.length>0&&!conflict" class="tiny">{{ recommendReason }}</text>
+                <text class="tiny">请核对食材、过敏原和实际熟度。</text>
+              </view>
+            </view>
+          </scroll-view>
+        </view>
+        <view :class="menuCost.length>0?'checkout':'checkout no-price'">
+          <text v-if="menuNotice.length>0" class="warning">{{ menuNotice }}</text>
+          <view v-if="menuCost.length>0" class="price row" @click="showPrice">
+            <text class="price-text">{{ priceText }}</text>
+            <image class="help" src="/static/icons/help-outline.png" mode="aspectFit"/>
+          </view>
+          <view v-if="dailyPlan.length>0" class="row">
+            <view v-if="dailyStatus!='已完成'" class="grow"><FYButton label="重新搭配" :compact="true" :secondary="true" :disabled="busy" @activate="replaceMenu(true)"/></view>
+            <view class="grow"><FYButton label="查看饭计划" :compact="true" @activate="selectTab('plan')"/></view>
+          </view>
+          <view v-else class="row">
+            <view class="grow"><FYButton :label="preview?'返回推荐':'换一套'" :compact="true" :secondary="true" :disabled="busy" @activate="replaceMenu(!preview)"/></view>
+            <view class="grow"><FYButton label="就吃这个" :compact="true" :disabled="busy" @activate="confirmMenu(false)"/></view>
+          </view>
+        </view>
+      </template>
+      <view v-else class="menu-panel no-results">
+        <image class="empty-image" src="/static/states/no-results.png" mode="aspectFit"/>
+        <text class="h2">暂无匹配菜谱</text>
+        <text class="sub note">{{ recommendReason }}</text>
+        <FYButton label="调整条件" :compact="true" @activate="openPrefs"/>
+      </view>
+    </template>
   </view>
 </template>
 <script setup lang="uts">
 import FYButton from '../../components/FYButton.uvue'
 import FYEmpty from '../../components/FYEmpty.uvue'
-import FYRecipe from '../../components/FYRecipe.uvue'
-import { rec, dailyPlan, dailyStatus, dailyLabel, menuCost, locks, changePeople, toggleLock, showHome, selectTab, str, num, ready, error, menu, recommendReason, menuMinutes, pMeal, pPeople, checkPeriod, openPantry, ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe } from '../../services/app-state.uts'
+import { foodPhoto } from '../../services/config.uts'
+import {
+  rec, dailyPlan, dailyStatus, dailyLabel, menuCost, priceText, menuNotice, conflict,
+  locks, changePeople, toggleLock, showHome, selectTab, str, num, ready, error, menu,
+  recommendReason, menuMinutes, menuSummary, pMeal, pPeople, checkPeriod, openPantry,
+  ensureLoaded, openPrefs, recommend, swap, confirmMenu, openSearch, openRecipe, busy, toast
+} from '../../services/app-state.uts'
+const preview=computed(()=>str(rec.value,'preview')=='yes')
+const editable=computed(()=>dailyPlan.value.length==0&&!preview.value)
+const anchor=ref('')
+function toFirstDish(){
+  anchor.value=''
+  nextTick(()=>{anchor.value='menu-start'})
+}
+// 保留、单道换菜或从详情返回时不改变当前滚动位置。
+watch(()=>dailyLabel.value+'|'+pPeople.value+'|'+dailyPlan.value+'|'+str(rec.value,'preview'),()=>{toFirstDish()})
+async function replaceMenu(change:boolean){
+  const before=rec.value
+  await recommend(change)
+  if(before!=rec.value)toFirstDish()
+}
+function swapDish(id:string){
+  if(locks.value.includes(id)){toast('请先点击「已保留」取消保留');return}
+  swap(id)
+}
+function showPrice(){
+  const stock=dailyPlan.value.length>0?'预计采购按买菜清单中核对的库存计算。':'预计采购已扣除冰箱中的可用库存，确认后请在买菜清单核对。'
+  uni.showModal({title:'本餐费用估算',content:menuCost.value+'\n\n'+stock+'金额按参考单价估算，实际售价和包装可能不同。',showCancel:false,confirmText:'知道了'})
+}
 let clockId=0
 function stopClock(){clearInterval(clockId)}
 onShow(()=>{
@@ -54,3 +143,72 @@ onShow(()=>{
 onHide(()=>{stopClock()})
 onUnload(()=>{stopClock()})
 </script>
+<style>
+.home { height:100vh; overflow:hidden; }
+.home-head { padding:12px 14px 10px; flex-shrink:0; }
+.welcome { border-radius:18px; background-color:#E7EFDC; overflow:hidden; }
+.greeting { padding:0 10px 0 16px; height:84px; }
+.headline { font-size:23px; line-height:32px; font-weight:700; color:#184F37; }
+.tagline { font-size:13px; color:#53705A; line-height:20px; margin-top:3px; }
+.chef { width:82px; height:82px; }
+.settings { justify-content:space-between; background-color:#FFFDF8; padding:2px 12px 2px 6px; }
+.counter { width:44px; height:44px; justify-content:center; align-items:center; }
+.sign { background-color:#E6EFDE; border-radius:10px; width:32px; line-height:32px; text-align:center; font-size:20px; color:#236A4A; }
+.people { font-size:15px; font-weight:600; color:#184F37; margin:0 6px; }
+.prefs { height:44px; }
+.prefs-label { color:#2E7D5B; font-size:14px; }
+.chevron { width:16px; height:16px; margin-left:3px; }
+.shortcuts { margin-top:10px; }
+.quick { height:48px; justify-content:center; border-radius:14px; background-color:#FFFDF8; }
+.search { margin-left:10px; }
+.quick-icon { width:26px; height:26px; }
+.menu-panel { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; margin:0 14px 10px; background-color:#FFFDF8; border-radius:18px; }
+.menu-heading { justify-content:space-between; padding:14px 14px 10px; }
+.summary { font-size:13px; color:#53705A; text-align:right; }
+.dishes { flex:1; height:0; min-height:0; }
+.dish { margin:0 10px 0 14px; padding:10px 0; border-top:1px solid #F0E7D8; }
+.dish-main,.dish-info { min-width:0; }
+.dish-photo { width:62px; height:58px; border-radius:12px; margin-right:10px; flex-shrink:0; }
+.placeholder { background-color:#FFF8EB; align-items:center; justify-content:center; }
+.dish-name { font-size:16px; line-height:22px; font-weight:600; color:#184F37; word-break:break-all; }
+.dish-meta { font-size:13px; line-height:18px; margin-top:5px; color:#53705A; }
+.tool { min-width:44px; min-height:48px; align-items:center; justify-content:center; }
+.keep { min-width:52px; line-height:30px; font-size:13px; text-align:center; border-radius:15px; color:#2E7D5B; border:1px solid #BFD6C5; }
+.kept { background-color:#2E7D5B; color:#FFFFFF; border-color:#2E7D5B; }
+.swap-icon { width:19px; height:19px; }
+.swap-label { font-size:12px; margin-top:2px; color:#2E7D5B; }
+.muted { opacity:0.4; }
+.notes { padding:10px 14px 14px; }
+.checkout { flex-shrink:0; padding:0 10px 10px; background-color:#FFFDF8; border-top:1px solid #F0E7D8; }
+.no-price { padding-top:10px; }
+.price { min-height:44px; justify-content:center; padding:4px; }
+.price-text { font-size:14px; line-height:20px; font-weight:600; color:#184F37; flex-shrink:1; }
+.help { width:17px; height:17px; margin-left:6px; }
+.warning { color:#985435; font-size:13px; line-height:19px; padding:6px 4px 0; text-align:center; }
+.no-results { align-items:center; justify-content:center; padding:12px; text-align:center; }
+.empty-image { width:100px; height:100px; margin-bottom:6px; flex-shrink:1; }
+/* #ifdef MP-WEIXIN */
+@media (max-height: 570px) {
+  .home-head { padding-top:6px; padding-bottom:6px; }
+  .greeting { height:54px; }
+  .chef { width:54px; height:54px; }
+  .tagline { display:none; }
+  .shortcuts { margin-top:6px; }
+  .quick { height:44px; }
+  .menu-heading { padding-top:8px; padding-bottom:8px; }
+  .dish { padding-top:7px; padding-bottom:7px; }
+  .dish-photo { width:52px; height:50px; }
+}
+@media (max-width: 350px) {
+  .headline { font-size:20px; }
+  .summary,.tagline { font-size:12px; }
+  .chef { width:60px; height:60px; }
+  .dish-photo { width:48px; height:48px; margin-right:7px; }
+  .dish-name { font-size:15px; }
+  .dish-meta { font-size:12px; }
+}
+@media (max-height: 390px) {
+  .greeting,.empty-image { display:none; }
+}
+/* #endif */
+</style>

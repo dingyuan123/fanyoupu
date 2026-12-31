@@ -51,6 +51,18 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn("<textarea", mine)
         self.assertIn("push('/packages/recipes/write/index')", mine)
 
+    def test_home_only_dishes_scroll(self):
+        page = (ROOT / "pages/index/index.uvue").read_text(encoding="utf-8").split("<script")[0]
+        self.assertTrue(CFG["pages"][0]["style"]["disableScroll"])
+        top, rest = page.split("<scroll-view")
+        dishes, bottom = rest.split("</scroll-view>")
+        for label in ["家庭偏好", "我的冰箱", "菜谱搜索", "menuSummary"]:
+            self.assertIn(label, top)
+        for label in ['v-for="r in menu"', "toggleLock(", "openRecipe(", "swapDish("]:
+            self.assertIn(label, dishes)
+        for label in ["menuCost", "换一套", "就吃这个", "查看饭计划", "返回推荐", "重新搭配"]:
+            self.assertIn(label, bottom)
+
     def test_no_simulated_page_navigation(self):
         for route in ROUTES:
             page = (ROOT / (route + ".uvue")).read_text(encoding="utf-8")

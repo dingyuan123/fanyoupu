@@ -72,6 +72,24 @@ assert.equal(M.loads,1,'initial session only loaded once')
 assert.equal(s.menu.value[0].id,'tomato')
 assert.equal(s.pMinutes.value,720)
 assert.equal(s.menuCost.value,'食材约 ¥5')
+assert.equal(s.menuSummary.value,'1菜')
+for(const [kinds,summary] of [
+  [[], ''],
+  [['主食'], '1份主食'],
+  [['主菜','配菜','主菜','汤羹'], '3菜1汤'],
+  [['主菜','配菜','配菜','主菜','汤羹','主食'], '4菜1汤 + 1份主食'],
+]){
+  s.menu.value=kinds.map(kind=>({kind}))
+  assert.equal(s.menuSummary.value,summary)
+}
+const originalMenu=s.rec.value
+s.applyRec({family:{budget:100},estimate:{cost:162.8,purchase:136.2,unknown:2,summary:'食材约 ¥162.8 · 预计采购 ¥136.2（2 项未计价）'}})
+assert.equal(s.menuNotice.value,'超过 ¥100 预算 · 2 项未计价')
+assert.equal(s.priceText.value,'食材约 ¥162.8 · 预计采购 ¥136.2')
+s.applyRec({reason:'与当前忌口冲突，请调整菜单。'})
+assert.match(s.menuNotice.value,/忌口冲突/)
+s.applyRec(originalMenu)
+assert.equal(s.menuNotice.value,'')
 s.toggleLock('tomato');await settled()
 assert.deepEqual(s.locks.value,['tomato'])
 s.recommend(true);await settled()
