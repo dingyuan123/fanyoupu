@@ -4,6 +4,7 @@ from contextlib import contextmanager
 
 LOCAL_POSTGRES = "host=127.0.0.1 port=5432 dbname=fanyoupu user=postgres connect_timeout=5"
 TABLES = {
+    "reunion_shares": ("token", "body"),
     "guests": ("id", "token_hash", "state", "created"),
     "wechat_accounts": ("app_id", "open_id", "user_id"),
     "wechat_sessions": ("token_hash", "expires", "user_id"),
@@ -12,6 +13,9 @@ TABLES = {
     "recipe_shares": ("id", "owner_id", "source", "body", "token", "created"),
 }
 SCHEMA = (
+    """CREATE TABLE IF NOT EXISTS reunion_shares (
+        token TEXT PRIMARY KEY, body TEXT NOT NULL UNIQUE
+    )""",
     """CREATE TABLE IF NOT EXISTS guests (
         id TEXT PRIMARY KEY, token_hash TEXT UNIQUE NOT NULL,
         state TEXT NOT NULL, created BIGINT NOT NULL

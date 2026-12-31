@@ -1,5 +1,9 @@
 import json
 import os
+import base64
+import time
+from functools import lru_cache
+from threading import Lock
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, build_opener
@@ -10,6 +14,58 @@ from fastapi import HTTPException
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+_lock = Lock()
+_access = ("", "", 0)
+
+
+def _post(endpoint, data):
+    from urllib.request import Request
+    request = Request("https://api.weixin.qq.com/" + endpoint,
+                      json.dumps(data).encode(), {"Content-Type": "application/json"})
+    with build_opener(NoRedirects()).open(request, timeout=4) as response:
+        return response.read(262144)
+
+
+def _stable_token(app_id):
+    global _access
+    with _lock:
+        cached_app, token, deadline = _access
+        if app_id == cached_app and time.monotonic() < deadline:
+            return token
+        result = json.loads(_post("cgi-bin/stable_token", {
+            "grant_type": "client_credential", "appid": app_id,
+            "secret": os.environ["FYP_WECHAT_APP_SECRET"], "force_refresh": False,
+        }))
+        token = result["access_token"]
+        _access = (app_id, token, time.monotonic() + int(result["expires_in"]) - 180)
+        return token
+
+
+@lru_cache(maxsize=128)
+def _menu_code(app_id, version, scene):
+    query = urlencode({"access_token": _stable_token(app_id)})
+    data = _post("wxa/getwxacodeunlimit?" + query, {
+        "page": "packages/recipes/album/index", "scene": scene, "width": 320,
+        "env_version": version, "check_path": version == "release",
+    })
+    mime = "jpeg" if data.startswith(b"\xff\xd8") else "png" if data.startswith(b"\x89PNG") else ""
+    if not mime:
+        raise ValueError("no code")
+    return f"data:image/{mime};base64," + base64.b64encode(data).decode("ascii")
+
+
+def reunion_code(scene):
+    # Enable only after the corresponding client version has been uploaded.
+    version = os.getenv("FYP_REUNION_CODE_VERSION", "")
+    app_id = os.getenv("FYP_WECHAT_APP_ID", "")
+    if version not in ("trial", "release") or not app_id or not os.getenv("FYP_WECHAT_APP_SECRET"):
+        return ""
+    try:
+        return _menu_code(app_id, version, scene)
+    except (OSError, ValueError, KeyError, TypeError, URLError):
+        return ""
 
 
 def verify_code(code: str) -> tuple[str, str]:

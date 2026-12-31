@@ -78,6 +78,10 @@
           "style": { "navigationBarTitleText": "年夜饭", "disableScroll": true }
         },
         {
+          "path": "album/index",
+          "style": { "navigationBarTitleText": "家宴相册", "disableScroll": true }
+        },
+        {
           "path": "mine/index",
           "style": { "navigationBarTitleText": "我的菜谱", "disableScroll": true }
         },

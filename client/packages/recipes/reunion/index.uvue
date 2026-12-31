@@ -73,7 +73,10 @@
       </view>
     </scroll-view>
     <view v-if="hasMenu&&recipes.length>0" class="action-footer">
-      <text class="price">{{ estimateText(result) }}</text>
+      <view class="row between summary">
+        <text class="price grow">{{ estimateText(result) }}</text>
+        <text class="share" @click="shareTable">分享这桌菜 ›</text>
+      </view>
       <view class="row">
         <view class="grow"><FYButton label="换一桌" :secondary="true" :compact="true" :disabled="pending" @activate="load('refresh',region,people)"/></view>
         <view class="grow"><FYButton :label="pending?'请稍候…':'加入饭计划'" :compact="true" :disabled="pending" @activate="save(false)"/></view>
@@ -83,6 +86,8 @@
 </template>
 <script setup lang="uts">
 import FYButton from '../../../components/FYButton.uvue'
+import { openAlbum } from '../../../services/app-state.uts'
+function shareTable(){if(!pending.value)openAlbum(result.value)}
 import { foodPhoto } from '../../../services/config.uts'
 import { requestObject } from '../../../services/api.uts'
 import { arr, blank, str, num, bool, strings, toast, estimateText, ensureLoaded, ready, error, preference, applyPlan, openShop, openPrefs, openReunionRecipe } from '../../../services/app-state.uts'
@@ -197,5 +202,7 @@ onShow(()=>{
 .special,.notice { color:#985435; }
 .highlights { background-color:#FFF1DA; color:#78462B; border-radius:12px; font-size:14px; font-weight:600; line-height:22px; padding:8px 10px; margin-top:12px; }
 .notice { font-size:13px; line-height:20px; margin-top:10px; }
-.price { color:#184F37; text-align:center; line-height:20px; font-size:14px; font-weight:600; margin-bottom:9px; }
+.summary { padding:0 4px; margin-bottom:7px; }
+.share { color:#A13821; background-color:#FFE9CC; font-size:14px; font-weight:600; line-height:34px; padding:0 10px; border-radius:12px; }
+.price { color:#184F37; line-height:20px; font-size:13px; font-weight:600; margin-right:5px; }
 </style>

@@ -312,6 +312,19 @@ export function search(){task(async()=>{hits.value=await requestList('/recipes?q
 export function openReunionRecipe(recipe:UTSJSONObject,guests:number){
   openRecipe(str(recipe,'id'),num(recipe,'servings'),guests)
 }
+let creatingAlbum=false
+export async function openAlbum(menu:UTSJSONObject){
+  if(creatingAlbum)return
+  creatingAlbum=true
+  uni.showLoading({title:'准备家宴相册',mask:true})
+  try{
+    const ids=arr(menu,'recipes').map((r:UTSJSONObject)=>str(r,'id'))
+    const data:UTSJSONObject={region:str(menu,'region'),people:num(menu,'people'),ids:ids}
+    const result=await requestObject('/reunion-shares','POST',data)
+    push('/packages/recipes/album/index?preview=1&share='+str(result,'token'))
+  }catch(e){toast((e as Error).message)}
+  finally{uni.hideLoading();creatingAlbum=false}
+}
 export function openRecipe(id:string,people:number=0,guests:number=0){
   let query=people>0?'&people='+people.toString():''
   if(guests>0)query+='&guests='+guests.toString()

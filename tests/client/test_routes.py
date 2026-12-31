@@ -27,7 +27,8 @@ class RouteTests(unittest.TestCase):
 
     def test_subpackages_have_individual_pages(self):
         self.assertEqual(len(CFG["subPackages"]), 3)
-        self.assertEqual(len(SUB), 12)
+        self.assertEqual(len(SUB), 13)
+        self.assertIn("packages/recipes/album/index", SUB)
         self.assertIn("packages/recipes/reunion/index", SUB)
         self.assertTrue({"packages/recipes/mine/index", "packages/recipes/write/index", "packages/recipes/shared/index"} <= SUB)
         self.assertFalse(MAIN & SUB)

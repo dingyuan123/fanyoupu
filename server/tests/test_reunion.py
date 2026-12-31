@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
-from app import main, reunion
+from app import main, reunion, wechat
 
 
 class ReunionTests(unittest.TestCase):
@@ -38,6 +38,44 @@ class ReunionTests(unittest.TestCase):
                     self.assertEqual({x["course"] for x in r["recipes"]} & {"汤羹","主食"},{"汤羹","主食"})
         self.assertEqual(self.c.get("state",headers=self.h).json()["plans"],[])
         self.assertIn("eve-lotus-soup",self.menu()["recipe_ids"])
+
+    def test_public_album(self):
+        for area in reunion.PROFILES:
+            menu = self.menu(region=area,people=12)
+            body = dict(region=area, people=12, ids=menu["recipe_ids"])
+            post = lambda data: self.c.post("reunion-shares",headers=self.h,json=data)
+            token = post(body).json()["token"]
+            self.assertEqual(post(body).json()["token"], token)
+            url = "reunion-shares/"+token
+            public = self.c.get(url).json()
+            self.assertEqual(set(public), {"region","people","recipes"})
+            self.assertEqual([x["id"] for x in public["recipes"]],body["ids"])
+            self.assertEqual(set(public["recipes"][0]),{"id","name","course","time","signature","photo","servings"})
+        self.assertEqual(self.c.post("reunion-shares",json=body).status_code,401)
+        self.assertEqual(self.c.get(url+"/code").status_code,401)
+        self.assertEqual(self.c.get("reunion-shares/missing").status_code,404)
+        for extra in (dict(ids=["private"]),dict(ids=body["ids"][:1]*2),dict(ids=[]),
+                      dict(people=1),dict(photo="https://example.org")):
+            self.assertEqual(post({**body,**extra}).status_code,422)
+        self.assertEqual(self.c.get("state",headers=self.h).json()["plans"],[])
+
+    def test_code_disabled_and_trial(self):
+        import os
+        with patch.dict(os.environ, {"FYP_REUNION_CODE_VERSION": ""}):
+            self.assertEqual(wechat.reunion_code("0"*24), "")
+        env = {"FYP_REUNION_CODE_VERSION":"trial", "FYP_WECHAT_APP_ID":"test-album",
+               "FYP_WECHAT_APP_SECRET":"unit-test"}
+        self.addCleanup(wechat._menu_code.cache_clear)
+        with patch.dict(os.environ, env), patch.object(wechat, "_access", ("","",0)), \
+             patch.object(wechat, "_post", side_effect=[b'{"access_token":"example","expires_in":7200}',
+                                                        b'\xff\xd8sample', b'{"errcode":40013}']) as api:
+            result = wechat.reunion_code("1"*24)
+            self.assertTrue(result.startswith("data:image/jpeg;base64,"))
+            self.assertEqual(api.call_args.args[1]["scene"],"1"*24)
+            self.assertEqual(api.call_args.args[1]["page"],"packages/recipes/album/index")
+            self.assertEqual(wechat.reunion_code("1"*24),result)
+            self.assertEqual(wechat.reunion_code("2"*24),"")
+            self.assertEqual(api.call_count,3)
 
     def test_restrictions_and_stale_menu(self):
         ids = self.menu()["recipe_ids"]

@@ -1,0 +1,121 @@
+<template>
+  <view class="screen album">
+    <scroll-view class="action-scroll" direction="vertical">
+      <view class="body">
+        <view v-if="poster.length>0" class="sheet" @click="preview">
+          <image class="print" mode="widthFix" :src="poster"/>
+        </view>
+        <view v-else class="sheet">
+          <image class="print" mode="widthFix" src="/packages/recipes/static/reunion.jpg"/>
+          <text class="sub status">{{ status }}</text>
+          <FYButton v-if="failed" label="重试" :secondary="true" @activate="load"/>
+        </view>
+        <text v-if="poster.length>0" class="tiny status">点海报看大图 · 长按可分享图片</text>
+        <view v-if="dishes.length>0" class="card list">
+          <text class="h2">看看这桌菜怎么做</text>
+          <view v-for="dish in dishes" :key="str(dish,'id')" class="row item" @click="openReunionRecipe(dish,num(menu,'people'))">
+            <text class="grow name">{{ str(dish,'name') }}</text>
+            <text class="sub time">{{ str(dish,'course') }} · {{ num(dish,'time') }} 分钟  ›</text>
+          </view>
+        </view>
+        <FYButton v-if="!owner" label="我也来配一桌" :secondary="true" @activate="start"/>
+      </view>
+    </scroll-view>
+    <view v-if="dishes.length>0" class="action-footer">
+      <text v-if="owner" class="tiny hint">分享仅展示风味、人数和菜品，亲友可转发。</text>
+      <view class="row">
+        <view class="grow"><FYButton :label="saving?'保存中…':'保存海报'" :compact="true" :disabled="saving||poster.length==0" :secondary="true" @activate="save"/></view>
+        <button class="send grow" :disabled="!failed&&cover.length==0" open-type="share">发给好友或群</button>
+      </view>
+    </view>
+    <!-- #ifdef MP-WEIXIN -->
+    <canvas type="2d" id="albumCanvas" class="drawing"></canvas>
+    <!-- #endif -->
+  </view>
+</template>
+<script setup lang="uts">
+import FYButton from '../../../components/FYButton.uvue'
+import { requestObject } from '../../../services/api.uts'
+import { blank, str, num, arr, toast, openReunionRecipe, push } from '../../../services/app-state.uts'
+// #ifdef MP-WEIXIN
+import { drawPoster } from './poster.uts'
+// #endif
+const menu=ref<UTSJSONObject>(blank())
+const dishes=computed(()=>arr(menu.value,'recipes'))
+const poster=ref('')
+const cover=ref('')
+const status=ref('谱谱正在准备团圆菜单…')
+const failed=ref(false)
+const saving=ref(false)
+const owner=ref(false)
+let key=''
+function start(){push('/packages/recipes/reunion/index')}
+function preview(){
+  if(poster.value.length>0)uni.previewImage({urls:[poster.value]})
+}
+function save(){
+  // #ifdef MP-WEIXIN
+  if(saving.value||poster.value.length==0)return
+  saving.value=true
+  wx.saveImageToPhotosAlbum({filePath:poster.value,success:()=>toast('海报已保存到相册'),
+    fail:(e)=>{
+      if(e.errMsg.includes('cancel'))return
+      if(e.errMsg.includes('auth')||e.errMsg.includes('deny')){
+        uni.showModal({title:'允许保存到相册',content:'请在设置中允许保存图片，然后再次保存海报。',confirmText:'去设置',
+          success:(answer)=>{if(answer.confirm)wx.openSetting({})}})
+      }else toast('保存失败，请点开海报长按保存')
+    },complete:()=>{saving.value=false}})
+  // #endif
+}
+async function load(){
+  failed.value=false
+  try{
+    if(!/^[0-9a-f]{24}$/.test(key))throw new Error('没有找到这桌年夜饭')
+    const path='/reunion-shares/'+key
+    menu.value=await requestObject(path)
+    status.value='正在拼好这桌菜的照片…'
+    // #ifdef MP-WEIXIN
+    let code=''
+    if(owner.value){
+      try{code=str(await requestObject(path+'/code'),'image')}catch(_){}
+    }
+    const canvas=await new Promise<any>((resolve,reject)=>{
+      wx.createSelectorQuery().select('#albumCanvas').fields({node:true,size:true}).exec((res)=>{
+        if(res[0]!=null&&res[0].node!=null)resolve(res[0].node)
+        else reject(new Error('画布未就绪，请重试'))
+      })
+    })
+    const files=await drawPoster(canvas,menu.value,code)
+    poster.value=files[0]
+    cover.value=files[1]
+    // #endif
+  }catch(e){
+    failed.value=true
+    status.value=dishes.value.length>0?'海报生成失败，可重试或直接分享菜单':(e as Error).message
+  }
+}
+onLoad((options:OnLoadOptions)=>{
+  key=options['share']??options['scene']??''
+  owner.value=options['preview']=='1'
+})
+onReady(()=>{load()})
+// #ifdef MP-WEIXIN
+onShareAppMessage(()=>{
+  if(dishes.value.length==0)return {title:'饭有谱 · 我家的年夜饭',path:'/pages/index/index'}
+  const title='我家的年夜饭 · '+str(menu.value,'region')+'风味 '+num(menu.value,'people')+'人'+dishes.value.length+'道菜'
+  return {title:title,path:'/packages/recipes/album/index?share='+key,imageUrl:cover.value.length>0?cover.value:'/packages/recipes/static/reunion.jpg'}
+})
+// #endif
+</script>
+<style>
+.album { position:fixed; top:0; left:0; right:0; bottom:0; height:auto; overflow:hidden; }
+.drawing { position:fixed; left:-1500px; top:0; width:360px; height:660px; }
+.sheet,.list,.action-footer { display:flex; flex-direction:column; flex-shrink:0; }
+.sheet { border-radius:18px; overflow:hidden; background-color:#FFF5DE; }
+.print { width:100%; }
+.status { margin:12px 0; text-align:center; display:block; }
+.item { padding:14px 0; border-bottom:1px solid #F0E7D8; }
+.time { margin-top:0; margin-left:8px; }
+.hint { text-align:center; margin-bottom:8px; }
+.send { margin:0 4px; padding:0; line-height:44px; font-size:15px; font-weight:600; color:#FFFFFF; background-color:#2E7D5B; border-radius:12px; }
+</style>

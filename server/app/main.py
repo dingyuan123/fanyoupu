@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ConfigDict
 from .catalog import RECIPES,BY_ID,canonical,conflicts,scaled,refresh_catalog
 from .storage import connect, initialize, postgres_connect
-from .wechat import verify_code
+from .wechat import verify_code, reunion_code
 
 ROOT=Path(__file__).resolve().parents[2]
 DB=os.getenv("FYP_DB",str(ROOT/"server"/"dev.sqlite3"))
@@ -319,6 +319,33 @@ def aggregate(rs,people,pantry,old=None):
         prior=next((x for x in old or [] if not x["manual"] and (x["name"],x["unit"])==k and x["required"]==i["required"]),None)
         if prior:i.update({k:prior[k] for k in ["id","have","qty","checked"]})
     return list(a.values())+[i for i in old or [] if i["manual"]]
+@app.post("/api/v1/reunion-shares")
+def publish_reunion(b:reunion.Share, uid=Depends(auth)):
+    b.public_menu()
+    body=b.model_dump_json()
+    with db(True) as c:
+        c.execute("INSERT INTO reunion_shares(token,body) VALUES(?,?) ON CONFLICT(body) DO NOTHING",
+                  (secrets.token_hex(12),body))
+        token=c.execute("SELECT token FROM reunion_shares WHERE body=?",(body,)).fetchone()["token"]
+    return {"token":token}
+
+
+@app.get("/api/v1/reunion-shares/{token}")
+def read_reunion(token:str):
+    if not re.fullmatch("[0-9a-f]{24}",token):
+        fail(404,"没有找到这桌年夜饭")
+    with db() as c:
+        row=c.execute("SELECT body FROM reunion_shares WHERE token=?",(token,)).fetchone()
+    if not row:fail(404,"没有找到这桌年夜饭")
+    return reunion.Share.model_validate_json(row["body"]).public_menu()
+
+
+@app.get("/api/v1/reunion-shares/{token}/code")
+def share_code(token:str,uid=Depends(auth)):
+    read_reunion(token)
+    return {"image":reunion_code(token)}
+
+
 @app.post("/api/v1/reunion")
 def reunion_menu(b:reunion.Request,uid=Depends(auth)):
     today=date()

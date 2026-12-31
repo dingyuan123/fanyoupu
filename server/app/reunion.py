@@ -37,6 +37,29 @@ class Request(BaseModel):
     replace: bool = False
 
 
+class Share(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    people: int = Field(ge=1, le=12)
+    region: str = Field(max_length=8)
+    ids: list[str] = Field(min_length=1, max_length=MAX_DISHES)
+
+    def public_menu(self):
+        # Resolve only catalog IDs, never owner-scoped recipes or arbitrary image URLs.
+        if self.region not in PROFILES or len(set(self.ids)) != len(self.ids):
+            raise HTTPException(422, "请重新选择年夜饭菜单")
+        local = {r["id"]: r for r in SPECIALS if r["region"] == self.region}
+        slots = place_settings(self.people)
+        dishes = []
+        for key in self.ids:
+            r = local.get(key) or BY_ID.get(key)
+            if not r or (key not in local and "晚餐" not in r["meals"]) or course(r) not in slots:
+                raise HTTPException(422, "这桌菜单已变化，请重新配餐")
+            slots.remove(course(r))
+            item = plate(r, self.people, self.region)
+            dishes.append({k: item[k] for k in ("id", "name", "course", "signature", "servings", "time", "photo")})
+        return dict(region=self.region, people=self.people, recipes=dishes)
+
+
 def last_date(today):
     return date.fromisoformat(today) + timedelta(days=365)
 
